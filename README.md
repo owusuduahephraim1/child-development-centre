@@ -14,7 +14,9 @@ This repository is intentionally isolated from all Edusentia repositories and Ne
 
 ## Deployment URL
 
-https://owusuduahephraim1.github.io/child-development-centre/
+https://www.niscdcghana.org/
+
+The previous GitHub Pages address remains the deployment origin and legacy fallback: https://owusuduahephraim1.github.io/child-development-centre/
 
 ## Security
 

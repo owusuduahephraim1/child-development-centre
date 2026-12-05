@@ -23,7 +23,7 @@ Public child-identifiable media must be publication-approved and have confirmed 
 
 ## Deployment
 
-The Pages workflow builds a static `_site` artifact and injects the CDC Neon Auth/Data API endpoints and canonical GitHub Pages URL. GitHub Pages must be enabled for the repository with **GitHub Actions** selected as the build source.
+The Pages workflow builds a static `_site` artifact and injects the CDC Neon Auth/Data API endpoints and canonical `https://www.niscdcghana.org/` URL. GitHub Pages must be enabled for the repository with **GitHub Actions** selected as the build source.
 
 ## Media migration
 

@@ -3,7 +3,8 @@
 ## Dedicated infrastructure
 
 - GitHub repository: `owusuduahephraim1/child-development-centre`
-- GitHub Pages URL: `https://owusuduahephraim1.github.io/child-development-centre/`
+- Public custom domain: `https://www.niscdcghana.org/`
+- Legacy GitHub Pages address: `https://owusuduahephraim1.github.io/child-development-centre/`
 - Neon project: `child-development-centre`
 - Neon project ID: `icy-salad-56828509`
 - Neon production branch: `br-divine-shadow-b4ubcq9f`
@@ -57,12 +58,20 @@ Production verification confirms:
 - The verified database scan reports zero references to `nis-cdc-media-upload.nduah385.workers.dev`.
 - The media Worker health endpoint reports image, video, and multipart upload capabilities as available.
 
+## Custom domain migration
+
+- Public canonical URL: `https://www.niscdcghana.org/`
+- Existing GitHub Pages origin retained during transition.
+- Neon Auth trusted redirect origins include the custom www domain, apex, and legacy GitHub Pages host.
+- Neon Data API CORS allows these three HTTPS origins.
+- Custom domain and DNS are managed in the GitHub Pages and Cloudflare control panels.
+
 ## Deployment
 
 GitHub Pages uses **GitHub Actions** as its deployment source.
 
 Live site:
 
-`https://owusuduahephraim1.github.io/child-development-centre/`
+`https://www.niscdcghana.org/`
 
 Cloudflare provisioning and media-migration workflows are manual-only after successful setup.
