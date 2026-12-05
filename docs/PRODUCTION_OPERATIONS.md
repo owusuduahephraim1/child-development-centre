@@ -43,7 +43,9 @@ As verified 2026-12-05:
 5. Plan any production cutover separately, including dependencies, maintenance window and rollback.
 6. Do not finalize/swap a production branch based solely on this runbook. Production restore requires a separate explicit decision.
 
-**Important:** Neon database snapshots do **not** by themselves back up Cloudflare R2 media objects, domain DNS, GitHub repository, Worker secrets or third-party payment records. Confirm a separate R2 data-protection/replication plan before relying on full-system disaster recovery. No end-to-end database restore drill was performed as part of this review.
+**Important:** Neon database snapshots do **not** by themselves back up Cloudflare R2 media objects, domain DNS, GitHub repository, Worker secrets or third-party payment records. An independent recovery design is documented in [`R2_BACKUP_RECOVERY.md`](R2_BACKUP_RECOVERY.md), but no secondary-media backup has been provisioned.
+
+**Snapshot restore drill, December 5, 2026:** Restored the December 5 02:00 UTC production snapshot `snap-wandering-wildflower-b4dddwez` into isolated branch `br-summer-field-b432lki4` using `finalize=false`. Validated 31 public tables, 57 public RLS policies, 4 programmes, 4 projects, 4 news articles and 1 active administrator record. Newer gallery/video counts differ because the snapshot predates later uploads. The branch has automatic expiration set to **2026-12-07 02:00 UTC**. Production remained the protected default branch. This verifies recoverability and selected structural/data checks, **not** a complete application authentication test or an R2 media restore.
 
 ## Website deployment and rollback
 
@@ -79,4 +81,6 @@ Existing code includes a homepage canonical URL, title/description metadata, soc
 
 ## Known follow-up
 
-The legacy `.github/workflows/full-isolated-audit.yml` is limited to runs triggered by changes to that workflow file and still references older public-administration controls (such as `adminOpen`) and a separate historical audit backend. It is **not** the production health monitor. Review and modernize that isolated browser audit against the v3 standalone administration flow before re-enabling it for broad CI. Do not direct audit form submissions to production.
+The historical `.github/workflows/full-isolated-audit.yml` has been replaced with the **CDC v3 Public Browser Audit (Read Only)**. It uses pinned Playwright, the production public site and standalone `/admin/` entry. The new script `scripts/audit-public.mjs` does **not** sign in, upload media or submit forms. It is separate from the more frequent production health workflow. Review its first complete Actions run before marking the browser audit verified.
+
+Outstanding recovery work: a separately protected R2 media copy and a tested media-object restoration. See [`R2_BACKUP_RECOVERY.md`](R2_BACKUP_RECOVERY.md).
