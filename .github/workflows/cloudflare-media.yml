@@ -54,7 +54,7 @@ jobs:
 
           [vars]
           NEON_DATA_API_URL = "https://ep-calm-dawn-b4t6enjm.apirest.c-6.us-east-2.aws.neon.tech/neondb/rest/v1"
-          ALLOWED_ORIGINS = "https://owusuduahephraim1.github.io"
+          ALLOWED_ORIGINS = "https://owusuduahephraim1.github.io,https://www.niscdcghana.org,https://niscdcghana.org"
           EOF
 
       - name: Deploy CDC media Worker
