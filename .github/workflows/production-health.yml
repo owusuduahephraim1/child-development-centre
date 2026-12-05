@@ -1,0 +1,99 @@
+name: CDC Production Health Monitor
+
+on:
+  schedule:
+    # Every six hours, UTC; off the top of the hour to reduce scheduling congestion.
+    - cron: '17 2,8,14,20 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/production-health.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cdc-production-health
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    name: Public site and media availability
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check CDC website, administration entry, SEO, and media CORS
+        shell: bash
+        run: |
+          set -euo pipefail
+          site="https://www.niscdcghana.org/"
+          apex="https://niscdcghana.org/"
+          media="https://cdc-media.edusentia-enterprise-neon.workers.dev"
+          get() {
+            curl --fail --silent --show-error --location \
+              --retry 2 --retry-delay 3 --connect-timeout 10 --max-time 30 "$1"
+          }
+
+          echo "Checking public CDC homepage and metadata..."
+          homepage="$(get "$site")"
+          grep -F 'Child Development Centre' <<< "$homepage" >/dev/null
+          grep -F '<link id="canonicalUrl" rel="canonical" href="https://www.niscdcghana.org/">' <<< "$homepage" >/dev/null
+
+          echo "Checking root-domain redirect..."
+          final_url="$(curl --fail --silent --show-error --location \
+            --retry 2 --retry-delay 3 --connect-timeout 10 --max-time 30 \
+            --output /dev/null --write-out '%{url_effective}' "$apex")"
+          test "$final_url" = "$site" || { echo "Unexpected apex redirect: $final_url"; exit 1; }
+
+          echo "Checking administration sign-in page..."
+          admin="$(get "${site}admin/")"
+          grep -F 'Administrator Sign In' <<< "$admin" >/dev/null
+          grep -F 'noindex,nofollow,noarchive' <<< "$admin" >/dev/null
+
+          echo "Checking robots and sitemap URLs..."
+          robots="$(get "${site}robots.txt")"
+          sitemap="$(get "${site}sitemap.xml")"
+          grep -F "${site}sitemap.xml" <<< "$robots" >/dev/null
+          grep -F "$site" <<< "$sitemap" >/dev/null
+
+          echo "Checking public runtime configuration..."
+          runtime="$(get "${site}assets/runtime-config.js")"
+          grep -F 'canonicalUrl: "https://www.niscdcghana.org/"' <<< "$runtime" >/dev/null
+          grep -F 'neonDataApiUrl:' <<< "$runtime" >/dev/null
+          grep -F 'neonAuthUrl:' <<< "$runtime" >/dev/null
+
+          echo "Checking Cloudflare media Worker health..."
+          health="$(get "${media}/health")"
+          grep -F '"ok":true' <<< "$health" >/dev/null
+          grep -F '"service":"cdc-media"' <<< "$health" >/dev/null
+
+          echo "Checking upload CORS preflight (read-only) from both custom domains..."
+          for origin in https://www.niscdcghana.org https://niscdcghana.org; do
+            headers="$(mktemp)"
+            status="$(curl --silent --show-error --request OPTIONS \
+              --connect-timeout 10 --max-time 30 \
+              --output /dev/null --dump-header "$headers" --write-out '%{http_code}' \
+              --header "Origin: $origin" \
+              --header 'Access-Control-Request-Method: POST' \
+              --header 'Access-Control-Request-Headers: authorization,content-type' \
+              "$media/upload/create")"
+            if [ "$status" != "204" ] || ! grep -Fi "access-control-allow-origin: $origin" "$headers" >/dev/null || ! grep -Fi 'access-control-allow-headers:' "$headers" | grep -Fi 'authorization' >/dev/null; then
+              echo "Media upload CORS check failed for $origin (status $status)"
+              cat "$headers"
+              rm -f "$headers"
+              exit 1
+            fi
+            rm -f "$headers"
+          done
+          {
+            echo "### CDC Production Health"
+            echo ""
+            echo "- Public website, redirect and SEO: PASSED"
+            echo "- Administrator sign-in page: PASSED"
+            echo "- Media health endpoint: PASSED"
+            echo "- Both custom-domain CORS preflights: PASSED"
+            echo ""
+            echo "These are read-only checks and do not submit user data or media."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "CDC production health checks passed."
