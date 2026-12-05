@@ -95,6 +95,15 @@ jobs:
               printf '%s' "$runtime" | grep -F "ep-calm-dawn-b4t6enjm.neonauth.c-6.us-east-2.aws.neon.tech" >/dev/null
               printf '%s' "$runtime" | grep -F "ep-calm-dawn-b4t6enjm.apirest.c-6.us-east-2.aws.neon.tech" >/dev/null
               printf '%s' "$health" | grep -F '"ok":true' >/dev/null
+              # Validate browser CORS preflight for authenticated upload from both CDC domains.
+              for origin in https://www.niscdcghana.org https://niscdcghana.org; do
+                preflight_headers="$(mktemp)"
+                status="$(curl --silent --show-error --location --output /dev/null --dump-header "$preflight_headers" --write-out '%{http_code}' --request OPTIONS "$WORKER_URL/upload/create" --header "Origin: $origin" --header 'Access-Control-Request-Method: POST' --header 'Access-Control-Request-Headers: authorization,content-type')"
+                test "$status" = "204" || { echo "Worker CORS preflight status $status for $origin"; cat "$preflight_headers"; exit 1; }
+                grep -Fi "access-control-allow-origin: $origin" "$preflight_headers" >/dev/null || { echo "Worker CORS origin not allowed: $origin"; cat "$preflight_headers"; exit 1; }
+                grep -Fi 'access-control-allow-headers:' "$preflight_headers" | grep -Fi 'authorization' >/dev/null || { echo "Authorization header not allowed for $origin"; exit 1; }
+                rm -f "$preflight_headers"
+              done
               echo "Live CDC site, Neon runtime, and media Worker verified."
               exit 0
             fi
