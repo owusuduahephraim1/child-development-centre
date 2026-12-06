@@ -37,6 +37,9 @@ await mkdir(out, { recursive: true });
 await cp(resolve(root, 'assets'), resolve(out, 'assets'), { recursive: true });
 await cp(resolve(root, 'admin'), resolve(out, 'admin'), { recursive: true });
 await cp(resolve(root, 'index.html'), resolve(out, 'index.html'));
+for (const icon of ['favicon.png', 'favicon.ico', 'apple-touch-icon.png']) {
+  await cp(resolve(root, icon), resolve(out, icon));
+}
 await writeFile(resolve(out, '.nojekyll'), '');
 
 const repoOwner = process.env.GITHUB_REPOSITORY_OWNER || '';

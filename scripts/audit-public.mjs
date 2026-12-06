@@ -24,6 +24,8 @@ try {
 
   const desktopChecks = await desktop.evaluate(() => ({
     canonical: document.querySelector('link[rel="canonical"]')?.href || '',
+    favicon: document.querySelector('link[rel="icon"]')?.href || '',
+    organisationSchema: !!document.querySelector('script[type="application/ld+json"]'),
     title: document.title,
     h1: document.querySelectorAll('h1').length,
     skipTarget: !!document.querySelector('#main'),
@@ -35,6 +37,10 @@ try {
     navigation: !!document.querySelector('nav[aria-label="Primary navigation"]'),
   }));
   assert(desktopChecks.canonical === SITE, 'Production canonical URL mismatch');
+  assert(desktopChecks.favicon === SITE + 'favicon.png', 'Search favicon is not the first-party PNG');
+  assert(desktopChecks.organisationSchema, 'Organisation structured data is missing');
+  const faviconResponse = await desktop.request.get(SITE + 'favicon.png');
+  assert(faviconResponse.ok() && (faviconResponse.headers()['content-type'] || '').includes('image/png'), 'The favicon PNG is not publicly readable');
   assert(desktopChecks.title.includes('Child Development Centre'), 'Incorrect page title');
   assert(desktopChecks.h1 === 1, 'Expected exactly one homepage H1');
   assert(desktopChecks.skipLink && desktopChecks.skipTarget, 'Skip link or target missing');

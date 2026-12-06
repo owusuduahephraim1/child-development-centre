@@ -82,6 +82,15 @@ jobs:
                 exit 1
               fi
               printf '%s' "$page" | grep -F '<link id="canonicalUrl" rel="canonical" href="https://www.niscdcghana.org/">' >/dev/null
+              printf '%s' "$page" | grep -F '<link id="siteFavicon" rel="icon" type="image/png" sizes="96x96" href="/favicon.png">' >/dev/null
+              printf '%s' "$page" | grep -F '"@type":"Organization"' >/dev/null
+              png_file="$(mktemp)"
+              curl --fail --silent --show-error --location "${SITE_URL}favicon.png" --output "$png_file"
+              test "$(file --brief --mime-type "$png_file")" = "image/png" || { echo "Public favicon must be PNG"; exit 1; }
+              rm -f "$png_file"
+              for icon in favicon.ico apple-touch-icon.png assets/organisation-logo.png; do
+                curl --fail --silent --show-error --location --output /dev/null "${SITE_URL}${icon}"
+              done
               printf '%s' "$page" | grep -F '<meta id="ogUrl" property="og:url" content="https://www.niscdcghana.org/">' >/dev/null
               printf '%s' "$page" | grep -F '<meta id="ogImage" property="og:image" content="https://cdc-media.edusentia-enterprise-neon.workers.dev/media/images/settings/seo_share_image/2026/08/b3da4073-2e0e-437e-ae39-f3d35bbdfd40.webp">' >/dev/null
               printf '%s' "$page" | grep -F '<meta id="twitterImage" name="twitter:image" content="https://cdc-media.edusentia-enterprise-neon.workers.dev/media/images/settings/seo_share_image/2026/08/b3da4073-2e0e-437e-ae39-f3d35bbdfd40.webp">' >/dev/null
