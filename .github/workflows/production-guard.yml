@@ -98,6 +98,10 @@ jobs:
 
           runtime_pos = index.find('assets/runtime-config.js')
           app_pos = index.find('assets/app.v3.0.0-neon-r2.js')
+          if 'nipeinternationalschool.org' in index or 'nipeinternationalschool.org' in app:
+              raise SystemExit('Removed school website must not exist as a hardcoded frontend fallback.')
+          if 'configuredSchoolUrl' not in app or 'setSchoolExternalLink' not in app or 'school-link-disabled' not in index:
+              raise SystemExit('Optional school links must remain inert until explicitly configured.')
           if 'id="adminOpen"' in index or '>Administration</button>' in index:
               raise SystemExit('Public website must not expose an administrator entry control.')
           if 'name="robots" content="noindex,nofollow,noarchive"' not in admin:

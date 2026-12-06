@@ -43,6 +43,25 @@ try {
   assert(desktopChecks.galleryCount >= 1 && desktopChecks.videoCount >= 1, 'Published media missing');
   assert(desktopChecks.videoUrls.every(url => new URL(url).protocol === 'https:'), 'Non-HTTPS video URL detected');
 
+  const schoolLinks = await desktop.evaluate(() => {
+    const ids = ['schoolWebsiteButton', 'schoolWebsiteHero', 'schoolDiscoverButton', 'footerSchoolLink', 'schoolAdmissionsButton'];
+    return Object.fromEntries(ids.map(id => {
+      const el = document.getElementById(id);
+      return [id, el ? { href: el.getAttribute('href'), disabled: el.getAttribute('aria-disabled') } : null];
+    }));
+  });
+  const schoolHref = schoolLinks.schoolWebsiteButton?.href || null;
+  for (const id of ['schoolWebsiteButton', 'schoolWebsiteHero', 'schoolDiscoverButton', 'footerSchoolLink']) {
+    const entry = schoolLinks[id];
+    assert(entry !== null, 'School link missing: ' + id);
+    if (schoolHref === null) assert(entry.href === null && entry.disabled === 'true', 'Unconfigured school link is navigable: ' + id);
+    else assert(entry.href === schoolHref && entry.disabled !== 'true' && (entry.href.startsWith('https://') || entry.href.startsWith('http://')), 'School link invalid: ' + id);
+  }
+  const admissions = schoolLinks.schoolAdmissionsButton;
+  assert(admissions !== null, 'Admissions link missing');
+  if (admissions.href === null) assert(admissions.disabled === 'true', 'Empty admissions URL still navigates');
+  else assert(admissions.disabled !== 'true' && (admissions.href.startsWith('https://') || admissions.href.startsWith('http://')), 'Admissions URL invalid');
+
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
   mobile.setDefaultTimeout(20000);
   await mobile.goto(SITE, { waitUntil: 'domcontentloaded', timeout: 35000 });
@@ -71,6 +90,7 @@ try {
   assert(adminChecks.login && adminChecks.recovery && !adminChecks.oldSignup, 'Current v3 admin entry UI regression');
 
   console.log('PASS: desktop public site, canonical URL, navigation, forms (not submitted), published gallery and videos.');
+  console.log('PASS: optional school and admissions URLs respect configured availability.');
   console.log('PASS: mobile navigation and layout (horizontal overflow ' + overflow + ' px).');
   console.log('PASS: standalone admin login page (no credentials used).');
   console.log('Read-only audit complete. No production records or media were changed.');
