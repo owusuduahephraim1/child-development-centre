@@ -1,0 +1,58 @@
+name: Generate NIS CDC Favicon Assets
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/generate-favicons.yml'
+      - 'scripts/generate-favicons.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cdc-favicon-generator
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Convert official NGO logo into static favicon assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install imaging dependency
+        run: python -m pip install --disable-pip-version-check 'Pillow==11.3.0'
+      - name: Generate favicon and organisation image from existing logo
+        env:
+          CDC_ORGANISATION_LOGO_URL: https://cdc-media.edusentia-enterprise-neon.workers.dev/media/images/migration/website_settings/value/2026/08/66471ec8-6788-4837-b39c-eaa6b967a735.webp
+        run: python scripts/generate-favicons.py
+      - name: Validate generated file formats and dimensions
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          checks = {'favicon.png': (96,96), 'apple-touch-icon.png': (180,180), 'assets/organisation-logo.png': (512,512)}
+          for path, size in checks.items():
+              with Image.open(path) as image:
+                  assert image.format == 'PNG' and image.size == size, (path, image.format, image.size)
+          with Image.open('favicon.ico') as image:
+              assert image.format == 'ICO' and image.size[0] >= 48
+          print('All favicon files validated.')
+          PY
+      - name: Commit static favicon files to source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add favicon.png favicon.ico apple-touch-icon.png assets/organisation-logo.png
+          if git diff --cached --quiet; then
+            echo "Brand favicon files already match the source image."
+          else
+            git commit -m "Publish official NIS CDC static favicon assets"
+            git push origin HEAD:main
+          fi
