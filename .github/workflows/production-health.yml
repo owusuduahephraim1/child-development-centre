@@ -39,6 +39,14 @@ jobs:
           homepage="$(get "$site")"
           grep -F 'Child Development Centre' <<< "$homepage" >/dev/null
           grep -F '<link id="canonicalUrl" rel="canonical" href="https://www.niscdcghana.org/">' <<< "$homepage" >/dev/null
+          # Search engines should receive the canonical page directly, not a redirect or noindex response.
+          homepage_headers="$(mktemp)"
+          homepage_status="$(curl --silent --show-error --connect-timeout 10 --max-time 30 --output /dev/null --dump-header "$homepage_headers" --write-out '%{http_code}' "$site")"
+          test "$homepage_status" = "200" || { echo "Canonical homepage returned HTTP $homepage_status"; exit 1; }
+          if grep -Eiq '^x-robots-tag:.*noindex' "$homepage_headers"; then echo "Homepage has X-Robots-Tag noindex"; exit 1; fi
+          rm -f "$homepage_headers"
+          if grep -Eiq '<meta[^>]+name="robots"[^>]+content="[^"]*noindex' <<< "$homepage"; then echo "Homepage has robots noindex"; exit 1; fi
+          grep -F '<title>NIS Child Development Centre | Child Development &amp; Education in Ghana</title>' <<< "$homepage" >/dev/null
 
           echo "Checking root-domain redirect..."
           final_url="$(curl --fail --silent --show-error --location \
@@ -55,7 +63,8 @@ jobs:
           robots="$(get "${site}robots.txt")"
           sitemap="$(get "${site}sitemap.xml")"
           grep -F "${site}sitemap.xml" <<< "$robots" >/dev/null
-          grep -F "$site" <<< "$sitemap" >/dev/null
+          grep -F '<loc>https://www.niscdcghana.org/</loc>' <<< "$sitemap" >/dev/null
+          if grep -F '<loc>https://niscdcghana.org/' <<< "$sitemap" >/dev/null; then echo "Sitemap includes a redirecting apex URL"; exit 1; fi
 
           echo "Checking public runtime configuration..."
           runtime="$(get "${site}assets/runtime-config.js")"
