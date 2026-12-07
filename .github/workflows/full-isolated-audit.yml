@@ -6,14 +6,11 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '43 5 * * 1'
-  push:
+  # Verify only after the Pages production deployment completed.
+  workflow_run:
+    workflows: ["Deploy Child Development Centre to GitHub Pages"]
+    types: [completed]
     branches: [main]
-    paths:
-      - '.github/workflows/full-isolated-audit.yml'
-      - 'scripts/audit-public.mjs'
-      - 'index.html'
-      - 'admin/index.html'
-      - 'assets/**'
 
 permissions:
   contents: read
@@ -24,6 +21,7 @@ concurrency:
 
 jobs:
   browser-audit:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     name: Public desktop, mobile, media, and admin-entry checks
     runs-on: ubuntu-24.04
     timeout-minutes: 15

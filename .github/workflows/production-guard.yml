@@ -31,6 +31,9 @@ jobs:
             assets/admin-login.v1.0.0.css
             admin/index.html
             scripts/build-pages.mjs
+            scripts/build-section-pages.py
+            assets/section-pages.js
+            assets/section-pages.css
             worker/src/index.js
             worker/wrangler.toml.example
           )
@@ -104,6 +107,14 @@ jobs:
               raise SystemExit('Dynamic favicon override must not replace the Google-crawlable static favicon.')
           if not all(Path(icon).is_file() for icon in ('favicon.png', 'favicon.ico', 'apple-touch-icon.png', 'assets/organisation-logo.png')):
               raise SystemExit('Static favicon/logo files are missing from the repository.')
+          if not all(f'href="/{route}/"' in index for route in ('about','programmes','projects','news','nipe-international-school')):
+              raise SystemExit('Homepage must link to each canonical standalone page.')
+          generator = Path('scripts/build-section-pages.py').read_text(encoding='utf-8')
+          public_pages = Path('assets/section-pages.js').read_text(encoding='utf-8')
+          if 'demonstration' not in generator or 'isDemo' not in public_pages:
+              raise SystemExit('Standalone content must distinguish demos from published activities.')
+          if 'setExternalLink' not in public_pages or "removeAttribute('href')" not in public_pages:
+              raise SystemExit('Standalone school links must respect blank settings.')
           if 'nipeinternationalschool.org' in index or 'nipeinternationalschool.org' in app:
               raise SystemExit('Removed school website must not exist as a hardcoded frontend fallback.')
           if 'configuredSchoolUrl' not in app or 'setSchoolExternalLink' not in app or 'school-link-disabled' not in index:

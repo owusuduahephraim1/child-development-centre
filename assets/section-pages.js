@@ -1,0 +1,145 @@
+/* Independent public information pages for NIS CDC. Read-only Neon access.
+ * Never exposes drafts, donation details, admin data, or demonstration stories.
+ * School link behavior matches the homepage: no URL => no href/redirect.
+ */
+(() => {
+  'use strict';
+  const menu = document.getElementById('seoNavToggle');
+  const nav = document.getElementById('seoNav');
+  if (menu && nav) {
+    menu.addEventListener('click', () => {
+      const open = menu.getAttribute('aria-expanded') !== 'true';
+      menu.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('is-open');
+    }));
+  }
+
+  const cfg = window.CDC_CONFIG || {};
+  let clientPromise;
+  function client() {
+    if (!clientPromise) {
+      clientPromise = (async () => {
+        if (!cfg.neonAuthUrl || !cfg.neonDataApiUrl) throw new Error('Public content service is not configured');
+        const mod = await import('https://cdn.jsdelivr.net/npm/@neondatabase/neon-js@0.7.0-beta/+esm');
+        return mod.createClient({
+          auth: { adapter: mod.SupabaseAuthAdapter(), url: cfg.neonAuthUrl, allowAnonymous: true },
+          dataApi: { url: cfg.neonDataApiUrl }
+        });
+      })();
+    }
+    return clientPromise;
+  }
+  function asText(value) { return String(value == null ? '' : value).trim(); }
+  function isDemo(record) {
+    const title = asText(record.title);
+    const slug = asText(record.slug);
+    const body = asText(record.body || record.description || '');
+    const summary = asText(record.summary || record.excerpt || '');
+    return /^\s*demo[-_]/i.test(slug) || /\(demo\)\s*$/i.test(title)
+      || /^(demo(?:nstration)?|sample|fictional)\b/i.test(summary)
+      || /^(demo(?:nstration)?|educational sample|sample|fictional)\b/i.test(body);
+  }
+  function textNode(tag, value, className) {
+    const el = document.createElement(tag);
+    el.textContent = asText(value);
+    if (className) el.className = className;
+    return el;
+  }
+  function safeExternalUrl(raw) {
+    const text = asText(raw);
+    if (!text) return '';
+    try {
+      const url = new URL(text);
+      return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+    } catch { return ''; }
+  }
+  function setExternalLink(id, raw) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const url = safeExternalUrl(raw);
+    if (!url) {
+      el.removeAttribute('href');
+      el.removeAttribute('target');
+      el.removeAttribute('rel');
+      el.setAttribute('aria-disabled', 'true');
+      el.classList.add('seo-disabled');
+    } else {
+      el.href = url;
+      el.target = '_blank';
+      el.rel = 'noopener noreferrer';
+      el.removeAttribute('aria-disabled');
+      el.removeAttribute('title');
+      el.classList.remove('seo-disabled');
+    }
+  }
+  async function loadPublicItems() {
+    const root = document.getElementById('liveFeed');
+    if (!root) return;
+    const status = document.getElementById('feedStatus');
+    const kind = root.dataset.kind;
+    if (!['programs','projects','news'].includes(kind)) return;
+    try {
+      const db = await client();
+      let result;
+      if (kind === 'news') {
+        result = await db.from('news_articles')
+          .select('title,slug,excerpt,body,category,status,published_at')
+          .eq('status','published').order('published_at',{ascending:false}).limit(40);
+      } else {
+        result = await db.from(kind)
+          .select('title,slug,summary,description,status,is_published')
+          .eq('is_published',true).limit(60);
+      }
+      if (result.error) throw new Error(result.error.message);
+      const items = (result.data || []).filter(x => !isDemo(x));
+      root.replaceChildren();
+      for (const record of items) {
+        const card = document.createElement('article');
+        card.appendChild(textNode('h3', record.title));
+        const summary = asText(record.summary || record.excerpt || record.description);
+        if (summary) card.appendChild(textNode('p',summary.slice(0,450)));
+        if (kind === 'news' && record.published_at) {
+          const date = new Date(record.published_at);
+          if (!Number.isNaN(date.getTime())) {
+            const time = textNode('time',date.toLocaleDateString('en-GH',{year:'numeric',month:'long',day:'numeric'}),'seo-date');
+            time.dateTime = date.toISOString().slice(0,10);
+            card.appendChild(time);
+          }
+        }
+        root.appendChild(card);
+      }
+      if (status) status.textContent = items.length
+        ? 'Showing ' + items.length + ' published ' + (kind === 'news' ? 'news article(s).' : kind + ' record(s).')
+        : 'No non-demonstration published ' + (kind === 'news' ? 'news articles' : kind) + ' are available in this section yet.';
+    } catch (err) {
+      console.error('Section listing could not load',err);
+      if (status) status.textContent = 'The latest records could not be loaded. Please use the main website for current information.';
+    }
+  }
+  async function loadSchool() {
+    if (!document.getElementById('schoolSiteLink')) return;
+    try {
+      const db = await client();
+      const result = await db.from('school_profile')
+        .select('school_name,description,relationship_description,website_url,admissions_url')
+        .limit(1);
+      if (result.error) throw new Error(result.error.message);
+      const school = (result.data || [])[0];
+      if (!school) return;
+      for (const [id,value] of [
+        ['schoolDescription',school.description],
+        ['schoolRelationship',school.relationship_description]
+      ]) {
+        if (asText(value)) document.getElementById(id).textContent = asText(value);
+      }
+      setExternalLink('schoolSiteLink',school.website_url);
+      setExternalLink('schoolAdmissionLink',school.admissions_url);
+    } catch (err) { console.error('School profile could not load',err); }
+  }
+  loadPublicItems();
+  loadSchool();
+})();

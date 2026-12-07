@@ -68,6 +68,35 @@ try {
   if (admissions.href === null) assert(admissions.disabled === 'true', 'Empty admissions URL still navigates');
   else assert(admissions.disabled !== 'true' && (admissions.href.startsWith('https://') || admissions.href.startsWith('http://')), 'Admissions URL invalid');
 
+  // Check each standalone page in the HTML source, without waiting for client-side rendering.
+  const routes = ['about','programmes','projects','news','nipe-international-school'];
+  const sitemapSource = await (await desktop.request.get(SITE + 'sitemap.xml')).text();
+  for (const route of routes) {
+    const address = SITE + route + '/';
+    const response = await desktop.request.get(address, { maxRedirects: 0 });
+    assert(response.status() === 200, 'Standalone page must return HTTP 200: ' + address);
+    const source = await response.text();
+    assert(source.includes('<link rel="canonical" href="' + address + '">'), 'Missing self canonical: ' + route);
+    assert(source.includes('<h1>') && source.includes('<main id="main">'), 'Missing heading/body: ' + route);
+    assert(source.includes('meta name="description"'), 'Unique metadata missing: ' + route);
+    assert(!source.includes('content="noindex'), 'Standalone page excluded from search: ' + route);
+    assert(source.includes('href="/favicon.png"'), 'Brand favicon missing: ' + route);
+    assert(sitemapSource.includes('<loc>' + address + '</loc>'), 'Sitemap omits route: ' + route);
+    if (['news','projects','programmes'].includes(route)) {
+      assert(source.includes('id="liveFeed"'), 'Verified listing missing: ' + route);
+      assert(!source.includes('demo-community-learning-support'), 'Demo records must not be hardcoded as real news: ' + route);
+    }
+  }
+  const standalone = await browser.newPage({ viewport: { width: 1366, height: 920 } });
+  await standalone.goto(SITE + 'nipe-international-school/', { waitUntil: 'domcontentloaded' });
+  await standalone.locator('#schoolSiteLink').waitFor({ state: 'visible' });
+  const standaloneLinks = await standalone.evaluate(() => ['schoolSiteLink','schoolAdmissionLink'].map(id => ({
+    href:document.getElementById(id).getAttribute('href'),disabled:document.getElementById(id).getAttribute('aria-disabled')
+  })));
+  for (const link of standaloneLinks) if(link.href === null)
+    assert(link.disabled === 'true', 'Unconfigured school external link is active');
+  await standalone.close();
+
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
   mobile.setDefaultTimeout(20000);
   await mobile.goto(SITE, { waitUntil: 'domcontentloaded', timeout: 35000 });
@@ -97,6 +126,7 @@ try {
 
   console.log('PASS: desktop public site, canonical URL, navigation, forms (not submitted), published gallery and videos.');
   console.log('PASS: optional school and admissions URLs respect configured availability.');
+  console.log('PASS: five standalone SEO pages and sitemap entries with self-canonical URLs.');
   console.log('PASS: mobile navigation and layout (horizontal overflow ' + overflow + ' px).');
   console.log('PASS: standalone admin login page (no credentials used).');
   console.log('Read-only audit complete. No production records or media were changed.');

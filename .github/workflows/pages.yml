@@ -82,6 +82,18 @@ jobs:
                 exit 1
               fi
               printf '%s' "$page" | grep -F '<link id="canonicalUrl" rel="canonical" href="https://www.niscdcghana.org/">' >/dev/null
+              sitemap="$(curl --fail --silent --show-error --location "${SITE_URL}sitemap.xml")"
+              for route in about programmes projects news nipe-international-school; do
+                url="${SITE_URL}${route}/"
+                response="$(curl --fail --silent --show-error --location "$url")"
+                printf '%s' "$response" | grep -F "<link rel=\"canonical\" href=\"$url\">" >/dev/null
+                printf '%s' "$response" | grep -F '<main id="main">' >/dev/null
+                printf '%s' "$response" | grep -F '<h1>' >/dev/null
+                printf '%s' "$sitemap" | grep -F "<loc>$url</loc>" >/dev/null
+              done
+              if printf '%s' "$sitemap" | grep -F '<loc>https://niscdcghana.org/' >/dev/null; then
+                echo "Sitemap must exclude redirecting apex host"; exit 1
+              fi
               printf '%s' "$page" | grep -F '<link id="siteFavicon" rel="icon" type="image/png" sizes="96x96" href="/favicon.png">' >/dev/null
               printf '%s' "$page" | grep -F '"@type":"Organization"' >/dev/null
               png_file="$(mktemp)"

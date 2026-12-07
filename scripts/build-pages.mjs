@@ -1,5 +1,6 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const root = process.cwd();
 const out = resolve(root, '_site');
@@ -75,14 +76,22 @@ if (seoShareImageUrl) {
 }
 await writeFile(resolve(out, 'index.html'), index);
 
+// Render genuine standalone HTML pages for search engines and visitors.
+const sectionPaths = JSON.parse(execFileSync('python3', ['scripts/build-section-pages.py', out, canonicalUrl], { encoding: 'utf8' }));
+if (sectionPaths.length !== 5 || new Set(sectionPaths).size !== sectionPaths.length) {
+  throw new Error('Section page manifest must contain exactly five unique canonical routes');
+}
+
 const robots = canonicalUrl
   ? `User-agent: *\nAllow: /\n\nSitemap: ${canonicalUrl}sitemap.xml\n`
   : 'User-agent: *\nAllow: /\n';
 await writeFile(resolve(out, 'robots.txt'), robots);
 
-const sitemap = canonicalUrl
-  ? `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${canonicalUrl}</loc></url>\n</urlset>\n`
-  : '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n';
+const sitemapUrls = canonicalUrl ? [canonicalUrl, ...sectionPaths.map(path => canonicalUrl + path)] : [];
+const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
+  + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  + sitemapUrls.map(url => '  <url><loc>' + url + '</loc></url>').join('\n')
+  + '\n</urlset>\n';
 await writeFile(resolve(out, 'sitemap.xml'), sitemap);
 
 console.log(`Prepared GitHub Pages artifact at ${out}`);
