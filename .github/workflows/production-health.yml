@@ -5,10 +5,8 @@ on:
     # Every six hours, UTC; off the top of the hour to reduce scheduling congestion.
     - cron: '17 2,8,14,20 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/production-health.yml'
+  # Do not trigger before the Pages deployment finishes.
+  # Release verification is owned by pages.yml; this monitor runs on a schedule or manually.
 
 permissions:
   contents: read
