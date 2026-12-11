@@ -1,4 +1,5 @@
 import { createClient, SupabaseAuthAdapter as NeonAuthCompatibilityAdapter } from 'https://cdn.jsdelivr.net/npm/@neondatabase/neon-js@0.7.0-beta/+esm';
+import {classifyFundraisingLead,fundraisingLeads,openFollowUpCount,FUNDRAISING_KIND_LABELS} from './fundraising-leads.mjs';
 (()=>{'use strict';
 const $=(id)=>document.getElementById(id), cfg=window.CDC_CONFIG||{};
 let neonClient=null, siteSettings={}, schoolProfile=null, albumTimers=new Map(), albumObservers=[], heroTimer=null, heroSlides=[], currentUser=null, currentAdmin=null, currentModule='overview', queryFailures=[];
@@ -65,6 +66,7 @@ const moduleDefs={
   leadership:{label:'Leadership',group:'people',table:'leadership',fields:['name','title','organisation_type','bio','photo_url','sort_order','is_published'],media:{photo_url:'Profile Photo'},options:{organisation_type:['ngo','school','joint']},roles:['super_admin','ngo_executive','content_admin']},
   documents:{label:'Documents',group:'people',table:'documents',fields:['title','category','description','public_url','is_public'],files:{public_url:'Public Document'},roles:['super_admin','ngo_executive','communications_admin','content_admin']},
   messages:{label:'Messages',group:'engagement',special:'messages',roles:['super_admin','ngo_executive','communications_admin','content_admin']},
+  fundraisingLeads:{label:'Fundraising Follow-up',group:'engagement',special:'fundraisingLeads',roles:['super_admin','ngo_executive','communications_admin','content_admin']},
   newsletter:{label:'Newsletter',group:'engagement',table:'newsletter_subscribers',custom:'newsletter',roles:['super_admin','ngo_executive','communications_admin']},
   donations:{label:'Donation Enquiries',group:'finance',special:'donations',roles:['super_admin','ngo_executive','finance_admin']},
   financeDonors:{label:'Private Donors',group:'finance',special:'donors',roles:['super_admin','ngo_executive','finance_admin']},
@@ -127,10 +129,84 @@ async function renderMessagesAdmin(){
  $('adminModule').innerHTML=`<div class="admin-toolbar"><div><h3>Messages</h3><p>Review, respond to, resolve, archive or permanently remove enquiries according to your role.</p></div></div><div class="donation-filterbar"><label>Status <select id="messageStatusFilter"><option value="">All</option>${MESSAGE_STATUSES.map(s=>`<option value="${s}">${messageStatusLabel(s)}</option>`).join('')}</select></label><label>Search <input id="messageSearch" placeholder="Reference, name, email, subject or category"></label></div><div id="messageList"></div>`;
  const draw=()=>{const status=$('messageStatusFilter').value,needle=$('messageSearch').value.trim().toLowerCase(),filtered=rows.filter(r=>(!status||r.status===status)&&(!needle||[r.reference_code,r.name,r.email,r.phone,r.subject,r.category,r.message].some(v=>String(v||'').toLowerCase().includes(needle))));$('messageList').innerHTML=filtered.length?filtered.map(r=>`<article class="donation-record-card"><div><span class="donation-reference">${escapeHTML(r.reference_code||'Enquiry')}</span><h4>${escapeHTML(r.name||'Unnamed sender')}</h4><p>${escapeHTML(r.subject||r.category||'General enquiry')}</p><small>${escapeHTML(r.email||'')} · ${escapeHTML((r.created_at||'').slice(0,10))}</small></div><div class="donation-card-actions"><span class="status-pill">${messageStatusLabel(r.status)}</span><button class="btn btn-small btn-primary" data-message-detail="${r.id}">View Details</button></div></article>`).join(''):'<div class="empty-state">No messages match this filter.</div>';$('messageList').querySelectorAll('[data-message-detail]').forEach(b=>b.onclick=()=>showMessageDetail(rows.find(r=>String(r.id)===b.dataset.messageDetail)))};$('messageStatusFilter').onchange=draw;$('messageSearch').oninput=draw;draw()
 }
-async function showMessageDetail(message){
+
+/* Restricted read-only view of private contact_messages. An enquiry is not a payment. */
+async function renderFundraisingLeadsAdmin(){
+  resetAdminWorkspaceScroll();
+  if(!currentAdmin || !moduleDefs.fundraisingLeads.roles.includes(currentAdmin.role)){
+    adminMessage('Authorised NGO communication access is required.','error');return;
+  }
+  const {data,error}=await neonClient.from('contact_messages').select('*')
+    .order('created_at',{ascending:false}).limit(500);
+  if(error){
+    $('adminModule').innerHTML='<div class="empty-state">Fundraising enquiries could not be loaded.</div>';
+    adminMessage('Private fundraising contacts unavailable: '+error.message,'error');return;
+  }
+  const rows=fundraisingLeads(data||[]);
+  const count=type=>rows.filter(row=>classifyFundraisingLead(row)?.kind===type).length;
+  const options=Object.entries(FUNDRAISING_KIND_LABELS).map(([value,label])=>
+    '<option value="'+escapeHTML(value)+'">'+escapeHTML(label)+'</option>').join('');
+  const statuses=MESSAGE_STATUSES.map(status=>
+    '<option value="'+escapeHTML(status)+'">'+messageStatusLabel(status)+'</option>').join('');
+  $('adminModule').innerHTML=[
+    '<div class="admin-toolbar"><div><h3>Fundraising Follow-up</h3>',
+    '<p>Review child sponsorship, corporate partnership, school project and donation enquiries. ',
+    'These contacts are not confirmed donations, approved sponsorships or contracts.</p></div>',
+    '<button type="button" class="btn btn-outline" id="fundraisingAllMessages">All Messages</button></div>',
+    '<div class="admin-safety-note"><strong>Confidential follow-up:</strong> ',
+    'Confirm the programme and approved costs, protect learner privacy, and verify the receiving channel. ',
+    'Use actual email correspondence and staff notes. No prospect is a financial receipt.</div>',
+    '<div class="donation-metrics fundraising-lead-metrics">',
+    '<div class="admin-card metric-card"><span>Needs Follow-up</span><strong>',openFollowUpCount(rows),'</strong></div>',
+    '<div class="admin-card metric-card"><span>Child Sponsorship</span><strong>',count('child'),'</strong></div>',
+    '<div class="admin-card metric-card"><span>Corporate Partners</span><strong>',count('corporate'),'</strong></div>',
+    '<div class="admin-card metric-card"><span>School Projects</span><strong>',count('project'),'</strong></div></div>',
+    '<p class="fundraising-lead-caption">Private records only, up to the latest 500 contact messages. ',
+    'Figures count enquiries, never receipts, sponsorship matches or funding totals.</p>',
+    '<div class="fundraising-lead-filters">',
+    '<label>Interest<select id="fundraisingLeadKind"><option value="">All fundraising enquiries</option>',options,'</select></label>',
+    '<label>Status<select id="fundraisingLeadStatus"><option value="">All statuses</option>',statuses,'</select></label>',
+    '<label>Search<input id="fundraisingLeadSearch" placeholder="Reference, name, subject, email or tier" autocomplete="off"></label>',
+    '</div><div id="fundraisingLeadList" aria-live="polite"></div>'
+  ].join('');
+  const draw=()=>{
+    const kind=$('fundraisingLeadKind').value,status=$('fundraisingLeadStatus').value;
+    const search=$('fundraisingLeadSearch').value;
+    const matches=fundraisingLeads(rows,{kind,status,search}),host=$('fundraisingLeadList');
+    host.innerHTML=matches.length?matches.map(row=>{
+      const type=classifyFundraisingLead(row),received=new Date(row.created_at);
+      const age=Number.isFinite(received.getTime())?Math.max(0,Math.floor((Date.now()-received.getTime())/86400000)):null;
+      const tier=type.tier?' · '+type.tier:'',state=String(row.status||'new');
+      const date=Number.isFinite(received.getTime())?received.toLocaleDateString('en-GH'):'Date unavailable';
+      const pending=age!==null&&['new','in_review'].includes(state)?' · '+age+' day(s) awaiting follow-up':'';
+      return [
+        '<article class="donation-record-card fundraising-lead-card"><div class="fundraising-lead-card-copy">',
+        '<span class="donation-reference">',escapeHTML(row.reference_code||'Enquiry'),'</span>',
+        '<h4>',escapeHTML(row.name||'Unnamed enquirer'),'</h4>',
+        '<p>',escapeHTML(FUNDRAISING_KIND_LABELS[type.kind]+tier),'</p>',
+        '<small>',escapeHTML(row.subject||row.category||'Fundraising enquiry'),' · ',escapeHTML(date),
+        escapeHTML(pending),'</small></div><div class="donation-card-actions">',
+        '<span class="status-pill">',messageStatusLabel(state),'</span>',
+        '<button class="btn btn-small btn-primary" type="button" data-fundraising-detail="',
+        escapeHTML(row.id),'">Review Enquiry</button></div></article>'
+      ].join('');
+    }).join(''):'<div class="empty-state">No fundraising enquiries match this filter. No payment or agreement has been inferred.</div>';
+    host.querySelectorAll('[data-fundraising-detail]').forEach(button=>button.onclick=()=>{
+      const lead=matches.find(row=>String(row.id)===button.dataset.fundraisingDetail);
+      if(lead)showMessageDetail(lead,'fundraisingLeads');
+    });
+  };
+  $('fundraisingLeadKind').onchange=draw;
+  $('fundraisingLeadStatus').onchange=draw;
+  $('fundraisingLeadSearch').oninput=draw;
+  $('fundraisingAllMessages').onclick=()=>renderAdminModule('messages');
+  draw();
+}
+
+async function showMessageDetail(message,returnModule='messages'){
  resetAdminWorkspaceScroll();const replySubject='Re: '+(message.subject||message.category||'Your enquiry')+' '+(message.reference_code||'');const mailto=`mailto:${encodeURIComponent(message.email||'')}?subject=${encodeURIComponent(replySubject)}`;
- $('adminModule').innerHTML=`<div class="admin-toolbar"><div><span class="donation-reference">${escapeHTML(message.reference_code||'')}</span><h3>${escapeHTML(message.name||'Enquiry')}</h3><p>${escapeHTML(message.subject||message.category||'General enquiry')}</p></div><button class="btn btn-outline" id="backMessageList">Back</button></div><div class="donation-detail-grid"><section class="admin-card"><h3>Enquiry Details</h3><dl class="detail-list"><div><dt>Email</dt><dd><a href="mailto:${escapeHTML(message.email||'')}">${escapeHTML(message.email||'')}</a></dd></div><div><dt>Phone</dt><dd>${escapeHTML(message.phone||'Not provided')}</dd></div><div><dt>Category</dt><dd>${escapeHTML(message.category||'General')}</dd></div><div><dt>Subject</dt><dd>${escapeHTML(message.subject||'Not supplied')}</dd></div><div><dt>Received</dt><dd>${escapeHTML(new Date(message.created_at).toLocaleString())}</dd></div><div><dt>Status</dt><dd>${messageStatusLabel(message.status)}</dd></div></dl><div class="message-body"><strong>Message</strong><p>${escapeHTML(message.message||'')}</p></div></section><section class="admin-card"><h3>Follow-up</h3><label>Status<select id="messageStatusSelect">${MESSAGE_STATUSES.map(s=>`<option value="${s}" ${message.status===s?'selected':''}>${messageStatusLabel(s)}</option>`).join('')}</select></label><label>Internal Note<textarea id="messageAdminNote" rows="4" maxlength="2000" placeholder="Add an internal follow-up note"></textarea></label>${message.admin_notes?`<div class="admin-safety-note"><strong>Previous Notes</strong><p>${escapeHTML(message.admin_notes)}</p></div>`:''}<div class="admin-actions"><button class="btn btn-primary" id="saveMessageStatus">Save Status</button><a class="btn btn-outline" id="replyMessageEmail" href="${escapeHTML(mailto)}">Reply by Email</a></div>${isSuperAdmin()?`<div class="danger-zone"><strong>Danger Zone</strong><p>Permanent deletion cannot be undone.</p><button class="btn btn-danger" id="deleteMessagePermanent">Delete Message Permanently</button></div>`:''}</section></div>`;
- $('backMessageList').onclick=()=>renderMessagesAdmin();$('saveMessageStatus').onclick=async()=>{const note=$('messageAdminNote').value||null,{data,error}=await neonClient.rpc('set_contact_message_status',{p_message_id:message.id,p_status:$('messageStatusSelect').value,p_note:note});if(error)return adminMessage('Message update failed: '+error.message,'error');message.status=data?.status||$('messageStatusSelect').value;if(note)message.admin_notes=[message.admin_notes,note].filter(Boolean).join('\n');adminMessage('Message updated.');showMessageDetail(message)};$('replyMessageEmail').onclick=async e=>{e.preventDefault();const {error}=await neonClient.rpc('set_contact_message_status',{p_message_id:message.id,p_status:'replied',p_note:'Reply email opened by administrator.'});if(error)return adminMessage('Could not record the reply action: '+error.message,'error');message.status='replied';location.href=mailto};if($('deleteMessagePermanent'))$('deleteMessagePermanent').onclick=()=>permanentDeleteRpc('permanent_delete_contact_message',message.id,'this message',renderMessagesAdmin)
+ $('adminModule').innerHTML=`<div class="admin-toolbar"><div><span class="donation-reference">${escapeHTML(message.reference_code||'')}</span><h3>${escapeHTML(message.name||'Enquiry')}</h3><p>${escapeHTML(message.subject||message.category||'General enquiry')}</p></div><button class="btn btn-outline" id="backMessageList">Back</button></div><div class="donation-detail-grid"><section class="admin-card"><h3>Enquiry Details</h3><dl class="detail-list"><div><dt>Email</dt><dd><a href="mailto:${escapeHTML(message.email||'')}">${escapeHTML(message.email||'')}</a></dd></div><div><dt>Phone</dt><dd>${escapeHTML(message.phone||'Not provided')}</dd></div><div><dt>Category</dt><dd>${escapeHTML(message.category||'General')}</dd></div><div><dt>Subject</dt><dd>${escapeHTML(message.subject||'Not supplied')}</dd></div><div><dt>Received</dt><dd>${escapeHTML(new Date(message.created_at).toLocaleString())}</dd></div><div><dt>Status</dt><dd>${messageStatusLabel(message.status)}</dd></div></dl><div class="message-body"><strong>Message</strong><p>${escapeHTML(message.message||'')}</p></div></section><section class="admin-card"><h3>Follow-up</h3><label>Status<select id="messageStatusSelect">${MESSAGE_STATUSES.map(s=>`<option value="${s}" ${message.status===s?'selected':''}>${messageStatusLabel(s)}</option>`).join('')}</select></label><label>Internal Note<textarea id="messageAdminNote" rows="4" maxlength="2000" placeholder="Add an internal follow-up note"></textarea></label>${message.admin_notes?`<div class="admin-safety-note"><strong>Previous Notes</strong><p>${escapeHTML(message.admin_notes)}</p></div>`:''}<div class="admin-actions"><button class="btn btn-primary" id="saveMessageStatus">Save Status</button><a class="btn btn-outline" id="replyMessageEmail" href="${escapeHTML(mailto)}">Prepare Email</a></div><p class="fundraising-lead-caption">An email draft does not send a message. Once your reply has actually been sent, select Replied and save the status.</p>${isSuperAdmin()?`<div class="danger-zone"><strong>Danger Zone</strong><p>Permanent deletion cannot be undone.</p><button class="btn btn-danger" id="deleteMessagePermanent">Delete Message Permanently</button></div>`:''}</section></div>`;
+ $('backMessageList').onclick=()=>renderAdminModule(returnModule);$('saveMessageStatus').onclick=async()=>{const note=$('messageAdminNote').value||null,{data,error}=await neonClient.rpc('set_contact_message_status',{p_message_id:message.id,p_status:$('messageStatusSelect').value,p_note:note});if(error)return adminMessage('Message update failed: '+error.message,'error');message.status=data?.status||$('messageStatusSelect').value;if(note)message.admin_notes=[message.admin_notes,note].filter(Boolean).join('\n');adminMessage('Message updated.');showMessageDetail(message,returnModule)};if($('deleteMessagePermanent'))$('deleteMessagePermanent').onclick=()=>permanentDeleteRpc('permanent_delete_contact_message',message.id,'this message',renderMessagesAdmin)
 }
 
 async function handlePaymentCallback(){const params=new URLSearchParams(location.search);if(params.get('payment')==='callback'){const status=$('donationStatus');if(status)status.textContent='This static Neon edition does not process payment callbacks in the browser. Please retain your payment reference and contact the organisation for verification.';history.replaceState({},document.title,location.pathname+'#donate');location.hash='donate'}}
@@ -200,6 +276,7 @@ async function renderAdminModule(key){
  if(m.special==='homepage')return renderHomepageAdmin();
  if(m.special==='school')return renderSchoolAdmin();
  if(m.special==='messages')return renderMessagesAdmin();
+ if(m.special==='fundraisingLeads')return renderFundraisingLeadsAdmin();
  if(m.custom==='newsletter')return renderNewsletterAdmin();
  if(m.special==='donations')return renderDonationAdmin();
  if(m.special==='verifiedDonations')return renderVerifiedDonationsAdmin();
