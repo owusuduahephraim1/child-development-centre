@@ -140,6 +140,11 @@
       setExternalLink('schoolAdmissionLink',school.admissions_url);
     } catch (err) { console.error('School profile could not load',err); }
   }
+  // Printable partnership briefing uses the browser's native Print / Save as PDF.
+  // No third-party processor or personal data is involved.
+  const printBrief = document.getElementById('printPartnershipBrief');
+  if (printBrief) printBrief.addEventListener('click', () => window.print());
+
   loadPublicItems();
   loadSchool();
 })();
