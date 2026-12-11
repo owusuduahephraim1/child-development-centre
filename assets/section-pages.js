@@ -144,7 +144,7 @@
         root.appendChild(card);
       }
       if (status) status.textContent = items.length
-        ? 'Showing ' + items.length + ' published  + (kind === 'news' ? 'news article(s).' : kind + ' record(s).')
+        ? 'Showing ' + items.length + ' published ' + (kind === 'news' ? 'news article(s).' : kind + ' record(s).')
         : schoolOnly ? 'No approved, non-demonstration school development projects have been published yet. Please contact the Centre for its current verified priorities.' : 'No non-demonstration published ' + (kind === 'news' ? 'news articles' : kind) + ' are available in this section yet.';
     } catch (err) {
       console.error('Section listing could not load',err);
