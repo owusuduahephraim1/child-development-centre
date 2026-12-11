@@ -185,3 +185,22 @@
 .newsletter form{display:grid;grid-template-columns:minmax(140px,.7fr) minmax(220px,1fr) auto;gap:10px;align-items:center}.newsletter-status{grid-column:1/-1}.payment-online-badge{font-size:.72rem;font-weight:800;color:var(--green)}@media(max-width:700px){.newsletter form{grid-template-columns:1fr}.newsletter form .btn{width:100%}}
 
 .video-section{background:#fff}.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.video-card{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 10px 34px rgba(30,70,50,.06)}.video-frame{aspect-ratio:16/9;background:#06110d}.video-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#06110d}.video-body{padding:18px}.video-body .meta{font-size:.7rem;color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:.08em}.video-body h3{font-size:1.08rem;margin:6px 0}.video-body p{margin:0;color:var(--muted);font-size:.84rem}@media(max-width:700px){.video-grid{grid-template-columns:1fr}.video-body{padding:15px}}
+
+
+/* Responsive school development appeal, scoped to the CDC homepage. */
+.school-funding-appeal{background:#f1f7f1}
+.school-funding-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:clamp(24px,5vw,72px);align-items:center}
+.school-funding-copy h2{font-family:'Playfair Display',Georgia,serif;color:#153f31;font-size:clamp(2rem,3.7vw,3.35rem);line-height:1.16;letter-spacing:-.025em;margin:10px 0 20px}
+.school-funding-copy p{color:#40584c;line-height:1.75;max-width:700px}
+.school-funding-copy .school-funding-note{font-size:.89rem;color:#5b6b60;border-left:3px solid #b0cf74;padding-left:15px}
+.school-funding-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.school-funding-actions .btn{max-width:100%;white-space:normal;text-align:center}
+.school-funding-panel{background:#fff;border:1px solid #dce9dd;padding:clamp(22px,3vw,36px);border-radius:23px;box-shadow:0 20px 48px rgba(17,68,46,.07)}
+.school-funding-panel .mini-label{color:#47775a}
+.school-funding-panel ul{list-style:none;padding:0;margin:20px 0}
+.school-funding-panel li{display:flex;gap:15px;align-items:baseline;padding:16px 0;border-bottom:1px solid #e7eee9}
+.school-funding-panel li span{color:#187152;font-weight:900;font-size:.94rem}
+.school-funding-panel li strong{color:#224637;line-height:1.5}
+.school-funding-trust{display:inline-block;font-size:.92rem;color:#11664a;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+@media(max-width:880px){.school-funding-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:500px){.school-funding-actions{flex-direction:column;align-items:stretch}.school-funding-actions .btn{width:100%}.school-funding-panel{padding:22px}}
