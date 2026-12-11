@@ -155,6 +155,16 @@ pages.update({
           </div>
           <p class="seo-note">Descriptions are partnership opportunities, not announcements that agreements or project funding already exist.</p>
         </section>
+        <section class="seo-panel" id="sponsorship-packages">
+          <h2>Corporate sponsorship packages</h2>
+          <p>Choose an introductory sponsorship tier or propose tailored in-kind support. Amounts are suggested GHS commitments, subject to a verified school project and a written agreement. Package descriptions are proposals, not promises of completed outcomes or tax benefits.</p>
+          <div class="funding-tier-grid">
+            <article class="funding-tier"><span class="tier-name">Bronze</span><strong class="tier-amount">GH¢2,000</strong><p>Discuss contributing towards a defined education, materials or facilities priority.</p><ul><li>Written acknowledgement of a verified contribution</li><li>Relevant approved programme updates</li><li>Recognition only where mutually agreed</li></ul><a class="seo-action" href="/?enquiry=corporate-partnership&amp;tier=Bronze#contact">Enquire about Bronze</a></article>
+            <article class="funding-tier featured"><span class="tier-name">Silver</span><strong class="tier-amount">GH¢5,000</strong><p>Explore a larger contribution to an approved school-development initiative.</p><ul><li>Written agreement and project scope</li><li>Progress updates where reporting is available</li><li>Optional consent-based sponsor acknowledgement</li></ul><a class="seo-action" href="/?enquiry=corporate-partnership&amp;tier=Silver#contact">Enquire about Silver</a></article>
+            <article class="funding-tier"><span class="tier-name">Gold</span><strong class="tier-amount">GH¢10,000+</strong><p>Discuss significant project support, a phased contribution or a customised partnership.</p><ul><li>Costed proposal and defined milestones</li><li>Agreed accountability and reporting plan</li><li>Optional recognition with written permission</li></ul><a class="seo-action" href="/?enquiry=corporate-partnership&amp;tier=Gold#contact">Enquire about Gold</a></article>
+          </div>
+          <p class="seo-note">Sponsorship is charitable or corporate social responsibility support, not an equity investment or a guarantee of financial returns. Package features require the Centre's authorisation and written agreement.</p>
+        </section>
         <section class="seo-panel">
           <h2>How a responsible partnership starts</h2>
           <ol class="funding-steps">
