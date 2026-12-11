@@ -107,6 +107,31 @@ assert(publicApp.includes('initDonationPresets()') && publicApp.includes("btn.te
   'Donation presets and truthful enquiry-only CTA are required');
 assert(!index.includes('PayPal checkout is available') && !donate.includes('PayPal checkout is available'),
   'Unavailable payment methods must not be marketed as active');
+
+// The private fundraising dashboard reads existing RLS-protected contact records;
+// it must not be implemented as a public route or reclassify enquiries as money.
+const leadClassifier = await get('assets/fundraising-leads.mjs');
+assert(leadClassifier.includes("export function classifyFundraisingLead(message)"),
+  'Read-only fundraising classification module not built');
+assert(leadClassifier.includes('return null') && leadClassifier.includes("kind:'child'") &&
+  leadClassifier.includes("kind:'corporate'"), 'Lead types and unmatched-record guard missing');
+assert(publicApp.includes("fundraisingLeads:{label:'Fundraising Follow-up'") &&
+  publicApp.includes("if(m.special==='fundraisingLeads')return renderFundraisingLeadsAdmin();"),
+  'Fundraising enquiries must have an access-controlled admin navigation entry');
+assert(publicApp.includes("async function renderFundraisingLeadsAdmin()") &&
+  publicApp.includes("!moduleDefs.fundraisingLeads.roles.includes(currentAdmin.role)") &&
+  publicApp.includes("from('contact_messages').select('*')"),
+  'Private follow-up must respect current administrator role and existing Neon contact RLS');
+assert(publicApp.includes("showMessageDetail(lead,'fundraisingLeads')") &&
+  publicApp.includes("showMessageDetail(message,returnModule)"),
+  'Lead follow-up navigation must preserve the originating admin module');
+assert(!publicApp.includes("p_note:'Reply email opened by administrator.'"),
+  'Opening an unsent email must not be recorded as a completed reply');
+assert(publicApp.includes('An email draft does not send a message.'),
+  'Admin must be told to mark a message replied only after sending');
+assert(!index.includes('fundraisingLeadList'), 'Private admin lead lists must never appear in public homepage');
+console.log('PASS: private fundraising triage is role-gated and does not fabricate replies or donations.');
+
 console.log('PASS: donor routes, Ghana cedi giving presets, corporate tiers, safe child enquiries, WhatsApp and privacy-gated analytics.');
 console.log('PASS: ten canonical public routes, donor navigation, printable brief, sitemap, and existing donation/contact forms.');
 console.log('PASS: donor language avoids implying payment or completed project without verification.');
