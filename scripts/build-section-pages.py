@@ -83,13 +83,150 @@ pages = {
     }
 }
 
+
+# Funding propositions are invitations to support proposed work, not claims that
+# infrastructure, committed funding, verified outcomes, or tax status exist.
+pages.update({
+    "school-development": {
+        "title": "Help Build Our School | Nipe International School Development Appeal",
+        "desc": "Explore proposed school facility improvements and responsible ways to support Nipe International School through NIS Child Development Centre in Ghana.",
+        "eyebrow": "School development appeal",
+        "heading": "Help create safer, better-equipped learning spaces",
+        "intro": "NIS Child Development Centre is inviting supporters to help plan and fund improvements for Nipe International School. The priorities below are proposals for assessment and costed project development, not construction commitments or completed achievements.",
+        "body": """
+        <section class="seo-panel funding-intro">
+          <p class="funding-kicker">A practical appeal for educational opportunity</p>
+          <h2>What your support could make possible</h2>
+          <p>School leadership has identified the need to improve learning facilities and comfort. Before fundraising targets are published, each proposed project should have a documented needs assessment, a realistic cost estimate, clear responsibilities and the necessary permissions.</p>
+          <div class="funding-actions"><a class="seo-action" href="/#donate">Make a donation enquiry</a><a class="seo-action seo-secondary" href="/corporate-partnerships/">Discuss a partnership</a></div>
+          <p class="seo-note"><strong>Important:</strong> The current website provides a donation enquiry workflow. Submitting an enquiry is not proof that money was paid or received. Only use an online payment method where the website expressly presents a verified, available checkout.</p>
+        </section>
+        <section class="seo-panel">
+          <h2>Priority areas to assess and cost</h2>
+          <div class="seo-cards funding-priorities">
+            <article><span class="funding-number">01</span><h3>Classrooms and furniture</h3><p>Safe, well-ventilated rooms, appropriate seating, desks, lighting and accessible learning spaces.</p></article>
+            <article><span class="funding-number">02</span><h3>Water and sanitation</h3><p>Reliable drinking water, appropriate toilets and handwashing facilities for everyday school use.</p></article>
+            <article><span class="funding-number">03</span><h3>Library and reading</h3><p>Age-appropriate books, shelving, reading areas and teaching resources.</p></article>
+            <article><span class="funding-number">04</span><h3>ICT and digital learning</h3><p>Devices, connectivity, secure storage, maintenance and teacher support for digital learning.</p></article>
+            <article><span class="funding-number">05</span><h3>Play and wellbeing</h3><p>Safe recreation, shade, accessible outdoor areas and learner wellbeing facilities.</p></article>
+            <article><span class="funding-number">06</span><h3>Teaching and inclusion</h3><p>Teaching aids, inclusive educational materials, professional development and learner support.</p></article>
+          </div>
+          <p class="seo-note">These are proposed categories for assessment, not verified claims that every listed facility is absent. Specific needs, budgets and designs require school approval and professional review.</p>
+        </section>
+        <section class="seo-panel">
+          <h2>Proposed school transformation roadmap</h2>
+          <ol class="funding-steps">
+            <li><strong>Assess essential needs.</strong><span>Document current facilities, safety, water, sanitation, and accessibility with the school.</span></li>
+            <li><strong>Publish costed projects.</strong><span>Obtain estimates, permissions, delivery plans and designated project owners.</span></li>
+            <li><strong>Deliver and report.</strong><span>Carry out approved work in accountable phases, documenting milestones and expenditure.</span></li>
+            <li><strong>Sustain improvements.</strong><span>Plan maintenance, staff capability, equipment replacement and ongoing educational use.</span></li>
+          </ol>
+        </section>
+        <section class="seo-panel">
+          <h2>Published project information</h2>
+          <p>Approved non-demonstration projects published by the Centre appear here when available. Funds received and project progress must be supported by organisation records before publication.</p>
+          <div id="liveFeed" data-kind="projects" class="seo-cards"></div>
+          <p id="feedStatus" class="seo-note" role="status">Checking for published project records.</p>
+          <a class="seo-action seo-secondary" href="/projects/">Explore all project reporting</a>
+        </section>
+        <section class="seo-panel funding-cta">
+          <h2>Every contribution begins with a clear purpose</h2>
+          <p>Supporters may discuss one-time gifts, monthly pledges, construction materials, professional services or support for an approved project. Ask for the costed brief and how funds will be tracked before committing.</p>
+          <div class="funding-actions"><a class="seo-action" href="/#donate">Enquire about giving</a><a class="seo-action seo-secondary" href="/accountability/">How accountability works</a></div>
+        </section>
+        """
+    },
+    "corporate-partnerships": {
+        "title": "Corporate Sponsorship & Partnerships | NIS Child Development Centre",
+        "desc": "Learn how businesses, foundations and community partners can discuss accountable school infrastructure and education support with NIS Child Development Centre.",
+        "eyebrow": "Business and institutional partnerships",
+        "heading": "Become a partner in educational opportunity",
+        "intro": "Companies, foundations, professional associations and diaspora groups can explore practical, documented ways to support the development priorities of Nipe International School and the Centre's wider mission.",
+        "body": """
+        <section class="seo-panel">
+          <h2>Partnership pathways</h2>
+          <div class="seo-cards funding-priorities">
+            <article><h3>Classroom development partner</h3><p>Fund or contribute to an independently costed classroom construction or refurbishment project.</p></article>
+            <article><h3>Technology and digital learning partner</h3><p>Contribute suitable devices, internet services, safe technology deployment and maintenance expertise.</p></article>
+            <article><h3>Library and literacy partner</h3><p>Provide appropriate books, furniture, reading resources or technical support.</p></article>
+            <article><h3>Water, sanitation and wellbeing partner</h3><p>Explore support for needs assessed by the school and relevant professionals.</p></article>
+            <article><h3>In-kind and skills partner</h3><p>Offer materials, engineering, architecture, training, logistics or supervised services.</p></article>
+            <article><h3>Long-term development partner</h3><p>Discuss phased commitments with documented reporting and sustainability milestones.</p></article>
+          </div>
+          <p class="seo-note">Descriptions are partnership opportunities, not announcements that agreements or project funding already exist.</p>
+        </section>
+        <section class="seo-panel">
+          <h2>How a responsible partnership starts</h2>
+          <ol class="funding-steps">
+            <li><strong>Enquiry and initial conversation.</strong><span>Describe the organisation, preferred area of support, intended duration and contact details.</span></li>
+            <li><strong>Due diligence and project brief.</strong><span>Review legal credentials, safeguarding controls, approved needs, budgets, procurement and deliverables.</span></li>
+            <li><strong>Written agreement.</strong><span>Confirm responsibilities, restrictions on funds, recognition permissions and reporting commitments.</span></li>
+            <li><strong>Implementation and updates.</strong><span>Publish appropriate milestone evidence and reconcile financial reports with verified records.</span></li>
+          </ol>
+        </section>
+        <section class="seo-panel">
+          <h2>What partners can expect</h2>
+          <div class="seo-cards">
+            <article><h3>Clarity before commitment</h3><p>Project proposals should explain beneficiaries, estimates, timetable, implementation owner and intended results.</p></article>
+            <article><h3>Accountability throughout</h3><p>Written acknowledgements, approved expenditure summaries and relevant progress reporting can be agreed.</p></article>
+            <article><h3>Appropriate recognition</h3><p>Logos, photographs and publicity require permission. Child-identifiable content requires specific safeguarding review.</p></article>
+            <article><h3>No implied investment returns</h3><p>Sponsorship and donations are not equity investments. Any return-seeking arrangement would require separate legal and financial assessment.</p></article>
+          </div>
+        </section>
+        <section class="seo-panel funding-cta">
+          <h2>Request a school development partnership brief</h2>
+          <p>The organisation can prepare a tailored, costed proposal after verifying project details and the prospective partner's interests. This page is a printable introductory brief, not a claim of approved funding.</p>
+          <div class="funding-actions"><a class="seo-action" href="/#contact">Send a partnership enquiry</a><a class="seo-action seo-secondary" href="/school-development/">Explore proposed development needs</a><button class="seo-action seo-secondary funding-print-button" id="printPartnershipBrief" type="button">Print this brief</button></div>
+        </section>
+        """
+    },
+    "accountability": {
+        "title": "Donation Transparency & Project Accountability | NIS CDC",
+        "desc": "Understand NIS Child Development Centre's approach to verified projects, donation acknowledgements, safeguarding, and responsible reporting.",
+        "eyebrow": "Transparency and donor confidence",
+        "heading": "Trust grows through evidence and clear reporting",
+        "intro": "NIS Child Development Centre aims to help donors and partners distinguish proposed work from completed activities, enquiries from confirmed payments and verified results from projections.",
+        "body": """
+        <section class="seo-panel">
+          <h2>What the Centre should publish for each funded project</h2>
+          <div class="seo-cards">
+            <article><h3>Before fundraising</h3><p>An approved needs assessment, realistic supplier quotations, responsible officers, beneficiary context, required permissions and project scope.</p></article>
+            <article><h3>During fundraising</h3><p>A dated funding target, any restrictions on donations, amounts received after reconciliation and a clear description of what remains unfunded.</p></article>
+            <article><h3>During implementation</h3><p>Approved milestones, procurement decisions, expenditure summaries and safeguarding-approved photographs of progress.</p></article>
+            <article><h3>After completion</h3><p>Appropriate outcome evidence, practical maintenance responsibilities, remaining balances and lessons learned.</p></article>
+          </div>
+        </section>
+        <section class="seo-panel">
+          <h2>Understand the difference between an enquiry and a donation</h2>
+          <p><strong>Donation enquiry:</strong> A supporter expresses an intention to contribute. This does not establish that any money has been transferred.</p>
+          <p><strong>Verified donation:</strong> Funds are confirmed through the organisation's authorised financial process, recorded and eligible for an acknowledgement or receipt.</p>
+          <p><strong>Project funding progress:</strong> Reported receipts must be reconciled and linked to the correct purpose before being included in a campaign total. Never treat a pledge or a pending transfer as a completed contribution.</p>
+          <a class="seo-action" href="/#donate">Visit the donation enquiry form</a>
+        </section>
+        <section class="seo-panel">
+          <h2>Governance, safeguarding and privacy</h2>
+          <p>Only approved, current legal registration or licensing information should be published. Partners may request relevant organisational documents and financial reports through authorised channels.</p>
+          <p>Public child-identifiable photographs, stories and video must have appropriate consent and publication approval. Donation records and personal contact information must remain private; public recognition is optional and consent-based.</p>
+          <p>Charitable or tax-deductible status must never be implied without verifiable legal authority. Sponsorship, giving and commercial investment are different arrangements.</p>
+          <div class="funding-actions"><a class="seo-action seo-secondary" href="/#resources">View published resources</a><a class="seo-action seo-secondary" href="/#contact">Request verified documents</a></div>
+        </section>
+        <section class="seo-panel funding-cta">
+          <h2>Evidence first, commitments second</h2>
+          <p>Before approving a major contribution, request the appropriate project proposal, costings, accountability plan and a documented mechanism for receiving and acknowledging funds.</p>
+          <a class="seo-action" href="/corporate-partnerships/">Explore partnership due diligence</a>
+        </section>
+        """
+    }
+})
+
 def page_html(slug: str, item: dict[str,str]) -> str:
     url = base + slug + "/"
     title = html.escape(item["title"], quote=True)
     desc = html.escape(item["desc"], quote=True)
     nav = [
         ("Home", base), ("About", base+"about/"), ("Programmes", base+"programmes/"),
-        ("Projects", base+"projects/"), ("News", base+"news/"),
+        ("Projects", base+"projects/"), ("Build Our School", base+"school-development/"),
+        ("Partnerships", base+"corporate-partnerships/"), ("Transparency", base+"accountability/"), ("News", base+"news/"),
         ("Nipe International School", base+"nipe-international-school/")
     ]
     links = "".join('<a href="'+html.escape(href,quote=True)+'"'+(' aria-current="page"' if href == url else '')+'>'+html.escape(label)+'</a>' for label,href in nav)
