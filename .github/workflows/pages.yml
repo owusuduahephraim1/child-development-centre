@@ -29,6 +29,7 @@ jobs:
           node --check assets/runtime-config.js
           node --check assets/public-runtime.v3.0.0.js
           node --check worker/src/index.js
+          node --check assets/donor-privacy.js
           node --input-type=module --check < assets/app.v3.0.0-neon-r2.js
 
       - name: Build static Pages artifact
@@ -89,7 +90,7 @@ jobs:
               fi
               printf '%s' "$page" | grep -F '<link id="canonicalUrl" rel="canonical" href="https://www.niscdcghana.org/">' >/dev/null
               sitemap="$(curl --fail --silent --show-error --location "${SITE_URL}sitemap.xml")"
-              for route in about programmes projects news nipe-international-school school-development corporate-partnerships accountability; do
+              for route in about programmes projects news nipe-international-school school-development corporate-partnerships accountability sponsor-a-child donate; do
                 url="${SITE_URL}${route}/"
                 response="$(curl --fail --silent --show-error --location "$url")"
                 printf '%s' "$response" | grep -F "<link rel=\"canonical\" href=\"$url\">" >/dev/null
