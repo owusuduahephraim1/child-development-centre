@@ -4,13 +4,13 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const base = 'https://www.niscdcghana.org/';
-const routes = ['about','programmes','projects','news','nipe-international-school','school-development','corporate-partnerships','accountability'];
+const routes = ['about','programmes','projects','news','nipe-international-school','school-development','corporate-partnerships','accountability','sponsor-a-child','donate'];
 const get = path => readFile(resolve('_site', path), 'utf8');
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 
 const index = await get('index.html');
 const sitemap = await get('sitemap.xml');
-const homeLinks = ['/school-development/','/corporate-partnerships/','/accountability/'];
+const homeLinks = ['/school-development/','/corporate-partnerships/','/accountability/','/sponsor-a-child/','/donate/'];
 for (const href of homeLinks) {
   assert(index.includes('href="' + href + '"'), 'Homepage missing donor navigation: ' + href);
 }
@@ -78,5 +78,35 @@ assert(corporateFunding.includes('/?enquiry=corporate-partnership#contact'),
   'Partner CTA must prefill the actual contact enquiry');
 console.log('PASS: demo records excluded from public evidence, school project readiness and enquiry handoff validated.');
 
-console.log('PASS: eight canonical public routes, donor navigation, printable brief, sitemap, and existing donation/contact forms.');
+
+const child = await get('sponsor-a-child/index.html');
+const donate = await get('donate/index.html');
+for(const value of ['Child sponsorship','safeguarding','/?enquiry=child-sponsorship#contact','/?donation_type=monthly']) {
+  assert(child.toLowerCase().includes(value.toLowerCase()), 'Safe child sponsorship journey missing: '+value);
+}
+for(const number of ['50','100','250','500','1,000','2,000']){
+  assert(donate.includes('GH¢'+number), 'Giving amount missing: GH¢'+number);
+}
+assert(donate.includes('enquiry') && donate.includes('PayPal') && donate.includes('Mobile Money'),
+  'Donation page must explain the actual payment readiness');
+for(const level of ['Bronze','Silver','Gold']) {
+  assert(partner.includes(level), 'Corporate sponsorship level missing: '+level);
+}
+for(const value of ['GH¢2,000','GH¢5,000','GH¢10,000+'])
+  assert(partner.includes(value), 'Corporate tier amount missing: '+value);
+for(const value of ['id="suggestedAmountLabel"','data-donation-amount="50"','data-donation-amount="2000"','id="whatsappQuickContact"','id="analyticsConsent"'])
+  assert(index.includes(value), 'Donor-first homepage control missing: '+value);
+const privacy = await get('assets/donor-privacy.js');
+const runtime = await get('assets/runtime-config.js');
+assert(privacy.includes('cdc_ga_consent_v1') && privacy.includes('page_location: cleanPageUrl') && privacy.includes("preference === 'yes'"),
+  'Analytics must be consent-gated and remove potentially private query parameters');
+assert(runtime.includes('analyticsMeasurementId:'), 'Optional analytics config missing');
+assert(sources.includes('loadVerifiedWhatsApp()') && publicApp.includes("waButton.href='https://wa.me/'"),
+  'WhatsApp must use a public verified contact rather than a fabricated number');
+assert(publicApp.includes('initDonationPresets()') && publicApp.includes("btn.textContent='Submit Donation Enquiry'"),
+  'Donation presets and truthful enquiry-only CTA are required');
+assert(!index.includes('PayPal checkout is available') && !donate.includes('PayPal checkout is available'),
+  'Unavailable payment methods must not be marketed as active');
+console.log('PASS: donor routes, Ghana cedi giving presets, corporate tiers, safe child enquiries, WhatsApp and privacy-gated analytics.');
+console.log('PASS: ten canonical public routes, donor navigation, printable brief, sitemap, and existing donation/contact forms.');
 console.log('PASS: donor language avoids implying payment or completed project without verification.');
