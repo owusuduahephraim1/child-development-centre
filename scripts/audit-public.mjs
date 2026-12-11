@@ -81,7 +81,7 @@ try {
   else assert(admissions.disabled !== 'true' && (admissions.href.startsWith('https://') || admissions.href.startsWith('http://')), 'Admissions URL invalid');
 
   // Check each standalone page in the HTML source, without waiting for client-side rendering.
-  const routes = ['about','programmes','projects','news','nipe-international-school','school-development','corporate-partnerships','accountability'];
+  const routes = ['about','programmes','projects','news','nipe-international-school','school-development','corporate-partnerships','accountability','sponsor-a-child','donate'];
   const sitemapSource = await (await desktop.request.get(SITE + 'sitemap.xml')).text();
   for (const route of routes) {
     const address = SITE + route + '/';
@@ -139,7 +139,7 @@ try {
   console.log('PASS: desktop public site, canonical URL, navigation, forms (not submitted), published gallery and videos.');
   console.log('PASS: public activity, impact, partnerships, leaders and resource sections do not expose demonstration seeds as actual evidence.');
   console.log('PASS: optional school and admissions URLs respect configured availability.');
-  console.log('PASS: eight standalone SEO pages and sitemap entries with self-canonical URLs.');
+  console.log('PASS: ten standalone SEO pages and sitemap entries with self-canonical URLs.');
   console.log('PASS: mobile navigation and layout (horizontal overflow ' + overflow + ' px).');
   console.log('PASS: standalone admin login page (no credentials used).');
   console.log('Read-only audit complete. No production records or media were changed.');
