@@ -51,6 +51,14 @@ try {
   assert(desktopChecks.canonical === SITE, 'Production canonical URL mismatch');
   assert(desktopChecks.favicon === SITE + 'favicon.png', 'Search favicon is not the first-party PNG');
   assert(desktopChecks.organisationSchema, 'Organisation structured data is missing');
+  // Verify the private staff dashboard's read-only classification helper is deployed.
+  // No administrator session or donor information is fetched by this check.
+  const fundraiserHelper = await desktop.request.get(SITE + 'assets/fundraising-leads.mjs');
+  assert(fundraiserHelper.ok(), 'Private fundraising classifier asset is missing from the live deployment');
+  const helperSource = await fundraiserHelper.text();
+  assert(helperSource.includes('export function classifyFundraisingLead(message)') &&
+    helperSource.includes('export function fundraisingLeads(rows,'),
+    'Live fundraising classifier asset is incomplete');
   const faviconResponse = await desktop.request.get(SITE + 'favicon.png');
   assert(faviconResponse.ok() && (faviconResponse.headers()['content-type'] || '').includes('image/png'), 'The favicon PNG is not publicly readable');
   assert(desktopChecks.title.includes('Child Development Centre'), 'Incorrect page title');
