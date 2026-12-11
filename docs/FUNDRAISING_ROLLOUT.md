@@ -55,3 +55,37 @@ Do not describe donation intake as instant checkout unless a provider has been c
 - Mobile width and menu behaviour remain usable; partner brief can be printed with the browser.
 - Public API content remains read-only on the standalone pages. No new secret is shipped to the browser.
 - GitHub guard and Pages artifact validation pass before release; read-only live audits pass after release.
+
+
+## Read-only production-data findings, December 11, 2026
+
+The dedicated CDC Neon production project \`icy-salad-56828509\` was inspected without database writes. As of this review:
+
+- 4 projects were published but all clearly marked as demonstrations.
+- 3 campaigns were published but all clearly marked as demonstrations.
+- 3 partners, 2 publicly recognised supporters, 3 leadership records, 4 news articles, 3 events and 4 impact statistics were also published demonstration records.
+- 0 \`donations\` rows had \`status='verified'\`.
+- The CDC payment method named Paystack Secure Online Payment was \`online_enabled=false\`. The live workflow is donation enquiries, not instant card checkout.
+
+The site now filters demo records from its homepage activity, partner, leader, news, resources and impact views, matching the separate public section pages' existing exclusion policy. It does **not** modify, delete or relabel any database records.
+
+### Use the project editor to prepare genuine school funding
+
+Sign in at \`/admin/\`, enter the existing **Projects** module, and add a **new** real project. Do not convert an existing demo project into a real one. The editor now provides:
+
+- Title, summary and evidence-based description.
+- **Category exactly \`Nipe School Development\`** (required to appear on the school fundraising page), location and beneficiaries.
+- Objectives, activities, planned milestones, GHS budget estimate, GHS funding requirement, start and expected-completion dates.
+- Status, consent-approved project image and public publication toggle.
+
+Save the record as **unpublished** while acquiring verified supplier estimates, school approval, beneficiary figures, rights/permissions, safeguarding reviews and an implementable work plan. Only select \`Published = Yes\` after an authorised review and the on-screen publication checklist. For school-specific projects, the editor validates positive budget and funding requirement figures and required narrative fields.
+
+**Caution:** The checklist is an administrative UI publishing control, not a legally binding digital signature or server-enforced attestation. PostgreSQL RLS remains the actual access-control boundary. Future funding claims needing third-party assurance should add dated approvals and a reconciled, project-linked financial ledger.
+
+Approved school-specific project summaries appear dynamically on \`/school-development/\`. For a positive funding requirement, the public card labels the figure explicitly as an **estimated GHS requirement**, not cash raised. The public project card links to the existing contact form with a project-specific prefilled enquiry; the server-side contact RPC still handles submission.
+
+Corporate partnership requests also prefill the existing contact form. These features **do not** allocate donations to projects, charge a payment method, promise a return to investors, or claim financial verification.
+
+### Before broad external fundraising
+
+Obtain real photographs with approval, professional estimates, signed project scope and financial controls. Publish an accurate donor brief once the verified details exist. The existing GitHub Issue #2 tracks those owner evidence and finance acceptance conditions.
