@@ -61,6 +61,24 @@ try {
   assert(desktopChecks.galleryCount >= 1 && desktopChecks.videoCount >= 1, 'Published media missing');
   assert(desktopChecks.videoUrls.every(url => new URL(url).protocol === 'https:'), 'Non-HTTPS video URL detected');
 
+  // Donation controls can be exercised without creating an enquiry or charging money.
+  const choices = await desktop.locator('#donationForm button[data-donation-amount]').count();
+  assert(choices === 6, 'Expected six one-time GHS donation suggestions');
+  await desktop.locator('#donationForm button[data-donation-amount="250"]').click();
+  assert(await desktop.locator('#donationAmount').inputValue() === '250', 'Donation preset did not populate the enquiry amount');
+  assert(await desktop.locator('#donationForm button[data-donation-amount="250"]').getAttribute('aria-pressed') === 'true',
+    'Donation preset selection is not accessible');
+  assert((await desktop.locator('#donationSubmitButton').textContent()).includes('Enquiry'),
+    'Donation CTA must not claim to charge or open checkout');
+  const whatsapp = await desktop.locator('#whatsappQuickContact').evaluate(el=>({hidden:el.hidden,href:el.getAttribute('href')}));
+  if(!whatsapp.hidden)assert(/^https:\/\/wa\.me\/233\d{9}\?text=/.test(whatsapp.href||''),
+    'Public WhatsApp must use a valid configured Ghana contact');
+  const analytics = await desktop.evaluate(() => ({
+    configured: !!String(window.CDC_CONFIG?.analyticsMeasurementId||'').trim(),
+    trackingLoaded: !!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')
+  }));
+  if(!analytics.configured)assert(!analytics.trackingLoaded,'Analytics must remain off without a GA4 property');
+
   const schoolLinks = await desktop.evaluate(() => {
     const ids = ['schoolWebsiteButton', 'schoolWebsiteHero', 'schoolDiscoverButton', 'footerSchoolLink', 'schoolAdmissionsButton'];
     return Object.fromEntries(ids.map(id => {
