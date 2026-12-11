@@ -57,3 +57,31 @@
  .seo-page .seo-footer{display:block}
  .seo-page .seo-footer>div:last-child{margin-top:20px}
 }
+
+
+/* Fundraising information pages: content-first, responsive, printable. */
+.seo-page .funding-kicker{font-size:.85rem!important;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#16644c!important}
+.seo-page .funding-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0 12px}
+.seo-page .funding-actions .seo-action{margin:0}
+.seo-page .funding-priorities article{background:linear-gradient(150deg,#f7fbf7,#fff);border-color:#d8e7dc;min-width:0}
+.seo-page .funding-number{display:inline-block;font-weight:900;color:#197453;letter-spacing:.09em;margin-bottom:14px}
+.seo-page .funding-steps{list-style:none;counter-reset:funding-step;display:grid;gap:13px;padding:0;margin:24px 0}
+.seo-page .funding-steps li{counter-increment:funding-step;display:flex;align-items:start;flex-wrap:wrap;gap:3px 14px;border:1px solid #e0eae2;border-radius:14px;padding:17px 20px;background:#fafdFA}
+.seo-page .funding-steps li:before{content:counter(funding-step,decimal-leading-zero);color:#147351;font-weight:900;min-width:35px}
+.seo-page .funding-steps li strong{color:#194c38;flex:1 1 175px}
+.seo-page .funding-steps li span{color:#52685b;flex:2 1 280px;line-height:1.7}
+.seo-page .funding-cta{background:linear-gradient(120deg,#f1f8f1,#fff)}
+.seo-page .funding-print-button{font:inherit;cursor:pointer}
+@media(max-width:700px){
+  .seo-page .funding-actions{flex-direction:column;align-items:stretch}
+  .seo-page .funding-actions .seo-action{width:100%;text-align:center}
+}
+@media print{
+  .seo-page .site-header,.seo-page .site-footer,.seo-page .seo-back,.seo-page .seo-explore,.seo-page .funding-print-button,.seo-page .seo-actions{display:none!important}
+  .seo-page .seo-hero{padding:22px 0;background:#fff;border:0}
+  .seo-page .seo-body{padding:0}
+  .seo-page .seo-panel{box-shadow:none;break-inside:avoid;border-radius:0;padding:14px 0;margin:0}
+  .seo-page .seo-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .seo-page .seo-cards article{break-inside:avoid}
+  .seo-page .funding-actions a:after{content:" (" attr(href) ")";font-size:8pt;overflow-wrap:anywhere}
+}
