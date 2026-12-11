@@ -152,6 +152,7 @@ jobs:
         run: |
           set -euo pipefail
           node --check assets/section-pages.js
+          node --check assets/donor-privacy.js
           node --check scripts/audit-fundraising.mjs
           python3 -m py_compile scripts/build-section-pages.py
           node scripts/build-pages.mjs
