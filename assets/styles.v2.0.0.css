@@ -266,3 +266,14 @@ body{color:var(--ink)}
 @media(max-width:900px){.support-pathway-grid{grid-template-columns:1fr}.support-pathway-card .btn{width:100%}}
 @media(max-width:520px){.support-pathways{padding:60px 0}.donation-amount-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-consent{left:10px;right:10px;bottom:75px;max-width:none}.whatsapp-quick-contact{right:12px;bottom:12px;padding:11px 14px}.support-pathway-card{padding:23px}}
 @media(prefers-reduced-motion:reduce){.whatsapp-quick-contact{transition:none}.support-pathway-card{transition:none}}
+
+
+/* Keep long donor navigation from crowding the logo on compact desktops. */
+@media(max-width:1180px) and (min-width:981px){
+  .nav-wrap{min-height:78px}
+  .primary-nav{display:none;position:absolute;top:78px;left:max(20px,calc((100vw - 1180px)/2));right:max(20px,calc((100vw - 1180px)/2));z-index:55;max-height:75vh;overflow-y:auto;background:#fff;border:1px solid #dce6f1;padding:15px;box-shadow:0 16px 38px rgba(15,49,82,.15);border-radius:16px;flex-direction:column;align-items:stretch;gap:3px}
+  .primary-nav.open{display:flex}
+  .primary-nav a{display:block;padding:10px 14px}
+  .primary-nav .btn{display:inline-flex;align-self:start}
+  .nav-toggle{display:block;margin-left:auto}
+}
