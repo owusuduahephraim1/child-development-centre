@@ -155,6 +155,16 @@ pages.update({
           </div>
           <p class="seo-note">Descriptions are partnership opportunities, not announcements that agreements or project funding already exist.</p>
         </section>
+        <section class="seo-panel" id="sponsorship-packages">
+          <h2>Corporate sponsorship packages</h2>
+          <p>Choose an introductory sponsorship tier or propose tailored in-kind support. Amounts are suggested GHS commitments, subject to a verified school project and a written agreement. Package descriptions are proposals, not promises of completed outcomes or tax benefits.</p>
+          <div class="funding-tier-grid">
+            <article class="funding-tier"><span class="tier-name">Bronze</span><strong class="tier-amount">GH¢2,000</strong><p>Discuss contributing towards a defined education, materials or facilities priority.</p><ul><li>Written acknowledgement of a verified contribution</li><li>Relevant approved programme updates</li><li>Recognition only where mutually agreed</li></ul><a class="seo-action" href="/?enquiry=corporate-partnership&amp;tier=Bronze#contact">Enquire about Bronze</a></article>
+            <article class="funding-tier featured"><span class="tier-name">Silver</span><strong class="tier-amount">GH¢5,000</strong><p>Explore a larger contribution to an approved school-development initiative.</p><ul><li>Written agreement and project scope</li><li>Progress updates where reporting is available</li><li>Optional consent-based sponsor acknowledgement</li></ul><a class="seo-action" href="/?enquiry=corporate-partnership&amp;tier=Silver#contact">Enquire about Silver</a></article>
+            <article class="funding-tier"><span class="tier-name">Gold</span><strong class="tier-amount">GH¢10,000+</strong><p>Discuss significant project support, a phased contribution or a customised partnership.</p><ul><li>Costed proposal and defined milestones</li><li>Agreed accountability and reporting plan</li><li>Optional recognition with written permission</li></ul><a class="seo-action" href="/?enquiry=corporate-partnership&amp;tier=Gold#contact">Enquire about Gold</a></article>
+          </div>
+          <p class="seo-note">Sponsorship is charitable or corporate social responsibility support, not an equity investment or a guarantee of financial returns. Package features require the Centre's authorisation and written agreement.</p>
+        </section>
         <section class="seo-panel">
           <h2>How a responsible partnership starts</h2>
           <ol class="funding-steps">
@@ -219,15 +229,91 @@ pages.update({
     }
 })
 
+
+# Donor-first routes are editorial information and enquiry entry points.
+# They are not evidence that payment processors or named child sponsorships are live.
+pages.update({
+    "sponsor-a-child": {
+        "title": "Sponsor a Child | Responsible Education Support | NIS CDC Ghana",
+        "desc": "Enquire about supporting education, learning materials and child wellbeing through NIS Child Development Centre in Ghana. Child sponsorship information protects family privacy.",
+        "eyebrow": "Sponsor a Child",
+        "heading": "Help open opportunities for a child's education",
+        "intro": "An individual or organisation can express interest in supporting education and child development. Sponsorship arrangements are confirmed only after safeguarding, programme eligibility, approved costs and written terms have been verified.",
+        "body": """
+        <section class="seo-panel">
+          <h2>What your support could make possible</h2>
+          <div class="seo-cards funding-priorities">
+            <article><h3>Learning materials</h3><p>Books, practical classroom resources and age-appropriate supplies, where an approved learner-support plan identifies a need.</p></article>
+            <article><h3>Access to education</h3><p>Support for educational participation through properly assessed and approved scholarship or school-support opportunities.</p></article>
+            <article><h3>Wellbeing and inclusion</h3><p>Child-centred participation and appropriate support without exposing family circumstances or sensitive records.</p></article>
+            <article><h3>Responsible updates</h3><p>Where agreed, sponsors can receive appropriate activity and expenditure updates. Identifiable learner information is never a default benefit.</p></article>
+          </div>
+          <p class="seo-note"><strong>Programme readiness:</strong> This page invites enquiries. It does not mean individual children have been listed for sponsorship, that a matching scheme is already operating, or that all proposed services are funded.</p>
+        </section>
+        <section class="seo-panel">
+          <h2>How sponsorship begins</h2>
+          <div class="funding-steps">
+            <article><span>01</span><div><h3>Tell us how you would like to help</h3><p>Individuals, families and companies can ask about one-time, monthly or in-kind education support.</p></div></article>
+            <article><span>02</span><div><h3>Review a verified sponsorship proposal</h3><p>The Centre confirms eligible programmes, school oversight, costs, appropriate restrictions and reporting arrangements.</p></div></article>
+            <article><span>03</span><div><h3>Agree the terms and payment channel</h3><p>Only authorised receiving arrangements and confirmed transactions lead to a donation acknowledgement.</p></div></article>
+          </div>
+        </section>
+        <section class="seo-panel funding-cta">
+          <h2>Start a child sponsorship enquiry</h2>
+          <p>Contact the Centre for the current approved opportunities. You do not need to submit a child's personal information to start a conversation.</p>
+          <div class="funding-actions"><a class="seo-action" href="/?enquiry=child-sponsorship#contact">Enquire about child sponsorship</a><a class="seo-action seo-secondary" href="/?donation_type=monthly&amp;donation_designation=Scholarships#donate">Explore monthly giving</a><a class="seo-action seo-secondary" href="/accountability/">Read our safeguarding and accountability approach</a></div>
+        </section>
+        """
+    },
+    "donate": {
+        "title": "Donate to Support Children and Education | NIS CDC Ghana",
+        "desc": "Explore Ghana cedi giving options from GH¢50 to GH¢2,000, request a donation, and learn how NIS Child Development Centre confirms payments and receipts.",
+        "eyebrow": "Make a difference",
+        "heading": "Choose how you would like to support children",
+        "intro": "Choose an amount and tell us your preferred cause. The current site records a donation enquiry and explains the next steps; submitting an enquiry does not transfer funds.",
+        "body": """
+        <section class="seo-panel">
+          <h2>Choose your giving amount</h2>
+          <p>Amounts are suggestions, not fixed programme prices. You can also enter a custom amount in the donation enquiry form.</p>
+          <div class="funding-amount-grid" aria-label="Suggested one-time donation amounts in Ghana cedis">
+            <a href="/?donation_amount=50#donate">GH¢50</a>
+            <a href="/?donation_amount=100#donate">GH¢100</a>
+            <a href="/?donation_amount=250#donate">GH¢250</a>
+            <a href="/?donation_amount=500#donate">GH¢500</a>
+            <a href="/?donation_amount=1000#donate">GH¢1,000</a>
+            <a href="/?donation_amount=2000#donate">GH¢2,000</a>
+          </div>
+          <div class="funding-actions"><a class="seo-action" href="/#donate">Choose a custom amount</a><a class="seo-action seo-secondary" href="/sponsor-a-child/">Consider monthly sponsorship</a></div>
+        </section>
+        <section class="seo-panel">
+          <h2>Payment method availability</h2>
+          <div class="seo-cards">
+            <article><h3>Mobile Money</h3><p>MoMo payment acceptance requires an approved NGO merchant account and tested payment confirmation. Do not send funds to an unverified number.</p></article>
+            <article><h3>Debit or credit card</h3><p>Secure hosted checkout can be enabled after Paystack or another provider is configured and end-to-end reconciliation succeeds.</p></article>
+            <article><h3>PayPal</h3><p>Not offered as a live receiving channel until merchant eligibility, account ownership and settlement arrangements are verified.</p></article>
+            <article><h3>Manual giving</h3><p>The Centre can explain authorised options in response to an enquiry. Confirmation and receipts follow verified receipt of funds.</p></article>
+          </div>
+          <p class="seo-note">The donation form is an <strong>enquiry</strong>, not a live checkout. There is no instant card, MoMo or PayPal charge from this page.</p>
+        </section>
+        <section class="seo-panel funding-cta">
+          <h2>Give confidently, with clear records</h2>
+          <p>Tell us the cause you wish to support. We will distinguish your expression of interest from an actual confirmed gift and provide financial documentation as appropriate.</p>
+          <div class="funding-actions"><a class="seo-action" href="/#donate">Open the donation form</a><a class="seo-action seo-secondary" href="/accountability/">See transparency commitments</a></div>
+        </section>
+        """
+    }
+})
+
 def page_html(slug: str, item: dict[str,str]) -> str:
     url = base + slug + "/"
     title = html.escape(item["title"], quote=True)
     desc = html.escape(item["desc"], quote=True)
     nav = [
-        ("Home", base), ("About", base+"about/"), ("Programmes", base+"programmes/"),
-        ("Projects", base+"projects/"), ("Build Our School", base+"school-development/"),
-        ("Partnerships", base+"corporate-partnerships/"), ("Transparency", base+"accountability/"), ("News", base+"news/"),
-        ("Nipe International School", base+"nipe-international-school/")
+        ("Home", base), ("About Us", base+"about/"), ("Sponsor a Child", base+"sponsor-a-child/"),
+        ("Donate", base+"donate/"), ("Partner With Us", base+"corporate-partnerships/"),
+        ("Transparency", base+"accountability/"), ("Build Our School", base+"school-development/"),
+        ("Programmes", base+"programmes/"), ("Projects", base+"projects/"),
+        ("News", base+"news/"), ("Nipe International School", base+"nipe-international-school/")
     ]
     links = "".join('<a href="'+html.escape(href,quote=True)+'"'+(' aria-current="page"' if href == url else '')+'>'+html.escape(label)+'</a>' for label,href in nav)
     related = "".join('<a href="'+html.escape(href,quote=True)+'">'+html.escape(label)+'</a>' for label,href in nav[1:] if href!=url)
@@ -246,7 +332,7 @@ def page_html(slug: str, item: dict[str,str]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0f5c45">
+  <meta name="theme-color" content="#12365b">
   <meta name="description" content="{desc}">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="{html.escape(url,quote=True)}">
@@ -268,6 +354,7 @@ def page_html(slug: str, item: dict[str,str]) -> str:
   <title>{title}</title>
   <script src="/assets/runtime-config.js"></script>
   <script src="/assets/section-pages.js" defer></script>
+  <script src="/assets/donor-privacy.js" defer></script>
 </head>
 <body class="seo-page">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -284,7 +371,9 @@ def page_html(slug: str, item: dict[str,str]) -> str:
     <aside class="seo-explore" aria-label="Explore other pages"><h2>Continue exploring</h2><div>{related}<a href="/#contact">Contact the Centre</a></div></aside>
   </div>
 </main>
-<footer class="site-footer"><div class="container seo-footer"><div><strong>NIS Child Development Centre</strong><p>Child development, community and education in Ghana.</p></div><div><a href="/">Home</a><a href="/#contact">Contact</a><a href="/#resources">Safeguarding and resources</a></div></div></footer>
+<footer class="site-footer"><div class="container seo-footer"><div><strong>NIS Child Development Centre</strong><p>Child development, community and education in Ghana.</p></div><div><a href="/">Home</a><a href="/donate/">Donate</a><a href="/sponsor-a-child/">Sponsor a Child</a><a href="/corporate-partnerships/">Partner With Us</a><a href="/accountability/">Transparency</a><a href="/#contact">Contact</a></div></div></footer>
+<a id="whatsappQuickContact" class="whatsapp-quick-contact" target="_blank" rel="noopener noreferrer" aria-label="Chat with NIS Child Development Centre on WhatsApp" hidden><span aria-hidden="true">✦</span> WhatsApp</a>
+<div id="analyticsConsent" class="analytics-consent" role="region" aria-label="Website analytics preference" hidden><p>May we use privacy-conscious analytics to understand website visits? Optional, and not required for donations or enquiries.</p><div><button type="button" id="analyticsAllow">Allow analytics</button><button type="button" id="analyticsDecline">No thanks</button></div></div>
 </body></html>
 """
 
