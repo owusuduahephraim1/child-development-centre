@@ -354,6 +354,7 @@ def page_html(slug: str, item: dict[str,str]) -> str:
   <title>{title}</title>
   <script src="/assets/runtime-config.js"></script>
   <script src="/assets/section-pages.js" defer></script>
+  <script src="/assets/donor-privacy.js" defer></script>
 </head>
 <body class="seo-page">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -370,7 +371,9 @@ def page_html(slug: str, item: dict[str,str]) -> str:
     <aside class="seo-explore" aria-label="Explore other pages"><h2>Continue exploring</h2><div>{related}<a href="/#contact">Contact the Centre</a></div></aside>
   </div>
 </main>
-<footer class="site-footer"><div class="container seo-footer"><div><strong>NIS Child Development Centre</strong><p>Child development, community and education in Ghana.</p></div><div><a href="/">Home</a><a href="/#contact">Contact</a><a href="/#resources">Safeguarding and resources</a></div></div></footer>
+<footer class="site-footer"><div class="container seo-footer"><div><strong>NIS Child Development Centre</strong><p>Child development, community and education in Ghana.</p></div><div><a href="/">Home</a><a href="/donate/">Donate</a><a href="/sponsor-a-child/">Sponsor a Child</a><a href="/corporate-partnerships/">Partner With Us</a><a href="/accountability/">Transparency</a><a href="/#contact">Contact</a></div></div></footer>
+<a id="whatsappQuickContact" class="whatsapp-quick-contact" target="_blank" rel="noopener noreferrer" aria-label="Chat with NIS Child Development Centre on WhatsApp" hidden><span aria-hidden="true">✦</span> WhatsApp</a>
+<div id="analyticsConsent" class="analytics-consent" role="region" aria-label="Website analytics preference" hidden><p>May we use privacy-conscious analytics to understand website visits? Optional, and not required for donations or enquiries.</p><div><button type="button" id="analyticsAllow">Allow analytics</button><button type="button" id="analyticsDecline">No thanks</button></div></div>
 </body></html>
 """
 
