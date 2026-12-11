@@ -45,5 +45,38 @@ for (const text of ['Donation enquiry','Verified donation','safeguarding','tax-d
 const sources = await get('assets/section-pages.js');
 assert(sources.includes('isDemo') && sources.includes("removeAttribute('href')"), 'Existing demo and school-link guards missing');
 assert(sources.includes("printPartnershipBrief"), 'Printable partner brief handler missing');
+
+// Evidence-only publishing is necessary because the original CDC project,
+// campaign, leadership, partner and public-impact records contain demo seeds.
+const publicApp = await get('assets/app.v3.0.0-neon-r2.js');
+const projectListing = await get('assets/section-pages.js');
+const schoolFunding = await get('school-development/index.html');
+const corporateFunding = await get('corporate-partnerships/index.html');
+assert(publicApp.includes('function isDemoPublicRecord(row)'), 'Public demo exclusion helper missing');
+for (const name of ['loadImpact','loadFeed','loadNews','loadEvents','loadLeadership','loadSupporters','loadResources']) {
+  const start = publicApp.indexOf('async function ' + name + '(');
+  assert(start !== -1, 'Public evidence check missing: ' + name);
+  const end = publicApp.indexOf('\n', start);
+  assert(publicApp.slice(start,end).includes('isDemoPublicRecord('), 'Demo content can leak from ' + name);
+}
+assert(publicApp.includes('projectPublicationReviewed') && publicApp.includes('nipe school development'),
+  'Admin project readiness gate missing');
+assert(publicApp.includes("async function prefillFundingEnquiry()"),
+  'Verified project-to-contact intake handoff missing');
+assert(publicApp.includes(".eq('id',id).eq('is_published',true)"),
+  'Project prefill must resolve a published record before using its title');
+assert(schoolFunding.includes('data-school-only="true"'),
+  'School development should show school-specific approved projects only');
+assert(projectListing.includes("schoolOnly = root.dataset.schoolOnly === 'true'") &&
+  projectListing.includes("!isDemo(x)") &&
+  projectListing.includes("asText(x.category).toLowerCase() === 'nipe school development'"),
+  'School project selection must exclude demo records and unrelated projects');
+assert(projectListing.includes('Estimated funding requirement') &&
+  !projectListing.includes('record.funding_received'),
+  'School project estimates must not claim unverified money received');
+assert(corporateFunding.includes('/?enquiry=corporate-partnership#contact'),
+  'Partner CTA must prefill the actual contact enquiry');
+console.log('PASS: demo records excluded from public evidence, school project readiness and enquiry handoff validated.');
+
 console.log('PASS: eight canonical public routes, donor navigation, printable brief, sitemap, and existing donation/contact forms.');
 console.log('PASS: donor language avoids implying payment or completed project without verification.');

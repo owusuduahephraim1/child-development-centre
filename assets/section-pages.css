@@ -85,3 +85,11 @@
   .seo-page .seo-cards article{break-inside:avoid}
   .seo-page .funding-actions a:after{content:" (" attr(href) ")";font-size:8pt;overflow-wrap:anywhere}
 }
+
+
+/* Approved project summaries remain legible on phones and printouts. */
+.seo-page .seo-project-facts{display:grid;grid-template-columns:minmax(105px,0.45fr) minmax(0,1.55fr);gap:7px 12px;margin:18px 0;overflow-wrap:anywhere}
+.seo-page .seo-project-facts dt{font-size:.83rem;color:#526b5f;font-weight:800}
+.seo-page .seo-project-facts dd{font-size:.88rem;color:#284b3a;margin:0;line-height:1.55}
+.seo-page .seo-project-estimate{padding:12px 14px;border-radius:10px;background:#edf5ed;border:1px solid #d8e5d6;font-size:.88rem;line-height:1.5}
+@media(max-width:520px){.seo-page .seo-project-facts{grid-template-columns:minmax(0,1fr);gap:3px}.seo-page .seo-project-facts dd{margin-bottom:9px}}

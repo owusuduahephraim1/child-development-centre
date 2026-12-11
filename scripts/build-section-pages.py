@@ -125,8 +125,8 @@ pages.update({
         <section class="seo-panel">
           <h2>Published project information</h2>
           <p>Approved non-demonstration projects published by the Centre appear here when available. Funds received and project progress must be supported by organisation records before publication.</p>
-          <div id="liveFeed" data-kind="projects" class="seo-cards"></div>
-          <p id="feedStatus" class="seo-note" role="status">Checking for published project records.</p>
+          <div id="liveFeed" data-kind="projects" data-school-only="true" class="seo-cards"></div>
+          <p id="feedStatus" class="seo-note" role="status">Checking for approved school development projects.</p>
           <a class="seo-action seo-secondary" href="/projects/">Explore all project reporting</a>
         </section>
         <section class="seo-panel funding-cta">
@@ -176,7 +176,7 @@ pages.update({
         <section class="seo-panel funding-cta">
           <h2>Request a school development partnership brief</h2>
           <p>The organisation can prepare a tailored, costed proposal after verifying project details and the prospective partner's interests. This page is a printable introductory brief, not a claim of approved funding.</p>
-          <div class="funding-actions"><a class="seo-action" href="/#contact">Send a partnership enquiry</a><a class="seo-action seo-secondary" href="/school-development/">Explore proposed development needs</a><button class="seo-action seo-secondary funding-print-button" id="printPartnershipBrief" type="button">Print this brief</button></div>
+          <div class="funding-actions"><a class="seo-action" href="/?enquiry=corporate-partnership#contact">Send a partnership enquiry</a><a class="seo-action seo-secondary" href="/school-development/">Explore proposed development needs</a><button class="seo-action seo-secondary funding-print-button" id="printPartnershipBrief" type="button">Print this brief</button></div>
         </section>
         """
     },

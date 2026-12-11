@@ -22,6 +22,18 @@ try {
   await desktop.locator('#heroTitle').waitFor({ state: 'visible' });
   await requirePublishedContent(desktop);
 
+
+  // Production should never present seeded demo records as actual NGO work.
+  await desktop.waitForFunction(() => (document.querySelector('#programFeed')?.textContent || '').trim().length > 0, null, {timeout: 35000});
+  const demoViolations = await desktop.evaluate(() => {
+    const targets = ['#programFeed','#newsGrid','#eventsGrid','#impactCards','#impactStats','#partnerLogoGrid','#supporterGrid','#leadershipGrid','#resourceList'];
+    return targets.filter(selector => {
+      const value = document.querySelector(selector)?.textContent || '';
+      return /\(\s*Demo\s*\)/i.test(value) || /(?:^|\n)\s*Demo (?:Executive|Programmes|Community|Education|Health|Supporter|Learning)/i.test(value);
+    });
+  });
+  assert(demoViolations.length === 0, 'Demonstration content appeared as verified public evidence in: ' + demoViolations.join(', '));
+
   const desktopChecks = await desktop.evaluate(() => ({
     canonical: document.querySelector('link[rel="canonical"]')?.href || '',
     favicon: document.querySelector('link[rel="icon"]')?.href || '',
@@ -125,6 +137,7 @@ try {
   assert(adminChecks.login && adminChecks.recovery && !adminChecks.oldSignup, 'Current v3 admin entry UI regression');
 
   console.log('PASS: desktop public site, canonical URL, navigation, forms (not submitted), published gallery and videos.');
+  console.log('PASS: public activity, impact, partnerships, leaders and resource sections do not expose demonstration seeds as actual evidence.');
   console.log('PASS: optional school and admissions URLs respect configured availability.');
   console.log('PASS: eight standalone SEO pages and sitemap entries with self-canonical URLs.');
   console.log('PASS: mobile navigation and layout (horizontal overflow ' + overflow + ' px).');
