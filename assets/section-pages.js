@@ -81,6 +81,7 @@
     if (!root) return;
     const status = document.getElementById('feedStatus');
     const kind = root.dataset.kind;
+    const schoolOnly = root.dataset.schoolOnly === 'true';
     if (!['programs','projects','news'].includes(kind)) return;
     try {
       const db = await client();
@@ -89,13 +90,17 @@
         result = await db.from('news_articles')
           .select('title,slug,excerpt,body,category,status,published_at')
           .eq('status','published').order('published_at',{ascending:false}).limit(40);
+      } else if (kind === 'projects') {
+        result = await db.from('projects')
+          .select('id,title,slug,summary,description,status,is_published,category,location,beneficiaries,objectives,milestones,budget,funding_requirement')
+          .eq('is_published',true).limit(60);
       } else {
         result = await db.from(kind)
           .select('title,slug,summary,description,status,is_published')
           .eq('is_published',true).limit(60);
       }
       if (result.error) throw new Error(result.error.message);
-      const items = (result.data || []).filter(x => !isDemo(x));
+      const items = (result.data || []).filter(x => !isDemo(x) && (!schoolOnly || asText(x.category).toLowerCase() === 'nipe school development'));
       root.replaceChildren();
       for (const record of items) {
         const card = document.createElement('article');
@@ -110,11 +115,37 @@
             card.appendChild(time);
           }
         }
+
+        if (kind === 'projects') {
+          const details = document.createElement('dl');
+          details.className = 'seo-project-facts';
+          for (const [label, value] of [['Focus',record.category],['Location',record.location],['Who benefits',record.beneficiaries],['Milestones',record.milestones]]) {
+            if (!asText(value)) continue;
+            const dt=textNode('dt',label),dd=textNode('dd',asText(value).slice(0,480));
+            details.append(dt,dd);
+          }
+          if(details.children.length)card.appendChild(details);
+          if (asText(record.category).toLowerCase() === 'nipe school development') {
+            // These are organisation estimates, never a verified donor-receipts counter.
+            const target=Number(record.funding_requirement);
+            if(Number.isFinite(target)&&target>0) {
+              const formatted=new Intl.NumberFormat('en-GH',{style:'currency',currency:'GHS',maximumFractionDigits:2}).format(target);
+              card.appendChild(textNode('p','Estimated funding requirement: '+formatted+'. Planning estimate, not confirmed donations.','seo-project-estimate'));
+            }
+            if (/^[0-9a-f-]{36}$/i.test(asText(record.id))) {
+              const link=document.createElement('a');
+              link.className='seo-action seo-secondary';
+              link.textContent='Request this project brief';
+              link.href='/?support_project='+encodeURIComponent(record.id)+'#contact';
+              card.appendChild(link);
+            }
+          }
+        }
         root.appendChild(card);
       }
       if (status) status.textContent = items.length
-        ? 'Showing ' + items.length + ' published ' + (kind === 'news' ? 'news article(s).' : kind + ' record(s).')
-        : 'No non-demonstration published ' + (kind === 'news' ? 'news articles' : kind) + ' are available in this section yet.';
+        ? 'Showing ' + items.length + ' published  + (kind === 'news' ? 'news article(s).' : kind + ' record(s).')
+        : schoolOnly ? 'No approved, non-demonstration school development projects have been published yet. Please contact the Centre for its current verified priorities.' : 'No non-demonstration published ' + (kind === 'news' ? 'news articles' : kind) + ' are available in this section yet.';
     } catch (err) {
       console.error('Section listing could not load',err);
       if (status) status.textContent = 'The latest records could not be loaded. Please use the main website for current information.';
