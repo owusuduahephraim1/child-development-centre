@@ -78,8 +78,10 @@ await writeFile(resolve(out, 'index.html'), index);
 
 // Render genuine standalone HTML pages for search engines and visitors.
 const sectionPaths = JSON.parse(execFileSync('python3', ['scripts/build-section-pages.py', out, canonicalUrl], { encoding: 'utf8' }));
-if (sectionPaths.length !== 5 || new Set(sectionPaths).size !== sectionPaths.length) {
-  throw new Error('Section page manifest must contain exactly five unique canonical routes');
+const expectedSections = ['about/', 'programmes/', 'projects/', 'news/', 'nipe-international-school/', 'school-development/', 'corporate-partnerships/', 'accountability/'];
+if (sectionPaths.length !== expectedSections.length || new Set(sectionPaths).size !== sectionPaths.length ||
+    expectedSections.some(path => !sectionPaths.includes(path))) {
+  throw new Error('Section page manifest must contain eight unique approved canonical routes');
 }
 
 const robots = canonicalUrl

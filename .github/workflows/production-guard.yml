@@ -145,6 +145,18 @@ jobs:
           print('CDC v3 runtime is isolated from old CDC and Edusentia resources.')
           PY
 
+      - name: Audit generated fundraising pages and preserve donation flows
+        shell: bash
+        env:
+          CDC_CANONICAL_URL: https://www.niscdcghana.org/
+        run: |
+          set -euo pipefail
+          node --check assets/section-pages.js
+          node --check scripts/audit-fundraising.mjs
+          python3 -m py_compile scripts/build-section-pages.py
+          node scripts/build-pages.mjs
+          node scripts/audit-fundraising.mjs
+
       - name: Reject obvious secret material
         shell: bash
         run: |

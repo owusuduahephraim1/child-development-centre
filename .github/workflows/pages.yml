@@ -42,6 +42,12 @@ jobs:
           CDC_SCHOOL_LOGO_URL: ""
         run: node scripts/build-pages.mjs
 
+      - name: Verify donor pages and canonical sitemap before deployment
+        run: |
+          set -euo pipefail
+          node --check assets/section-pages.js
+          node scripts/audit-fundraising.mjs
+
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
@@ -83,7 +89,7 @@ jobs:
               fi
               printf '%s' "$page" | grep -F '<link id="canonicalUrl" rel="canonical" href="https://www.niscdcghana.org/">' >/dev/null
               sitemap="$(curl --fail --silent --show-error --location "${SITE_URL}sitemap.xml")"
-              for route in about programmes projects news nipe-international-school; do
+              for route in about programmes projects news nipe-international-school school-development corporate-partnerships accountability; do
                 url="${SITE_URL}${route}/"
                 response="$(curl --fail --silent --show-error --location "$url")"
                 printf '%s' "$response" | grep -F "<link rel=\"canonical\" href=\"$url\">" >/dev/null
