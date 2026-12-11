@@ -51,6 +51,8 @@ const defaultCanonical = repoOwner && repoName
 
 const canonicalUrl = cleanUrl(process.env.CDC_CANONICAL_URL || defaultCanonical);
 const seoShareImageUrl = absoluteUrl(process.env.CDC_SEO_SHARE_IMAGE_URL);
+const ga4Candidate = String(process.env.CDC_GA4_MEASUREMENT_ID || '').trim();
+const analyticsMeasurementId = /^G-[A-Z0-9]{4,15}$/.test(ga4Candidate) ? ga4Candidate : '';
 const config = `window.CDC_CONFIG = {
   neonAuthUrl: ${js(process.env.CDC_NEON_AUTH_URL)},
   neonDataApiUrl: ${js(process.env.CDC_NEON_DATA_API_URL)},
@@ -58,7 +60,8 @@ const config = `window.CDC_CONFIG = {
   version: "3.0.0",
   videoUploadWorkerUrl: ${js(process.env.CDC_MEDIA_WORKER_URL)},
   bootstrapOrganisationLogo: ${js(process.env.CDC_ORGANISATION_LOGO_URL)},
-  bootstrapSchoolLogo: ${js(process.env.CDC_SCHOOL_LOGO_URL)}
+  bootstrapSchoolLogo: ${js(process.env.CDC_SCHOOL_LOGO_URL)},
+  analyticsMeasurementId: ${js(analyticsMeasurementId)}
 };
 `;
 
@@ -78,10 +81,10 @@ await writeFile(resolve(out, 'index.html'), index);
 
 // Render genuine standalone HTML pages for search engines and visitors.
 const sectionPaths = JSON.parse(execFileSync('python3', ['scripts/build-section-pages.py', out, canonicalUrl], { encoding: 'utf8' }));
-const expectedSections = ['about/', 'programmes/', 'projects/', 'news/', 'nipe-international-school/', 'school-development/', 'corporate-partnerships/', 'accountability/'];
+const expectedSections = ['about/', 'programmes/', 'projects/', 'news/', 'nipe-international-school/', 'school-development/', 'corporate-partnerships/', 'accountability/', 'sponsor-a-child/', 'donate/'];
 if (sectionPaths.length !== expectedSections.length || new Set(sectionPaths).size !== sectionPaths.length ||
     expectedSections.some(path => !sectionPaths.includes(path))) {
-  throw new Error('Section page manifest must contain eight unique approved canonical routes');
+  throw new Error('Section page manifest must contain ten unique approved canonical routes');
 }
 
 const robots = canonicalUrl
