@@ -151,6 +151,21 @@
       if (status) status.textContent = 'The latest records could not be loaded. Please use the main website for current information.';
     }
   }
+  async function loadVerifiedWhatsApp() {
+    const button = document.getElementById('whatsappQuickContact');
+    if (!button) return;
+    try {
+      const db = await client();
+      const result = await db.from('website_settings').select('key,value').eq('key','whatsapp').limit(1);
+      if (result.error) throw new Error(result.error.message);
+      let digits = asText((result.data || [])[0]?.value).replace(/\D/g,'');
+      if (/^0\d{9}$/.test(digits)) digits = '233' + digits.slice(1);
+      if (!/^233\d{9}$/.test(digits)) return;
+      const message = 'Hello NIS Child Development Centre. I would like to learn about supporting children and education.';
+      button.href = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(message);
+      button.hidden = false;
+    } catch (error) { console.warn('WhatsApp contact is not currently available', error); }
+  }
   async function loadSchool() {
     if (!document.getElementById('schoolSiteLink')) return;
     try {
@@ -178,4 +193,5 @@
 
   loadPublicItems();
   loadSchool();
+  loadVerifiedWhatsApp();
 })();
