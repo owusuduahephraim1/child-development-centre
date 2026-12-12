@@ -29,7 +29,9 @@ for (const route of routes) {
   assert(page.includes('href="/favicon.png"'), 'Favicon missing: ' + route);
   assert(sitemap.includes('<loc>' + address + '</loc>'), 'Sitemap route missing: ' + route);
   assert(!page.includes('content="noindex'), 'Public page unexpectedly noindex: ' + route);
-  const topNav = page.match(/<nav class="seo-nav" id="seoNav" aria-label="Website pages">([\\s\\S]*?)<\\/nav>/)?.[1];
+  const navStart = page.indexOf('<nav class="seo-nav" id="seoNav" aria-label="Website pages">');
+  const navEnd = page.indexOf('</nav>', navStart);
+  const topNav = navStart >= 0 && navEnd >= 0 ? page.slice(navStart, navEnd) : '';
   assert(topNav, 'Standalone page top navigation missing: ' + route);
   assert(!topNav.includes('nipe-international-school/'),
     'School link must not occupy the top navigation: ' + route);
