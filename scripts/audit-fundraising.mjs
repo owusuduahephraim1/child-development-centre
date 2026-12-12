@@ -148,6 +148,51 @@ assert(!publicApp.includes("p_note:'Reply email opened by administrator.'"),
 assert(publicApp.includes('An email draft does not send a message.'),
   'Admin must be told to mark a message replied only after sending');
 assert(!index.includes('fundraisingLeadList'), 'Private admin lead lists must never appear in public homepage');
+
+// Owner-confirmed identity: Nipe International School is the child development centre,
+// not a subsidiary school belonging to a different parent NGO.
+const pageAbout = await get('about/index.html');
+const pageSchool = await get('nipe-international-school/index.html');
+for (const [route, content] of [['homepage',index],['about',pageAbout],['school',pageSchool]]) {
+  assert(!/parent ngo|parent organisation|umbrella child-development organisation|education-focused institution established under/i.test(content),
+    'Outdated parent/subsidiary framing returned on '+route);
+}
+assert(index.includes('id="our-needs"') && index.includes('id="nis-needs-title"'),
+  'The purpose and needs must be visible directly on the homepage');
+assert(index.indexOf('id="support-pathways"') > index.indexOf('id="home"') &&
+  index.indexOf('id="support-pathways"') < index.indexOf('id="about"'),
+  'Donate, sponsor and partner options must appear before ordinary background sections');
+for(const need of ['Modern classroom blocks','An ICT and technology centre','Practical skills and discovery',
+  'Accommodation and staff welfare','Fairer pay and teacher motivation','Essential facilities and care']) {
+  assert(index.includes(need), 'Homepage education priority missing: '+need);
+}
+assert(index.includes('id="verifiedImpactStrip"') && index.includes('id="verifiedImpactStrip" aria-label="Verified impact statistics" hidden'),
+  'Unverified placeholder counts must remain hidden from visitors');
+assert(publicApp.includes("verifiedImpactStrip')).hidden=!top.length"),
+  'Show impact counters only when non-demo approved statistics actually exist');
+assert(pageAbout.includes('Nipe International School is the Child Development Centre'),
+  'About page must explicitly state the unified school and child-development identity');
+assert(pageSchool.includes('One school, a whole-child mission'),
+  'School page must reflect the educational and developmental mission');
+for (const item of ['Teacher accommodation and welfare','Teacher remuneration and motivation',
+  'Hands-on skills and creativity','ICT and digital learning']) {
+  assert(schoolFunding.includes(item), 'NIS funding appeal missing: '+item);
+}
+assert(corporateFunding.includes('Mission-aligned impact funders') &&
+  corporateFunding.includes('no returns, equity or regulated investment product') &&
+  corporateFunding.includes('/?enquiry=impact-funding#contact'),
+  'Larger institutional funding must be distinct from charity or promised investment returns');
+assert(publicApp.includes("params.get('enquiry')==='impact-funding'") &&
+  publicApp.includes("subject.value='NIS institutional impact funding enquiry'"),
+  'Institutional funding requests need a working, categorised enquiry handoff');
+for (const amount of ['50','100','250','500','1000','2000']) {
+  assert(donate.includes('donation_amount='+amount+'&amp;donation_designation=Nipe%20International%20School%20Support#donate'),
+    'NIS-directed giving preset missing: '+amount);
+}
+assert(publicApp.includes("des.value='Nipe International School Support'"),
+  'School-directed giving should be preselected only when the actual designation is available');
+console.log('PASS: unified NIS identity, six development needs, early support options, school-directed giving and ethical institutional funding.');
+
 console.log('PASS: private fundraising triage is role-gated and does not fabricate replies or donations.');
 
 console.log('PASS: donor routes, Ghana cedi giving presets, corporate tiers, safe child enquiries, WhatsApp and privacy-gated analytics.');
