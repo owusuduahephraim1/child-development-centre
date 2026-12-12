@@ -193,6 +193,33 @@ assert(publicApp.includes("des.value='Nipe International School Support'"),
   'School-directed giving should be preselected only when the actual designation is available');
 console.log('PASS: unified NIS identity, six development needs, early support options, school-directed giving and ethical institutional funding.');
 
+
+// The funding-readiness intake is a staff-only workflow over existing Neon Projects.
+// Static templates are intentionally public-safe and carry no personal evidence.
+const readinessAsset=await get('assets/nis-funding-readiness.mjs');
+assert(readinessAsset.includes('export function newNisProjectDraft(scopeId)') &&
+  readinessAsset.includes('export function assessNisProject(row)') &&
+  readinessAsset.includes('externallyApproved: false'),
+  'Safe NIS draft and external approval safeguards are missing');
+assert(publicApp.includes("fundingReadiness:{label:'Funding Readiness'") &&
+  publicApp.includes("m.special==='fundingReadiness')return renderFundingReadinessAdmin()") &&
+  publicApp.includes("async function renderFundingReadinessAdmin()"),
+  'Funding Readiness must exist only in the authenticated staff workspace');
+assert(publicApp.includes("!m.roles.includes(currentAdmin.role)") &&
+  publicApp.includes("showRecordForm(moduleDefs.projects,null,starter)") &&
+  publicApp.includes("defaults?.category==='Nipe School Development'&&obj.is_published"),
+  'Unpriced draft creation must be role-restricted and unable to publish immediately');
+assert(publicApp.includes(".eq('category','Nipe School Development').order('updated_at'") &&
+  publicApp.includes('countNisReadiness(data||[])'),
+  'Funding status must derive from existing real NIS project records');
+assert(!index.includes('id="nisReadyScopes"') && !index.includes('id="nisReadyCurrent"'),
+  'The NIS internal readiness panel must never appear on the public homepage');
+const financeGuide=await get('assets/styles.v2.0.0.css');
+assert(financeGuide.includes('.nis-ready-grid') &&
+  financeGuide.includes('@media(max-width:760px)'),
+  'Private funding dashboard must remain mobile-readable');
+console.log('PASS: role-limited NIS evidence readiness, four private draft starters, and no invented approvals.');
+
 console.log('PASS: private fundraising triage is role-gated and does not fabricate replies or donations.');
 
 console.log('PASS: donor routes, Ghana cedi giving presets, corporate tiers, safe child enquiries, WhatsApp and privacy-gated analytics.');

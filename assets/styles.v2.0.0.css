@@ -328,3 +328,30 @@ body{color:var(--ink)}
 .nis-confidence-links .btn{white-space:normal;text-align:center}
 @media(max-width:1020px){.nis-needs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nis-needs-heading{grid-template-columns:1fr}.nis-needs-heading>p{max-width:860px}.nis-confidence-layout{grid-template-columns:1fr}}
 @media(max-width:680px){.nis-needs-grid{grid-template-columns:minmax(0,1fr)}.nis-need-card{padding:24px}.nis-confidence-links{flex-direction:column}.nis-confidence-links .btn{width:100%}.hero-priority-link{line-height:1.65}.impact-hero-actions{flex-direction:column;align-items:stretch}.impact-hero-actions .btn{width:100%}}
+
+
+/* Authenticated NIS proposal evidence/readiness console. */
+.nis-ready-section{margin:26px 0 32px}
+.nis-ready-section>h4{color:#173d67;font-size:1.25rem;margin-bottom:8px}
+.nis-ready-section>p{line-height:1.65;color:#577087;margin-bottom:18px}
+.nis-ready-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nis-ready-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.nis-ready-track{display:flex;flex-direction:column;align-items:start;border:1px solid #dce6f0;border-radius:18px;padding:clamp(20px,2vw,28px);background:#fff}
+.nis-ready-ref{display:inline-flex;align-items:center;border-radius:999px;background:#eaf1fa;color:#205480;padding:5px 10px;font-size:.73rem;font-weight:900;letter-spacing:.04em}
+.nis-ready-track h4{color:#173c63;margin:12px 0 7px;font-size:1.14rem}
+.nis-ready-track p{color:#536b83;line-height:1.65}
+.nis-ready-track strong{font-size:.83rem;color:#274b71;margin-top:10px}
+.nis-ready-track ul{padding-left:21px;color:#526c84;margin:10px 0 22px;flex:1}
+.nis-ready-track li{line-height:1.55;padding:3px 0;font-size:.87rem}
+.nis-ready-track .btn{margin-top:auto}
+.nis-readiness-project{align-items:center;gap:14px}
+.nis-ready-project-main{flex:1;min-width:0;overflow-wrap:anywhere}
+.nis-ready-project-main h4{margin:10px 0 6px;color:#153e68}
+.nis-ready-project-main p,.nis-ready-project-main small{color:#536f84;line-height:1.6}
+.nis-ready-next{border-left:4px solid #d99b32;padding:25px}
+.nis-ready-next h4{color:#173f65}
+.nis-ready-next ol{padding-left:21px;line-height:1.8;color:#526d83}
+.nis-ready-next a{color:#1e598a;font-weight:900;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1100px){.nis-ready-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.nis-ready-grid{grid-template-columns:1fr}.nis-readiness-project{align-items:flex-start}.nis-readiness-project .admin-list-actions{width:100%;justify-content:start}}
+@media(max-width:460px){.nis-ready-track{padding:20px}.nis-ready-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.nis-ready-track .btn{width:100%;text-align:center}}

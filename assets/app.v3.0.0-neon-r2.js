@@ -1,5 +1,6 @@
 import { createClient, SupabaseAuthAdapter as NeonAuthCompatibilityAdapter } from 'https://cdn.jsdelivr.net/npm/@neondatabase/neon-js@0.7.0-beta/+esm';
 import {classifyFundraisingLead,fundraisingLeads,openFollowUpCount,FUNDRAISING_KIND_LABELS} from './fundraising-leads.mjs';
+import {NIS_FUNDING_SCOPES,newNisProjectDraft,countNisReadiness} from './nis-funding-readiness.mjs';
 (()=>{'use strict';
 const $=(id)=>document.getElementById(id), cfg=window.CDC_CONFIG||{};
 let neonClient=null, siteSettings={}, schoolProfile=null, albumTimers=new Map(), albumObservers=[], heroTimer=null, heroSlides=[], currentUser=null, currentAdmin=null, currentModule='overview', queryFailures=[];
@@ -54,6 +55,7 @@ const moduleDefs={
   schoolAdmin:{label:'Nipe International School',special:'school',group:'website',roles:['super_admin','ngo_executive','school_admin']},
   interventions:{label:'What We Do',group:'mission',table:'intervention_areas',fields:['title','summary','description','sort_order','is_published'],roles:['super_admin','ngo_executive','program_manager','content_admin']},
   programs:{label:'Programs',group:'mission',table:'programs',fields:['title','summary','description','status','organisation_type','cover_image_url','is_published'],media:{cover_image_url:'Program Cover Image'},options:{status:['draft','planned','active','completed','suspended','archived'],organisation_type:['ngo','school','joint']},roles:['super_admin','ngo_executive','program_manager','content_admin']},
+  fundingReadiness:{label:'Funding Readiness',group:'mission',special:'fundingReadiness',roles:['super_admin','ngo_executive','program_manager']},
   projects:{label:'Projects',group:'mission',table:'projects',notice:'Create actual evidence-based projects. School fundraising category must be Nipe School Development, with approved GHS cost estimates, beneficiaries, activities and milestones. Demo records are never treated as real funding opportunities. Never report pledged amounts as received cash.',fields:['title','summary','description','category','location','beneficiaries','objectives','activities','milestones','budget','funding_requirement','start_date','expected_completion','status','cover_image_url','is_published'],media:{cover_image_url:'Project Cover Image'},options:{status:['draft','planned','active','completed','suspended','archived']},roles:['super_admin','ngo_executive','program_manager','content_admin']},
   campaigns:{label:'Campaigns',group:'mission',table:'campaigns',fields:['title','description','status','goal_amount','amount_raised','cover_image_url','is_published'],media:{cover_image_url:'Campaign Cover Image'},options:{status:['draft','upcoming','active','goal reached','completed','archived']},roles:['super_admin','ngo_executive','program_manager']},
   impact:{label:'Impact',group:'mission',table:'impact_statistics',fields:['label','value','year','sort_order','is_published'],roles:['super_admin','ngo_executive','program_manager','content_admin']},
@@ -277,6 +279,7 @@ async function renderAdminModule(key){
  if(m.special==='school')return renderSchoolAdmin();
  if(m.special==='messages')return renderMessagesAdmin();
  if(m.special==='fundraisingLeads')return renderFundraisingLeadsAdmin();
+ if(m.special==='fundingReadiness')return renderFundingReadinessAdmin();
  if(m.custom==='newsletter')return renderNewsletterAdmin();
  if(m.special==='donations')return renderDonationAdmin();
  if(m.special==='verifiedDonations')return renderVerifiedDonationsAdmin();
@@ -400,14 +403,103 @@ function fieldInput(f,v='',options=null){
 }
 function recordTitle(r){return r.title||r.name||r.display_name||r.organisation_name||r.label||r.email||r.category||r.id}
 function recordThumb(m,r){const field=m.media?Object.keys(m.media)[0]:null;if(!field)return'';const url=safeUrl(r[field]);return url?`<img class="thumb" src="${escapeHTML(url)}" alt="">`:`<div class="thumb placeholder">No image</div>`}
+
+/* Management-only preparation space for four owner-identified NIS priorities.
+ * It reuses authenticated Projects records, not a second project database.
+ * Draft starters never generate project budgets or publish public content.
+ */
+async function renderFundingReadinessAdmin(){
+  resetAdminWorkspaceScroll();
+  const m=moduleDefs.fundingReadiness;
+  if(!currentAdmin || !m.roles.includes(currentAdmin.role)){
+    adminMessage('This workspace is restricted to authorised NIS management and programme staff.','error');return;
+  }
+  const {data,error}=await neonClient.from('projects').select('*')
+    .eq('category','Nipe School Development').order('updated_at',{ascending:false}).limit(100);
+  if(error){
+    $('adminModule').innerHTML='<div class="empty-state">Unable to load private project readiness records.</div>';
+    adminMessage('Funding readiness could not be loaded: '+error.message,'error');return;
+  }
+  const state=countNisReadiness(data||[]);
+  const docUrl='https://github.com/owusuduahephraim1/child-development-centre/tree/main/docs/funding';
+  const cards=NIS_FUNDING_SCOPES.map(scope=>[
+    '<article class="admin-card nis-ready-track">',
+    '<span class="nis-ready-ref">',escapeHTML(scope.id),'</span><h4>',escapeHTML(scope.title),'</h4>',
+    '<p>',escapeHTML(scope.focus),'</p><strong>Evidence management needs to collect</strong><ul>',
+    scope.evidence.map(v=>'<li>'+escapeHTML(v)+'</li>').join(''),
+    '</ul><button class="btn btn-primary" type="button" data-create-nis-draft="',escapeHTML(scope.id),
+    '">Prepare Private Draft</button></article>'
+  ].join('')).join('');
+  const projectRows=state.projects.map(item=>{
+    const project=(data||[]).find(p=>String(p.id)===String(item.id));
+    const stateLabel=item.published?'Currently public':'Private / unpublished';
+    const absent=item.missing.length ? item.missing.map(x=>x.replaceAll('_',' ')).join(', ') :
+      'Form fields complete; external proof and sign-off are still unverified.';
+    return ['<article class="admin-list-card nis-readiness-project"><div class="nis-ready-project-main">',
+      '<span class="nis-ready-ref">',escapeHTML(item.status),' · ',escapeHTML(stateLabel),'</span>',
+      '<h4>',escapeHTML(item.title),'</h4>',
+      '<p>Form completeness: ',item.completed,' / ',item.total,'. ',
+      'This score does not certify project costs, legal permissions or signed approval.</p>',
+      '<small>',item.missing.length?'Missing: '+escapeHTML(absent):
+        'Require signed institutional, technical, finance and safeguarding approval before a fundraising claim.','</small>',
+      '</div><div class="admin-list-actions">',
+      '<button type="button" class="btn btn-small btn-outline" data-review-nis-draft="',
+      escapeHTML(item.id),'">',item.published?'Review Published Project':'Continue Draft','</button>',
+      '</div></article>'
+    ].join('');
+  }).join('');
+  $('adminModule').innerHTML=[
+    '<div class="admin-toolbar"><div><h3>NIS Funding Readiness</h3>',
+    '<p>Prepare evidence-backed development proposals for the school. Only drafts explicitly saved by authorised staff become records. No construction estimates or approvals are presumed.</p>',
+    '</div><button type="button" class="btn btn-outline" id="nisAllProjects">All Projects</button></div>',
+    '<div class="admin-safety-note"><strong>Not a donation or investment offer.</strong> ',
+    'These are management preparation templates. Do not record fictional quotes, publish children or staff personal information, or treat a draft as an approved funding campaign. ',
+    'Keep confidential signed documents in institutionally controlled private storage, not in the public website repository or gallery.</div>',
+    '<div class="donation-metrics nis-ready-metrics">',
+    '<div class="admin-card metric-card"><span>NIS project records</span><strong>',state.total,'</strong></div>',
+    '<div class="admin-card metric-card"><span>Private drafts</span><strong>',state.drafts,'</strong></div>',
+    '<div class="admin-card metric-card"><span>Public project records</span><strong>',state.published,'</strong></div>',
+    '<div class="admin-card metric-card"><span>Require evidence verification</span><strong>',state.requiringSourceReview,'</strong></div>',
+    '</div><section class="nis-ready-section" aria-labelledby="nisReadyScopes">',
+    '<h4 id="nisReadyScopes">Four proposed NIS funding tracks</h4><p>',
+    'Choose a track to open a prefilled but unpublished project form. ',
+    'You must provide genuine site/location, beneficiaries, scope, dates and independently verified GHS quotations.',
+    '</p><div class="nis-ready-grid">',cards,'</div></section>',
+    '<section class="nis-ready-section" aria-labelledby="nisReadyCurrent">',
+    '<h4 id="nisReadyCurrent">Existing school development records</h4>',
+    '<p>Only non-demonstration Nipe School Development records are included. ',
+    'Data completeness is not professional verification.</p>',
+    projectRows||'<div class="empty-state">No NIS development project records are currently prepared. Use a private draft starter above when school evidence becomes available.</div>',
+    '</section><div class="admin-card nis-ready-next">',
+    '<h4>From draft to donor-ready dossier</h4>',
+    '<ol><li>Gather and sign a genuine site and school-needs assessment.</li>',
+    '<li>Obtain technical designs, quantities, comparative quotations and maintenance estimates.</li>',
+    '<li>Verify the legal receiving entity, child safeguarding and staff privacy conditions.</li>',
+    '<li>Secure independent school-management, finance and technical approvals.</li>',
+    '<li>Only then edit a project for public release; verified donations must be reconciled separately.</li></ol>',
+    '<a href="',escapeHTML(docUrl),'" target="_blank" rel="noopener noreferrer">Open blank funding and evidence templates</a>',
+    '</div>'
+  ].join('');
+  $('nisAllProjects').onclick=()=>renderAdminModule('projects');
+  $('adminModule').querySelectorAll('[data-create-nis-draft]').forEach(button=>button.onclick=()=>{
+    const starter=newNisProjectDraft(button.dataset.createNisDraft);
+    if(starter)showRecordForm(moduleDefs.projects,null,starter);
+  });
+  $('adminModule').querySelectorAll('[data-review-nis-draft]').forEach(button=>button.onclick=()=>{
+    const target=(data||[]).find(p=>String(p.id)===button.dataset.reviewNisDraft);
+    if(target)showRecordForm(moduleDefs.projects,target);
+  });
+}
+
 async function renderGenericAdmin(key,m){
  let query=neonClient.from(m.table).select('*');if(!['website_settings'].includes(m.table))query=query.order('created_at',{ascending:false}).limit(100);const {data:rows,error}=await query;if(error){$('adminModule').innerHTML=`<div class="empty-state">This section could not be loaded: ${escapeHTML(error.message)}</div>`;adminMessage('Database error while loading '+m.label+'.','error');return}const data=rows||[];
  $('adminModule').innerHTML=`<div class="admin-toolbar"><div><h3>${escapeHTML(m.label)}</h3><p>${m.readonly?'Review operational records.':'Create, edit and manage records with simple forms and direct uploads.'}</p></div>${m.readonly?'':`<button class="btn btn-primary" id="addRecord">Add New</button>`}</div>${m.notice?`<div class="admin-safety-note module-notice"><strong>Important:</strong> ${escapeHTML(m.notice)}</div>`:''}${data.length?data.map(r=>`<div class="admin-list-card">${recordThumb(m,r)}<div><h4>${escapeHTML(recordTitle(r))}</h4><p>${escapeHTML(String(r.status??(r.is_published===true?'Published':r.is_public===true?'Public':'')))} ${escapeHTML((r.updated_at||r.created_at||'').slice(0,10))}</p></div><div class="admin-list-actions">${m.readonly?'':`<button class="btn btn-small btn-outline" data-edit="${r.id}">Edit</button>${m.secureDeleteRpc&&isSuperAdmin()?`<button class="btn btn-small btn-danger" data-secure-del="${r.id}">Delete Permanently</button>`:m.noDelete?'':`<button class="btn btn-small btn-danger" data-del="${r.id}">Delete</button>`}`}</div></div>`).join(''):'<div class="empty-state">No records yet.</div>'}`;
  if(m.readonly)return;$('addRecord').onclick=()=>showRecordForm(m,null);$('adminModule').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>showRecordForm(m,data.find(r=>String(r.id)===b.dataset.edit)));$('adminModule').querySelectorAll('[data-secure-del]').forEach(b=>b.onclick=()=>permanentDeleteRpc(m.secureDeleteRpc,b.dataset.secureDel,recordTitle(data.find(r=>String(r.id)===b.dataset.secureDel))||m.label,()=>renderAdminModule(key)));$('adminModule').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Delete this record?'))return;const row=data.find(r=>String(r.id)===b.dataset.del);const {error}=await neonClient.from(m.table).delete().eq('id',b.dataset.del);if(error)return adminMessage('Delete failed: '+error.message,'error');if(row&&m.media)await removeManagedMedia(Object.keys(m.media).map(f=>row[f]));renderAdminModule(key)})
 }
-function showRecordForm(m,row){resetAdminWorkspaceScroll();
- const mediaFields=new Set(Object.keys(m.media||{})),fileFields=new Set(Object.keys(m.files||{}));const normalFields=m.fields.filter(f=>!mediaFields.has(f)&&!fileFields.has(f));const projectReviewHtml=m.table==='projects'?"<div class=\"full admin-safety-note\"><strong>Publishing checklist:</strong> Verify the real school facilities assessment, approved GHS costings, beneficiaries, milestones, building permissions where necessary, and child-media consent. Do not publish draft or demonstration records as real activity. Finance must independently reconcile any funds received.</div><label class=\"full admin-confirm\"><input type=\"checkbox\" name=\"projectPublicationReviewed\" value=\"yes\"> I confirm this real project has been fact-checked and approved for public fundraising or project information.</label>":'';$('adminModule').innerHTML=`<div class="admin-toolbar"><h3>${row?'Edit':'Add'} ${escapeHTML(m.label)}</h3><button class="btn btn-outline" id="cancelRecord">Cancel</button></div><form id="recordForm" class="admin-form">${normalFields.map(f=>fieldInput(f,row?.[f],m.options?.[f])).join('')}${[...mediaFields].map(f=>mediaControlHtml(f,row?.[f]||'',m.media[f])).join('')}${[...fileFields].map(f=>mediaControlHtml(f,row?.[f]||'',m.files[f],true)).join('')}${projectReviewHtml}<div class="full"><button class="btn btn-primary" type="submit">Save</button></div></form>`;
+function showRecordForm(m,row,defaults=null){resetAdminWorkspaceScroll();
+ const mediaFields=new Set(Object.keys(m.media||{})),fileFields=new Set(Object.keys(m.files||{}));const normalFields=m.fields.filter(f=>!mediaFields.has(f)&&!fileFields.has(f));const projectReviewHtml=m.table==='projects'?"<div class=\"full admin-safety-note\"><strong>Publishing checklist:</strong> Verify the real school facilities assessment, approved GHS costings, beneficiaries, milestones, building permissions where necessary, and child-media consent. Do not publish draft or demonstration records as real activity. Finance must independently reconcile any funds received.</div><label class=\"full admin-confirm\"><input type=\"checkbox\" name=\"projectPublicationReviewed\" value=\"yes\"> I confirm this real project has been fact-checked and approved for public fundraising or project information.</label>":'';$('adminModule').innerHTML=`<div class="admin-toolbar"><h3>${row?'Edit':'Add'} ${escapeHTML(m.label)}</h3><button class="btn btn-outline" id="cancelRecord">Cancel</button></div><form id="recordForm" class="admin-form">${normalFields.map(f=>fieldInput(f,row?.[f]??defaults?.[f],m.options?.[f])).join('')}${[...mediaFields].map(f=>mediaControlHtml(f,row?.[f]||'',m.media[f])).join('')}${[...fileFields].map(f=>mediaControlHtml(f,row?.[f]||'',m.files[f],true)).join('')}${projectReviewHtml}<div class="full"><button class="btn btn-primary" type="submit">Save</button></div></form>`;
  const form=$('recordForm');form.querySelectorAll('input[type="number"]').forEach(input=>{input.min='0';input.step='any'});bindMediaPreviews(form);$('cancelRecord').onclick=()=>renderAdminModule(currentModule);form.onsubmit=async e=>{e.preventDefault();const fd=new FormData(form),obj={},newUploads=[];normalFields.forEach(f=>{let v=fd.get(f);if(f.startsWith('is_')||f.endsWith('_enabled')||f==='recognition_consent'||f==='consent'||f==='anonymous_preference')v=v==='true';if(['sort_order','goal_amount','amount_raised','year','budget','funding_requirement'].includes(f))v=v===''?null:Number(v);if(['start_date','expected_completion'].includes(f)&&v==='')v=null;obj[f]=v});
+if(m.table==='projects'&&!row&&defaults?.category==='Nipe School Development'&&obj.is_published)return adminMessage('New funding-readiness templates must first be saved as private drafts. Obtain verified evidence and approvals before publication.','error');
 if(m.table==='projects'&&obj.is_published){
   if(['title','summary','description','category','location'].some(k=>!String(obj[k]||'').trim()))
     return adminMessage('Complete title, summary, description, category and location before publishing.','error');
