@@ -144,3 +144,25 @@
 @media(max-width:1020px){.seo-page .funding-tier-grid{grid-template-columns:1fr}}
 @media(max-width:680px){.seo-page .funding-amount-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.seo-page .seo-nav{background:#fff;border-color:#dce6f1}.seo-page .seo-nav a{font-size:.9rem}.seo-page .seo-panel{padding:25px 20px}}
 @media print{.seo-page .funding-tier{break-inside:avoid}.seo-page .funding-tier.featured{background:#fff!important;color:#173250!important;border-color:#c9d6e8}.seo-page .funding-tier.featured .tier-amount,.seo-page .funding-tier.featured p,.seo-page .funding-tier.featured li{color:#173250!important}}
+
+
+/* Navigation density: no second line on desktop after removing the School tab. */
+@media(min-width:1261px){
+  .seo-page .seo-header{gap:14px}
+  .seo-page .seo-nav{flex-wrap:nowrap;gap:clamp(7px,.65vw,12px)}
+  .seo-page .seo-nav a{white-space:nowrap;font-size:.8rem}
+}
+@media(max-width:1260px){
+  /* Use an accessible menu rather than wrapping donor actions into a second row. */
+  .seo-page .seo-menu-toggle{display:block;flex:none}
+  .seo-page .seo-nav{
+    display:none;position:absolute;top:80px;left:0;right:0;
+    background:#fff;border-bottom:1px solid #dce6f1;
+    box-shadow:0 16px 25px rgba(18,49,83,.12);
+    padding:16px max(20px,calc((100vw - 1180px)/2));
+    flex-direction:column;align-items:stretch;gap:2px;
+    max-height:calc(100dvh - 96px);overflow-y:auto
+  }
+  .seo-page .seo-nav.is-open{display:flex}
+  .seo-page .seo-nav a{padding:12px;white-space:normal}
+}

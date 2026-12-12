@@ -313,10 +313,13 @@ def page_html(slug: str, item: dict[str,str]) -> str:
         ("Donate", base+"donate/"), ("Partner With Us", base+"corporate-partnerships/"),
         ("Transparency", base+"accountability/"), ("Build Our School", base+"school-development/"),
         ("Programmes", base+"programmes/"), ("Projects", base+"projects/"),
-        ("News", base+"news/"), ("Nipe International School", base+"nipe-international-school/")
+        ("News", base+"news/")
     ]
+    # The School has a full standalone page, homepage section and related links,
+    # but no top-level navigation tab. Keep the donor-focused header uncluttered.
     links = "".join('<a href="'+html.escape(href,quote=True)+'"'+(' aria-current="page"' if href == url else '')+'>'+html.escape(label)+'</a>' for label,href in nav)
-    related = "".join('<a href="'+html.escape(href,quote=True)+'">'+html.escape(label)+'</a>' for label,href in nav[1:] if href!=url)
+    related_items = nav[1:] + [("Nipe International School", base+"nipe-international-school/")]
+    related = "".join('<a href="'+html.escape(href,quote=True)+'">'+html.escape(label)+'</a>' for label,href in related_items if href!=url)
     structured = json.dumps({
         "@context":"https://schema.org","@type":"WebPage","name":item["title"],"url":url,
         "description":item["desc"],"isPartOf":{"@type":"WebSite","url":base,"name":"NIS Child Development Centre"},

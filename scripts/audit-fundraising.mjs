@@ -29,7 +29,25 @@ for (const route of routes) {
   assert(page.includes('href="/favicon.png"'), 'Favicon missing: ' + route);
   assert(sitemap.includes('<loc>' + address + '</loc>'), 'Sitemap route missing: ' + route);
   assert(!page.includes('content="noindex'), 'Public page unexpectedly noindex: ' + route);
+  const navStart = page.indexOf('<nav class="seo-nav" id="seoNav" aria-label="Website pages">');
+  const navEnd = page.indexOf('</nav>', navStart);
+  const topNav = navStart >= 0 && navEnd >= 0 ? page.slice(navStart, navEnd) : '';
+  assert(topNav, 'Standalone page top navigation missing: ' + route);
+  assert(!topNav.includes('nipe-international-school/'),
+    'School link must not occupy the top navigation: ' + route);
+  assert(topNav.includes('sponsor-a-child/') && topNav.includes('donate/') &&
+    topNav.includes('corporate-partnerships/'), 'Essential donor navigation missing: ' + route);
 }
+const schoolLanding = await get('nipe-international-school/index.html');
+assert(schoolLanding.includes('<h1>Nipe International School</h1>'),
+  'School landing page must still exist after removing its navigation tab');
+const aboutLanding = await get('about/index.html');
+assert(aboutLanding.includes('<a href="https://www.niscdcghana.org/nipe-international-school/">Nipe International School</a>'),
+  'School landing page must remain discoverable through related pages');
+const navCss = await get('assets/section-pages.css');
+assert(navCss.includes('.seo-page .seo-nav{flex-wrap:nowrap;') &&
+  navCss.includes('@media(max-width:1260px)'),
+  'Navigation must stay on one desktop row or switch to the accessible menu');
 const school = await get('school-development/index.html');
 for (const text of ['Classrooms and furniture','Water and sanitation','ICT and digital learning','id="liveFeed"','data-kind="projects"','donation enquiry']) {
   assert(school.includes(text), 'School development content missing: ' + text);

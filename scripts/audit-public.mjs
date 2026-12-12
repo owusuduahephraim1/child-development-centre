@@ -125,6 +125,44 @@ try {
       assert(!source.includes('demo-community-learning-support'), 'Demo records must not be hardcoded as real news: ' + route);
     }
   }
+  // Nipe International School remains a valid page but is no longer a top navigation tab.
+  // Check a wide desktop where the full donor navigation should occupy only one row.
+  const wideSchool = await browser.newPage({ viewport: { width: 1800, height: 950 } });
+  await wideSchool.goto(SITE + 'nipe-international-school/', {waitUntil:'domcontentloaded',timeout:35000});
+  const wideNavigation = await wideSchool.evaluate(() => {
+    const nav = document.querySelector('#seoNav');
+    const links = [...(nav?.querySelectorAll('a') || [])];
+    const rect = nav?.getBoundingClientRect();
+    return {
+      visible:!!nav && getComputedStyle(nav).display !== 'none',
+      containsSchool:links.some(link=>link.pathname==='/nipe-international-school/'),
+      rows:new Set(links.map(link=>Math.round(link.getBoundingClientRect().top))).size,
+      navRight:rect?.right||0,
+      horizontalOverflow:Math.max(0,document.documentElement.scrollWidth-window.innerWidth),
+      hasRelatedSchool:!!document.querySelector('.seo-explore a[href$="/nipe-international-school/"]')
+    };
+  });
+  assert(wideNavigation.visible && !wideNavigation.containsSchool,'School navigation tab was not removed');
+  assert(wideNavigation.rows===1,'Top navigation wrapped into multiple desktop lines');
+  assert(wideNavigation.navRight<=1800 && wideNavigation.horizontalOverflow<=4,
+    'Standalone desktop header overflows available space');
+  assert(!wideNavigation.hasRelatedSchool,
+    'The school page should not link to itself in its related-page collection');
+  await wideSchool.close();
+  const schoolPhone = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  await schoolPhone.goto(SITE + 'nipe-international-school/',{waitUntil:'domcontentloaded',timeout:35000});
+  await schoolPhone.locator('#seoNavToggle').waitFor({state:'visible'});
+  assert(await schoolPhone.locator('#seoNavToggle').getAttribute('aria-expanded')==='false',
+    'School page mobile menu must start collapsed');
+  await schoolPhone.locator('#seoNavToggle').click();
+  assert(await schoolPhone.locator('#seoNavToggle').getAttribute('aria-expanded')==='true' &&
+    await schoolPhone.locator('#seoNav').isVisible(),
+    'School page mobile menu must expand accessibly');
+  const schoolOverflow = await schoolPhone.evaluate(()=>
+    Math.max(0,document.documentElement.scrollWidth-window.innerWidth));
+  assert(schoolOverflow<=4,'Standalone mobile page horizontal overflow: '+schoolOverflow);
+  await schoolPhone.close();
+
   const standalone = await browser.newPage({ viewport: { width: 1366, height: 920 } });
   await standalone.goto(SITE + 'nipe-international-school/', { waitUntil: 'domcontentloaded' });
   await standalone.locator('#schoolSiteLink').waitFor({ state: 'visible' });
