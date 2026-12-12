@@ -285,19 +285,19 @@ pages.update({
 # They are not evidence that payment processors or named child sponsorships are live.
 pages.update({
     "sponsor-a-child": {
-        "title": "Sponsor a Child | Responsible Education Support | NIS CDC Ghana",
-        "desc": "Enquire about supporting education, learning materials and child wellbeing through NIS Child Development Centre in Ghana. Child sponsorship information protects family privacy.",
+        "title": "Sponsor Children and Learning | Nipe International School",
+        "desc": "Support the child-development mission of Nipe International School through learning materials, access, technology, practical skills and safeguards for children.",
         "eyebrow": "Sponsor a Child",
-        "heading": "Help open opportunities for a child's education",
-        "intro": "An individual or organisation can express interest in supporting education and child development. Sponsorship arrangements are confirmed only after safeguarding, programme eligibility, approved costs and written terms have been verified.",
+        "heading": "Help children discover what they can become",
+        "intro": "At Nipe International School (NIS Child Development Centre), a child's potential deserves opportunity. Sponsors can enquire about learning materials, access to education, creative exploration and carefully approved support for children. Individual child matching and recurring payments are not active until safeguarding, eligibility, costs and terms are verified.",
         "body": """
         <section class="seo-panel">
           <h2>What your support could make possible</h2>
           <div class="seo-cards funding-priorities">
-            <article><h3>Learning materials</h3><p>Books, practical classroom resources and age-appropriate supplies, where an approved learner-support plan identifies a need.</p></article>
+            <article><h3>Learning materials</h3><p>Books, teaching resources and suitable classroom supplies to help learners participate with confidence, where an approved support plan identifies the need.</p></article>
             <article><h3>Access to education</h3><p>Support for educational participation through properly assessed and approved scholarship or school-support opportunities.</p></article>
-            <article><h3>Wellbeing and inclusion</h3><p>Child-centred participation and appropriate support without exposing family circumstances or sensitive records.</p></article>
-            <article><h3>Responsible updates</h3><p>Where agreed, sponsors can receive appropriate activity and expenditure updates. Identifiable learner information is never a default benefit.</p></article>
+            <article><h3>Wellbeing and inclusion</h3><p>Learning, ICT exploration and practical skills opportunities that nurture confidence and children's interests without exposing personal records.</p></article>
+            <article><h3>Responsible updates</h3><p>Where appropriate and agreed, sponsors may receive verified programme and spending updates. A child's identity or personal history is never a default sponsorship benefit.</p></article>
           </div>
           <p class="seo-note"><strong>Programme readiness:</strong> This page invites enquiries. It does not mean individual children have been listed for sponsorship, that a matching scheme is already operating, or that all proposed services are funded.</p>
         </section>
@@ -311,7 +311,7 @@ pages.update({
         </section>
         <section class="seo-panel funding-cta">
           <h2>Start a child sponsorship enquiry</h2>
-          <p>Contact the Centre for the current approved opportunities. You do not need to submit a child's personal information to start a conversation.</p>
+          <p>Contact NIS for the current approved opportunities. You do not need to provide an individual child's name, photograph, medical information or family circumstances to begin.</p>
           <div class="funding-actions"><a class="seo-action" href="/?enquiry=child-sponsorship#contact">Enquire about child sponsorship</a><a class="seo-action seo-secondary" href="/?donation_type=monthly&amp;donation_designation=Scholarships#donate">Explore monthly giving</a><a class="seo-action seo-secondary" href="/accountability/">Read our safeguarding and accountability approach</a></div>
         </section>
         """
