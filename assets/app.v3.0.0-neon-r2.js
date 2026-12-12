@@ -219,7 +219,7 @@ async function loadDonationPublicConfig(){
    q('donation_payment_methods','name,public_instructions,method_type,provider_code,online_enabled,sort_order',x=>x.eq('is_active',true).order('sort_order').order('name'))
  ]);
  const publicMethods=(methods||[]).filter(m=>m.method_type!=='online'||m.online_enabled===true);donationPublicConfig={designations,methods:publicMethods};
- const des=$('donationDesignation');if(des&&designations.length){des.innerHTML=designations.map(d=>`<option value="${escapeHTML(d.name)}">${escapeHTML(d.name)}</option>`).join('')}
+ const des=$('donationDesignation');if(des&&designations.length){des.innerHTML=designations.map(d=>`<option value="${escapeHTML(d.name)}">${escapeHTML(d.name)}</option>`).join('');if(!new URLSearchParams(location.search).has('donation_designation')&&designations.some(d=>d.name==='Nipe International School Support'))des.value='Nipe International School Support'}
  const meth=$('donationPreferredMethod');if(meth){const data=publicMethods.length?publicMethods:[{name:'Contact Organisation'}];meth.innerHTML=data.map(m=>`<option value="${escapeHTML(m.name)}">${escapeHTML(m.name)}</option>`).join('')};const refreshDonationButton=()=>{const btn=$('donationSubmitButton');if(btn)btn.textContent='Submit Donation Enquiry'};if(meth)meth.onchange=refreshDonationButton;const donationType=document.querySelector('#donationForm [name="donation_type"]');if(donationType)donationType.onchange=refreshDonationButton;refreshDonationButton()
  const list=$('donationDesignationList');if(list&&designations.length)list.innerHTML=designations.slice(0,8).map(d=>`<li>${escapeHTML(d.name)}</li>`).join('');
 }
