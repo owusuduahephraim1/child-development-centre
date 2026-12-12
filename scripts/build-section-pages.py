@@ -178,23 +178,33 @@ pages.update({
         """
     },
     "corporate-partnerships": {
-        "title": "Corporate Sponsorship & Partnerships | NIS Child Development Centre",
-        "desc": "Learn how businesses, foundations and community partners can discuss accountable school infrastructure and education support with NIS Child Development Centre.",
-        "eyebrow": "Business and institutional partnerships",
-        "heading": "Become a partner in educational opportunity",
-        "intro": "Companies, foundations, professional associations and diaspora groups can explore practical, documented ways to support the development priorities of Nipe International School and the Centre's wider mission.",
+        "title": "Partner, Sponsor or Fund NIS Development | Child Development Centre",
+        "desc": "Explore responsible corporate sponsorship, foundation grants, mission-aligned impact funding and in-kind partnerships for classrooms, ICT and teacher support at Nipe International School.",
+        "eyebrow": "Partners, sponsors and institutional funders",
+        "heading": "Help shape the future of Nipe International School",
+        "intro": "Nipe International School (NIS) is a child development centre seeking companies, foundations, alumni groups, diaspora partners and mission-aligned funders to help strengthen classrooms, ICT facilities, practical learning and the wellbeing of teachers.",
         "body": """
         <section class="seo-panel">
           <h2>Partnership pathways</h2>
           <div class="seo-cards funding-priorities">
-            <article><h3>Classroom development partner</h3><p>Fund or contribute to an independently costed classroom construction or refurbishment project.</p></article>
-            <article><h3>Technology and digital learning partner</h3><p>Contribute suitable devices, internet services, safe technology deployment and maintenance expertise.</p></article>
+            <article><h3>Classroom development partner</h3><p>Explore an independently costed classroom block, refurbishment or suitable school furniture.</p></article>
+            <article><h3>Technology and digital learning partner</h3><p>Explore funding for a purpose-built ICT block, computers, internet access, safe technology deployment and maintenance.</p></article>
             <article><h3>Library and literacy partner</h3><p>Provide appropriate books, furniture, reading resources or technical support.</p></article>
-            <article><h3>Water, sanitation and wellbeing partner</h3><p>Explore support for needs assessed by the school and relevant professionals.</p></article>
+            <article><h3>Water, sanitation and wellbeing partner</h3><p>Explore water, sanitation, safety and wellbeing priorities assessed by the school and relevant professionals.</p></article>
             <article><h3>In-kind and skills partner</h3><p>Offer materials, engineering, architecture, training, logistics or supervised services.</p></article>
-            <article><h3>Long-term development partner</h3><p>Discuss phased commitments with documented reporting and sustainability milestones.</p></article>
+            <article><h3>Long-term school development partner</h3><p>Discuss phased commitments for approved buildings, ICT resources, teaching support or staff accommodation with agreed reporting.</p></article>
           </div>
           <p class="seo-note">Descriptions are partnership opportunities, not announcements that agreements or project funding already exist.</p>
+        </section>
+        <section class="seo-panel" id="impact-funding">
+          <h2>Different partners, one mission to improve child development</h2>
+          <div class="seo-cards">
+            <article><h3>Individual and family donors</h3><p>Contribute an approved gift towards priority educational needs or an identified child-support programme, with a verified receipt once funds are confirmed.</p><a class="seo-action seo-secondary" href="/donate/">Explore donating</a></article>
+            <article><h3>Corporate sponsors and CSR teams</h3><p>Discuss equipment, construction materials, ICT, staff support or financial sponsorship under clear written agreements and appropriate recognition permissions.</p><a class="seo-action seo-secondary" href="#sponsorship-packages">View sponsorship tiers</a></article>
+            <article><h3>Foundations and grant-makers</h3><p>Request a project dossier containing approved needs, cost estimates, safeguarding, implementation responsibilities and proposed monitoring.</p><a class="seo-action seo-secondary" href="/?enquiry=impact-funding#contact">Request institutional proposal</a></article>
+            <article><h3>Mission-aligned impact funders</h3><p>Explore long-term philanthropic or institutional development support for NIS. If commercial investment returns are being considered, these require separate legal, financial and governance assessment; no returns, equity or regulated investment product are offered here.</p><a class="seo-action seo-secondary" href="/?enquiry=impact-funding#contact">Discuss impact funding</a></article>
+          </div>
+          <p class="seo-note">An expression of interest is not a pledged, received or verified contribution. Project costs and partnership terms require authorised review before agreements or fundraising claims are made.</p>
         </section>
         <section class="seo-panel" id="sponsorship-packages">
           <h2>Corporate sponsorship packages</h2>
