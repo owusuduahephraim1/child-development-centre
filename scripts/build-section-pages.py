@@ -17,18 +17,41 @@ if not base.startswith("https://"):
 
 pages = {
     "about": {
-        "title": "About NIS Child Development Centre | Our Purpose and Values",
-        "desc": "Learn about NIS Child Development Centre, the parent child-development NGO in Ghana, its values and its relationship with Nipe International School.",
-        "eyebrow": "About the organisation",
-        "heading": "A shared commitment to children, families and communities",
-        "intro": "Child Development Centre is the parent NGO and umbrella child-development organisation. Its mission brings together education, child wellbeing, protection, empowerment and community development.",
+        "title": "About Nipe International School | NIS Child Development Centre",
+        "desc": "Discover Nipe International School (NIS), a child development centre in Ghana seeking support for education, modern classrooms, ICT, practical skills and teacher wellbeing.",
+        "eyebrow": "Our school. Our mission.",
+        "heading": "A place where every child's potential deserves room to grow",
+        "intro": "Nipe International School (NIS) is a child development centre with a clear purpose: nurture children through quality learning, care, creativity and practical opportunity. Improving the school environment and supporting its teachers are essential parts of that mission.",
         "body": """
-        <section class="seo-panel"><h2>Our organisational model</h2><p>Child Development Centre serves as the parent organisation. Nipe International School is its education-focused institution, established under the broader child-development mission.</p><p>These roles are connected but distinct. The Centre's website explains its wider community mission, while the school section introduces the educational institution.</p></section>
-        <section class="seo-panel"><h2>Purpose and values</h2><p><strong>Purpose:</strong> Holistic child development through coordinated pathways.</p><p><strong>Values:</strong> Hope, compassion, opportunity, protection, empowerment, transparency, accountability and trust.</p><p>Our aim is to communicate these commitments through clear information, responsible media publication and transparent reporting of activities.</p></section>
-        <section class="seo-panel"><h2>Areas of focus</h2><p>Our organisational information covers education, health and wellbeing, child protection, family engagement and community participation. Programme-specific information must be approved and verified before being described as activity already delivered.</p><a class="seo-action" href="/programmes/">Explore programme focus areas</a></section>
+        <section class="seo-panel">
+          <h2>One institution, one child-development mission</h2>
+          <p>Nipe International School is the Child Development Centre. Education, children's wellbeing, exploration of talents and development of practical skills belong together. This website communicates NIS's needs and invites individuals, families, companies, alumni, foundations and mission-aligned funders to support its growth.</p>
+          <p>Every learner should have the opportunity to study in a safe, comfortable classroom, discover technology, build confidence and benefit from motivated educators. NIS is seeking help to strengthen the facilities and staff conditions needed to make that vision possible.</p>
+        </section>
+        <section class="seo-panel">
+          <h2>Our purpose is bigger than a school building</h2>
+          <div class="seo-cards">
+            <article><h3>Better places to learn</h3><p>Develop modern classrooms, learning furniture and essential school facilities for children and staff.</p></article>
+            <article><h3>Technology and creativity</h3><p>Work toward a modern ICT learning block and more hands-on opportunities in digital literacy and practical skills.</p></article>
+            <article><h3>Teachers who can thrive</h3><p>Explore sustainable staff accommodation, fairer compensation, professional development and effective teaching resources.</p></article>
+            <article><h3>Children at the centre</h3><p>Make space for inclusion, confidence, exploration, wellbeing and the opportunity to discover individual interests.</p></article>
+          </div>
+          <p class="seo-note">These are the institution's stated development priorities. The existence of a priority is not evidence of a costed construction project, an approved funding target or a completed outcome.</p>
+        </section>
+        <section class="seo-panel">
+          <h2>Why we invite supporters to become part of this story</h2>
+          <p>There is meaningful work to do. Strengthening buildings and facilities matters because children learn better when their surroundings are welcoming and equipped for discovery. Supporting teachers matters because children depend on educators who are prepared, motivated and cared for.</p>
+          <p>Whether you can contribute a small gift, provide equipment, sponsor an educational opportunity, offer professional expertise or explore a larger development partnership, NIS welcomes an honest conversation about how your support can be used responsibly.</p>
+          <div class="funding-actions"><a class="seo-action" href="/school-development/">See our priority needs</a><a class="seo-action seo-secondary" href="/corporate-partnerships/">Partner or become an impact funder</a></div>
+        </section>
+        <section class="seo-panel funding-cta">
+          <h2>Help build the next chapter</h2>
+          <p>We will explain proposed activities, required assessments, suitable giving options and accountability arrangements before a commitment is made.</p>
+          <div class="funding-actions"><a class="seo-action" href="/donate/">Explore giving</a><a class="seo-action seo-secondary" href="/sponsor-a-child/">Explore child sponsorship</a><a class="seo-action seo-secondary" href="/accountability/">Read our transparency commitments</a></div>
+        </section>
         """
     },
-    "programmes": {
+        "programmes": {
         "title": "Programmes and Child Development Priorities | NIS CDC Ghana",
         "desc": "Explore the child development programme focus areas described by NIS Child Development Centre in Ghana, including education, wellbeing and family engagement.",
         "eyebrow": "Programmes",
@@ -71,16 +94,31 @@ pages = {
         """
     },
     "nipe-international-school": {
-        "title": "Nipe International School | NIS Child Development Centre Ghana",
-        "desc": "Discover Nipe International School, the education-focused institution of NIS Child Development Centre in Ghana, and its relationship with the parent organisation.",
-        "eyebrow": "Our educational institution",
+        "title": "Nipe International School | Child Development Centre in Ghana",
+        "desc": "Nipe International School is a child development centre in Ghana seeking better classrooms, modern ICT learning facilities, practical skills opportunities and teacher support.",
+        "eyebrow": "Nipe International School · Child Development Centre",
         "heading": "Nipe International School",
-        "intro": "Nipe International School is the education-focused institution established under the broader child-development mission of Child Development Centre.",
+        "intro": "At Nipe International School, education is part of the wider work of child development. We aspire to give children safe classrooms, contemporary technology, practical skills and confident teachers, and we are inviting supporters to help strengthen these foundations.",
         "body": """
-        <section class="seo-panel"><div class="seo-school"><img id="schoolImage" src="https://cdc-media.edusentia-enterprise-neon.workers.dev/media/images/migration/website_settings/value/2026/08/8c74a273-bde4-485b-8022-fc29f9cddc07.webp" alt="Nipe International School building" loading="lazy" width="640" height="540"><div><h2>Education within a wider child-development mission</h2><p id="schoolDescription">Nipe International School is the education-focused institution established under the broader child-development mission of Child Development Centre.</p><p id="schoolRelationship">Nipe International School is the educational institution of Child Development Centre.</p><div class="seo-actions"><a id="schoolSiteLink" class="seo-action seo-disabled" aria-disabled="true" title="School website not configured">Visit School Website</a><a id="schoolAdmissionLink" class="seo-action seo-secondary seo-disabled" aria-disabled="true" title="Admissions URL not configured">Admissions Enquiry</a></div><p class="seo-note">External links become available only when the school administrator configures the corresponding official URL.</p></div></div></section>
-        <section class="seo-panel"><h2>The Centre and the school</h2><p>The Centre communicates the wider organisation's work in child development, family and community support. Nipe International School represents the educational pathway within that broader mission.</p><a class="seo-action" href="/about/">Read about the parent organisation</a></section>
+        <section class="seo-panel">
+          <div class="seo-school">
+            <img id="schoolImage" src="https://cdc-media.edusentia-enterprise-neon.workers.dev/media/images/migration/website_settings/value/2026/08/8c74a273-bde4-485b-8022-fc29f9cddc07.webp" alt="Nipe International School building" loading="lazy" width="640" height="540">
+            <div><h2>One school, a whole-child mission</h2>
+              <p id="schoolDescription">Nipe International School (NIS) is a child development centre dedicated to meaningful learning, child wellbeing, creativity and practical opportunity.</p>
+              <p id="schoolRelationship">The school's development mission depends on improved facilities, a modern ICT learning space and sustained support for its teachers.</p>
+              <div class="seo-actions"><a id="schoolSiteLink" class="seo-action seo-disabled" aria-disabled="true" title="School website not configured">Visit School Website</a><a id="schoolAdmissionLink" class="seo-action seo-secondary seo-disabled" aria-disabled="true" title="Admissions URL not configured">Admissions Enquiry</a></div>
+              <p class="seo-note">External links are enabled only when the school's official addresses are configured. This is NIS's development and support website.</p>
+            </div>
+          </div>
+        </section>
+        <section class="seo-panel">
+          <h2>What NIS is working to build</h2>
+          <p>Modern classrooms, an ICT block and computer equipment, practical learning opportunities, appropriate teacher accommodation and better staff welfare are central needs. Families, alumni, donors, sponsors and mission-aligned institutions can help develop these priorities into approved, accountable projects.</p>
+          <div class="funding-actions"><a class="seo-action" href="/school-development/">Explore school development needs</a><a class="seo-action seo-secondary" href="/about/">Read our purpose</a><a class="seo-action seo-secondary" href="/corporate-partnerships/">Discuss long-term partnership</a></div>
+        </section>
         """
     }
+
 }
 
 
