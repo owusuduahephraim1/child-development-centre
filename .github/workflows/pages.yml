@@ -33,6 +33,8 @@ jobs:
           node --check assets/fundraising-leads.mjs
           node --check scripts/test-fundraising-leads.mjs
           node scripts/test-fundraising-leads.mjs
+          node --check scripts/validate-funding-dossiers.mjs
+          node scripts/validate-funding-dossiers.mjs
           node --input-type=module --check < assets/app.v3.0.0-neon-r2.js
 
       - name: Build static Pages artifact
