@@ -168,7 +168,7 @@ for(const need of ['Modern classroom blocks','An ICT and technology centre','Pra
 }
 assert(index.includes('id="verifiedImpactStrip"') && index.includes('id="verifiedImpactStrip" aria-label="Verified impact statistics" hidden'),
   'Unverified placeholder counts must remain hidden from visitors');
-assert(publicApp.includes("verifiedImpactStrip')).hidden=!top.length"),
+assert(publicApp.includes("verifiedImpactStrip').hidden=!top.length"),
   'Show impact counters only when non-demo approved statistics actually exist');
 assert(pageAbout.includes('Nipe International School is the Child Development Centre'),
   'About page must explicitly state the unified school and child-development identity');
