@@ -17,18 +17,41 @@ if not base.startswith("https://"):
 
 pages = {
     "about": {
-        "title": "About NIS Child Development Centre | Our Purpose and Values",
-        "desc": "Learn about NIS Child Development Centre, the parent child-development NGO in Ghana, its values and its relationship with Nipe International School.",
-        "eyebrow": "About the organisation",
-        "heading": "A shared commitment to children, families and communities",
-        "intro": "Child Development Centre is the parent NGO and umbrella child-development organisation. Its mission brings together education, child wellbeing, protection, empowerment and community development.",
+        "title": "About Nipe International School | NIS Child Development Centre",
+        "desc": "Discover Nipe International School (NIS), a child development centre in Ghana seeking support for education, modern classrooms, ICT, practical skills and teacher wellbeing.",
+        "eyebrow": "Our school. Our mission.",
+        "heading": "A place where every child's potential deserves room to grow",
+        "intro": "Nipe International School (NIS) is a child development centre with a clear purpose: nurture children through quality learning, care, creativity and practical opportunity. Improving the school environment and supporting its teachers are essential parts of that mission.",
         "body": """
-        <section class="seo-panel"><h2>Our organisational model</h2><p>Child Development Centre serves as the parent organisation. Nipe International School is its education-focused institution, established under the broader child-development mission.</p><p>These roles are connected but distinct. The Centre's website explains its wider community mission, while the school section introduces the educational institution.</p></section>
-        <section class="seo-panel"><h2>Purpose and values</h2><p><strong>Purpose:</strong> Holistic child development through coordinated pathways.</p><p><strong>Values:</strong> Hope, compassion, opportunity, protection, empowerment, transparency, accountability and trust.</p><p>Our aim is to communicate these commitments through clear information, responsible media publication and transparent reporting of activities.</p></section>
-        <section class="seo-panel"><h2>Areas of focus</h2><p>Our organisational information covers education, health and wellbeing, child protection, family engagement and community participation. Programme-specific information must be approved and verified before being described as activity already delivered.</p><a class="seo-action" href="/programmes/">Explore programme focus areas</a></section>
+        <section class="seo-panel">
+          <h2>One institution, one child-development mission</h2>
+          <p>Nipe International School is the Child Development Centre. Education, children's wellbeing, exploration of talents and development of practical skills belong together. This website communicates NIS's needs and invites individuals, families, companies, alumni, foundations and mission-aligned funders to support its growth.</p>
+          <p>Every learner should have the opportunity to study in a safe, comfortable classroom, discover technology, build confidence and benefit from motivated educators. NIS is seeking help to strengthen the facilities and staff conditions needed to make that vision possible.</p>
+        </section>
+        <section class="seo-panel">
+          <h2>Our purpose is bigger than a school building</h2>
+          <div class="seo-cards">
+            <article><h3>Better places to learn</h3><p>Develop modern classrooms, learning furniture and essential school facilities for children and staff.</p></article>
+            <article><h3>Technology and creativity</h3><p>Work toward a modern ICT learning block and more hands-on opportunities in digital literacy and practical skills.</p></article>
+            <article><h3>Teachers who can thrive</h3><p>Explore sustainable staff accommodation, fairer compensation, professional development and effective teaching resources.</p></article>
+            <article><h3>Children at the centre</h3><p>Make space for inclusion, confidence, exploration, wellbeing and the opportunity to discover individual interests.</p></article>
+          </div>
+          <p class="seo-note">These are the institution's stated development priorities. The existence of a priority is not evidence of a costed construction project, an approved funding target or a completed outcome.</p>
+        </section>
+        <section class="seo-panel">
+          <h2>Why we invite supporters to become part of this story</h2>
+          <p>There is meaningful work to do. Strengthening buildings and facilities matters because children learn better when their surroundings are welcoming and equipped for discovery. Supporting teachers matters because children depend on educators who are prepared, motivated and cared for.</p>
+          <p>Whether you can contribute a small gift, provide equipment, sponsor an educational opportunity, offer professional expertise or explore a larger development partnership, NIS welcomes an honest conversation about how your support can be used responsibly.</p>
+          <div class="funding-actions"><a class="seo-action" href="/school-development/">See our priority needs</a><a class="seo-action seo-secondary" href="/corporate-partnerships/">Partner or become an impact funder</a></div>
+        </section>
+        <section class="seo-panel funding-cta">
+          <h2>Help build the next chapter</h2>
+          <p>We will explain proposed activities, required assessments, suitable giving options and accountability arrangements before a commitment is made.</p>
+          <div class="funding-actions"><a class="seo-action" href="/donate/">Explore giving</a><a class="seo-action seo-secondary" href="/sponsor-a-child/">Explore child sponsorship</a><a class="seo-action seo-secondary" href="/accountability/">Read our transparency commitments</a></div>
+        </section>
         """
     },
-    "programmes": {
+        "programmes": {
         "title": "Programmes and Child Development Priorities | NIS CDC Ghana",
         "desc": "Explore the child development programme focus areas described by NIS Child Development Centre in Ghana, including education, wellbeing and family engagement.",
         "eyebrow": "Programmes",
@@ -71,16 +94,31 @@ pages = {
         """
     },
     "nipe-international-school": {
-        "title": "Nipe International School | NIS Child Development Centre Ghana",
-        "desc": "Discover Nipe International School, the education-focused institution of NIS Child Development Centre in Ghana, and its relationship with the parent organisation.",
-        "eyebrow": "Our educational institution",
+        "title": "Nipe International School | Child Development Centre in Ghana",
+        "desc": "Nipe International School is a child development centre in Ghana seeking better classrooms, modern ICT learning facilities, practical skills opportunities and teacher support.",
+        "eyebrow": "Nipe International School · Child Development Centre",
         "heading": "Nipe International School",
-        "intro": "Nipe International School is the education-focused institution established under the broader child-development mission of Child Development Centre.",
+        "intro": "At Nipe International School, education is part of the wider work of child development. We aspire to give children safe classrooms, contemporary technology, practical skills and confident teachers, and we are inviting supporters to help strengthen these foundations.",
         "body": """
-        <section class="seo-panel"><div class="seo-school"><img id="schoolImage" src="https://cdc-media.edusentia-enterprise-neon.workers.dev/media/images/migration/website_settings/value/2026/08/8c74a273-bde4-485b-8022-fc29f9cddc07.webp" alt="Nipe International School building" loading="lazy" width="640" height="540"><div><h2>Education within a wider child-development mission</h2><p id="schoolDescription">Nipe International School is the education-focused institution established under the broader child-development mission of Child Development Centre.</p><p id="schoolRelationship">Nipe International School is the educational institution of Child Development Centre.</p><div class="seo-actions"><a id="schoolSiteLink" class="seo-action seo-disabled" aria-disabled="true" title="School website not configured">Visit School Website</a><a id="schoolAdmissionLink" class="seo-action seo-secondary seo-disabled" aria-disabled="true" title="Admissions URL not configured">Admissions Enquiry</a></div><p class="seo-note">External links become available only when the school administrator configures the corresponding official URL.</p></div></div></section>
-        <section class="seo-panel"><h2>The Centre and the school</h2><p>The Centre communicates the wider organisation's work in child development, family and community support. Nipe International School represents the educational pathway within that broader mission.</p><a class="seo-action" href="/about/">Read about the parent organisation</a></section>
+        <section class="seo-panel">
+          <div class="seo-school">
+            <img id="schoolImage" src="https://cdc-media.edusentia-enterprise-neon.workers.dev/media/images/migration/website_settings/value/2026/08/8c74a273-bde4-485b-8022-fc29f9cddc07.webp" alt="Nipe International School building" loading="lazy" width="640" height="540">
+            <div><h2>One school, a whole-child mission</h2>
+              <p id="schoolDescription">Nipe International School (NIS) is a child development centre dedicated to meaningful learning, child wellbeing, creativity and practical opportunity.</p>
+              <p id="schoolRelationship">The school's development mission depends on improved facilities, a modern ICT learning space and sustained support for its teachers.</p>
+              <div class="seo-actions"><a id="schoolSiteLink" class="seo-action seo-disabled" aria-disabled="true" title="School website not configured">Visit School Website</a><a id="schoolAdmissionLink" class="seo-action seo-secondary seo-disabled" aria-disabled="true" title="Admissions URL not configured">Admissions Enquiry</a></div>
+              <p class="seo-note">External links are enabled only when the school's official addresses are configured. This is NIS's development and support website.</p>
+            </div>
+          </div>
+        </section>
+        <section class="seo-panel">
+          <h2>What NIS is working to build</h2>
+          <p>Modern classrooms, an ICT block and computer equipment, practical learning opportunities, appropriate teacher accommodation and better staff welfare are central needs. Families, alumni, donors, sponsors and mission-aligned institutions can help develop these priorities into approved, accountable projects.</p>
+          <div class="funding-actions"><a class="seo-action" href="/school-development/">Explore school development needs</a><a class="seo-action seo-secondary" href="/about/">Read our purpose</a><a class="seo-action seo-secondary" href="/corporate-partnerships/">Discuss long-term partnership</a></div>
+        </section>
         """
     }
+
 }
 
 
@@ -88,38 +126,41 @@ pages = {
 # infrastructure, committed funding, verified outcomes, or tax status exist.
 pages.update({
     "school-development": {
-        "title": "Help Build Our School | Nipe International School Development Appeal",
-        "desc": "Explore proposed school facility improvements and responsible ways to support Nipe International School through NIS Child Development Centre in Ghana.",
+        "title": "Help Build NIS | Classrooms, ICT and Teacher Support",
+        "desc": "Support Nipe International School with modern classrooms, a dedicated ICT block, practical skills, staff accommodation and teacher welfare through verified proposals.",
         "eyebrow": "School development appeal",
-        "heading": "Help create safer, better-equipped learning spaces",
-        "intro": "NIS Child Development Centre is inviting supporters to help plan and fund improvements for Nipe International School. The priorities below are proposals for assessment and costed project development, not construction commitments or completed achievements.",
+        "heading": "Help NIS build the learning environment children deserve",
+        "intro": "Nipe International School (NIS), a child development centre, is inviting compassionate supporters to help improve its learning conditions. It needs modern classrooms, an ICT learning block, practical skills opportunities, teacher accommodation and more sustainable staff support. These priorities require verified designs, budgets and implementation plans.",
         "body": """
         <section class="seo-panel funding-intro">
-          <p class="funding-kicker">A practical appeal for educational opportunity</p>
-          <h2>What your support could make possible</h2>
-          <p>School leadership has identified the need to improve learning facilities and comfort. Before fundraising targets are published, each proposed project should have a documented needs assessment, a realistic cost estimate, clear responsibilities and the necessary permissions.</p>
+          <p class="funding-kicker">A school growth and child-development appeal</p>
+          <h2>A stronger NIS can open greater opportunities for children</h2>
+          <p>NIS is seeking help to create safer, better-equipped learning spaces where children can explore technology and talents, while teachers have the resources and conditions to guide them. Each construction, equipment or staff-support proposal should be independently assessed, costed and approved before contributions are solicited for that specific purpose.</p>
           <div class="funding-actions"><a class="seo-action" href="/#donate">Make a donation enquiry</a><a class="seo-action seo-secondary" href="/corporate-partnerships/">Discuss a partnership</a></div>
           <p class="seo-note"><strong>Important:</strong> The current website provides a donation enquiry workflow. Submitting an enquiry is not proof that money was paid or received. Only use an online payment method where the website expressly presents a verified, available checkout.</p>
         </section>
         <section class="seo-panel">
-          <h2>Priority areas to assess and cost</h2>
+          <h2>Development priorities worth standing behind</h2>
           <div class="seo-cards funding-priorities">
             <article><span class="funding-number">01</span><h3>Classrooms and furniture</h3><p>Safe, well-ventilated rooms, appropriate seating, desks, lighting and accessible learning spaces.</p></article>
             <article><span class="funding-number">02</span><h3>Water and sanitation</h3><p>Reliable drinking water, appropriate toilets and handwashing facilities for everyday school use.</p></article>
             <article><span class="funding-number">03</span><h3>Library and reading</h3><p>Age-appropriate books, shelving, reading areas and teaching resources.</p></article>
-            <article><span class="funding-number">04</span><h3>ICT and digital learning</h3><p>Devices, connectivity, secure storage, maintenance and teacher support for digital learning.</p></article>
+            <article><span class="funding-number">04</span><h3>ICT and digital learning</h3><p>Plan a purpose-built ICT learning block with computers, connectivity, digital literacy, secure infrastructure, maintenance and teacher capability.</p></article>
             <article><span class="funding-number">05</span><h3>Play and wellbeing</h3><p>Safe recreation, shade, accessible outdoor areas and learner wellbeing facilities.</p></article>
-            <article><span class="funding-number">06</span><h3>Teaching and inclusion</h3><p>Teaching aids, inclusive educational materials, professional development and learner support.</p></article>
+            <article><span class="funding-number">06</span><h3>Teaching and inclusion</h3><p>Curriculum resources, inclusive materials, professional development and support that make teaching more effective.</p></article>
+            <article><span class="funding-number">07</span><h3>Teacher accommodation and welfare</h3><p>Explore suitable accommodation, essential staff amenities and support for a stable, motivated teaching team.</p></article>
+            <article><span class="funding-number">08</span><h3>Teacher remuneration and motivation</h3><p>Design sustainable, approved support for salaries, fairer pay, training and practical incentives that strengthen teaching quality.</p></article>
+            <article><span class="funding-number">09</span><h3>Hands-on skills and creativity</h3><p>Explore innovation, creative learning, practical skills and learning equipment that help children pursue their interests.</p></article>
           </div>
-          <p class="seo-note">These are proposed categories for assessment, not verified claims that every listed facility is absent. Specific needs, budgets and designs require school approval and professional review.</p>
+          <p class="seo-note">NIS leadership has identified these development needs. Specific scope, cost estimates, designs, eligibility for restricted funds and delivery dates must still be reviewed and approved.</p>
         </section>
         <section class="seo-panel">
-          <h2>Proposed school transformation roadmap</h2>
+          <h2>Turning a shared vision into responsible projects</h2>
           <ol class="funding-steps">
             <li><strong>Assess essential needs.</strong><span>Document current facilities, safety, water, sanitation, and accessibility with the school.</span></li>
             <li><strong>Publish costed projects.</strong><span>Obtain estimates, permissions, delivery plans and designated project owners.</span></li>
             <li><strong>Deliver and report.</strong><span>Carry out approved work in accountable phases, documenting milestones and expenditure.</span></li>
-            <li><strong>Sustain improvements.</strong><span>Plan maintenance, staff capability, equipment replacement and ongoing educational use.</span></li>
+            <li><strong>Sustain improvements.</strong><span>Plan ongoing maintenance, ICT replacement, teacher development, sustainable staff welfare and practical educational use.</span></li>
           </ol>
         </section>
         <section class="seo-panel">
@@ -130,30 +171,40 @@ pages.update({
           <a class="seo-action seo-secondary" href="/projects/">Explore all project reporting</a>
         </section>
         <section class="seo-panel funding-cta">
-          <h2>Every contribution begins with a clear purpose</h2>
-          <p>Supporters may discuss one-time gifts, monthly pledges, construction materials, professional services or support for an approved project. Ask for the costed brief and how funds will be tracked before committing.</p>
+          <h2>Be part of the future NIS is building</h2>
+          <p>Individuals may enquire about giving or child sponsorship, while companies, diaspora organisations, foundations and mission-aligned funders can explore larger construction, ICT or teacher-development proposals. Ask for approved costs, receiving arrangements and reporting before committing.</p>
           <div class="funding-actions"><a class="seo-action" href="/#donate">Enquire about giving</a><a class="seo-action seo-secondary" href="/accountability/">How accountability works</a></div>
         </section>
         """
     },
     "corporate-partnerships": {
-        "title": "Corporate Sponsorship & Partnerships | NIS Child Development Centre",
-        "desc": "Learn how businesses, foundations and community partners can discuss accountable school infrastructure and education support with NIS Child Development Centre.",
-        "eyebrow": "Business and institutional partnerships",
-        "heading": "Become a partner in educational opportunity",
-        "intro": "Companies, foundations, professional associations and diaspora groups can explore practical, documented ways to support the development priorities of Nipe International School and the Centre's wider mission.",
+        "title": "Partner, Sponsor or Fund NIS Development | Child Development Centre",
+        "desc": "Explore responsible corporate sponsorship, foundation grants, mission-aligned impact funding and in-kind partnerships for classrooms, ICT and teacher support at Nipe International School.",
+        "eyebrow": "Partners, sponsors and institutional funders",
+        "heading": "Help shape the future of Nipe International School",
+        "intro": "Nipe International School (NIS) is a child development centre seeking companies, foundations, alumni groups, diaspora partners and mission-aligned funders to help strengthen classrooms, ICT facilities, practical learning and the wellbeing of teachers.",
         "body": """
         <section class="seo-panel">
           <h2>Partnership pathways</h2>
           <div class="seo-cards funding-priorities">
-            <article><h3>Classroom development partner</h3><p>Fund or contribute to an independently costed classroom construction or refurbishment project.</p></article>
-            <article><h3>Technology and digital learning partner</h3><p>Contribute suitable devices, internet services, safe technology deployment and maintenance expertise.</p></article>
+            <article><h3>Classroom development partner</h3><p>Explore an independently costed classroom block, refurbishment or suitable school furniture.</p></article>
+            <article><h3>Technology and digital learning partner</h3><p>Explore funding for a purpose-built ICT block, computers, internet access, safe technology deployment and maintenance.</p></article>
             <article><h3>Library and literacy partner</h3><p>Provide appropriate books, furniture, reading resources or technical support.</p></article>
-            <article><h3>Water, sanitation and wellbeing partner</h3><p>Explore support for needs assessed by the school and relevant professionals.</p></article>
+            <article><h3>Water, sanitation and wellbeing partner</h3><p>Explore water, sanitation, safety and wellbeing priorities assessed by the school and relevant professionals.</p></article>
             <article><h3>In-kind and skills partner</h3><p>Offer materials, engineering, architecture, training, logistics or supervised services.</p></article>
-            <article><h3>Long-term development partner</h3><p>Discuss phased commitments with documented reporting and sustainability milestones.</p></article>
+            <article><h3>Long-term school development partner</h3><p>Discuss phased commitments for approved buildings, ICT resources, teaching support or staff accommodation with agreed reporting.</p></article>
           </div>
           <p class="seo-note">Descriptions are partnership opportunities, not announcements that agreements or project funding already exist.</p>
+        </section>
+        <section class="seo-panel" id="impact-funding">
+          <h2>Different partners, one mission to improve child development</h2>
+          <div class="seo-cards">
+            <article><h3>Individual and family donors</h3><p>Contribute an approved gift towards priority educational needs or an identified child-support programme, with a verified receipt once funds are confirmed.</p><a class="seo-action seo-secondary" href="/donate/">Explore donating</a></article>
+            <article><h3>Corporate sponsors and CSR teams</h3><p>Discuss equipment, construction materials, ICT, staff support or financial sponsorship under clear written agreements and appropriate recognition permissions.</p><a class="seo-action seo-secondary" href="#sponsorship-packages">View sponsorship tiers</a></article>
+            <article><h3>Foundations and grant-makers</h3><p>Request a project dossier containing approved needs, cost estimates, safeguarding, implementation responsibilities and proposed monitoring.</p><a class="seo-action seo-secondary" href="/?enquiry=impact-funding#contact">Request institutional proposal</a></article>
+            <article><h3>Mission-aligned impact funders</h3><p>Explore long-term philanthropic or institutional development support for NIS. If commercial investment returns are being considered, these require separate legal, financial and governance assessment; no returns, equity or regulated investment product are offered here.</p><a class="seo-action seo-secondary" href="/?enquiry=impact-funding#contact">Discuss impact funding</a></article>
+          </div>
+          <p class="seo-note">An expression of interest is not a pledged, received or verified contribution. Project costs and partnership terms require authorised review before agreements or fundraising claims are made.</p>
         </section>
         <section class="seo-panel" id="sponsorship-packages">
           <h2>Corporate sponsorship packages</h2>
@@ -234,19 +285,19 @@ pages.update({
 # They are not evidence that payment processors or named child sponsorships are live.
 pages.update({
     "sponsor-a-child": {
-        "title": "Sponsor a Child | Responsible Education Support | NIS CDC Ghana",
-        "desc": "Enquire about supporting education, learning materials and child wellbeing through NIS Child Development Centre in Ghana. Child sponsorship information protects family privacy.",
+        "title": "Sponsor Children and Learning | Nipe International School",
+        "desc": "Support the child-development mission of Nipe International School through learning materials, access, technology, practical skills and safeguards for children.",
         "eyebrow": "Sponsor a Child",
-        "heading": "Help open opportunities for a child's education",
-        "intro": "An individual or organisation can express interest in supporting education and child development. Sponsorship arrangements are confirmed only after safeguarding, programme eligibility, approved costs and written terms have been verified.",
+        "heading": "Help children discover what they can become",
+        "intro": "At Nipe International School (NIS Child Development Centre), a child's potential deserves opportunity. Sponsors can enquire about learning materials, access to education, creative exploration and carefully approved support for children. Individual child matching and recurring payments are not active until safeguarding, eligibility, costs and terms are verified.",
         "body": """
         <section class="seo-panel">
           <h2>What your support could make possible</h2>
           <div class="seo-cards funding-priorities">
-            <article><h3>Learning materials</h3><p>Books, practical classroom resources and age-appropriate supplies, where an approved learner-support plan identifies a need.</p></article>
+            <article><h3>Learning materials</h3><p>Books, teaching resources and suitable classroom supplies to help learners participate with confidence, where an approved support plan identifies the need.</p></article>
             <article><h3>Access to education</h3><p>Support for educational participation through properly assessed and approved scholarship or school-support opportunities.</p></article>
-            <article><h3>Wellbeing and inclusion</h3><p>Child-centred participation and appropriate support without exposing family circumstances or sensitive records.</p></article>
-            <article><h3>Responsible updates</h3><p>Where agreed, sponsors can receive appropriate activity and expenditure updates. Identifiable learner information is never a default benefit.</p></article>
+            <article><h3>Wellbeing and inclusion</h3><p>Learning, ICT exploration and practical skills opportunities that nurture confidence and children's interests without exposing personal records.</p></article>
+            <article><h3>Responsible updates</h3><p>Where appropriate and agreed, sponsors may receive verified programme and spending updates. A child's identity or personal history is never a default sponsorship benefit.</p></article>
           </div>
           <p class="seo-note"><strong>Programme readiness:</strong> This page invites enquiries. It does not mean individual children have been listed for sponsorship, that a matching scheme is already operating, or that all proposed services are funded.</p>
         </section>
@@ -260,28 +311,28 @@ pages.update({
         </section>
         <section class="seo-panel funding-cta">
           <h2>Start a child sponsorship enquiry</h2>
-          <p>Contact the Centre for the current approved opportunities. You do not need to submit a child's personal information to start a conversation.</p>
+          <p>Contact NIS for the current approved opportunities. You do not need to provide an individual child's name, photograph, medical information or family circumstances to begin.</p>
           <div class="funding-actions"><a class="seo-action" href="/?enquiry=child-sponsorship#contact">Enquire about child sponsorship</a><a class="seo-action seo-secondary" href="/?donation_type=monthly&amp;donation_designation=Scholarships#donate">Explore monthly giving</a><a class="seo-action seo-secondary" href="/accountability/">Read our safeguarding and accountability approach</a></div>
         </section>
         """
     },
     "donate": {
-        "title": "Donate to Support Children and Education | NIS CDC Ghana",
-        "desc": "Explore Ghana cedi giving options from GH¢50 to GH¢2,000, request a donation, and learn how NIS Child Development Centre confirms payments and receipts.",
+        "title": "Donate to Help Nipe International School Grow | NIS CDC",
+        "desc": "Explore giving from GH¢50 to GH¢2,000 to help Nipe International School strengthen classrooms, ICT learning, teaching and child development.",
         "eyebrow": "Make a difference",
-        "heading": "Choose how you would like to support children",
-        "intro": "Choose an amount and tell us your preferred cause. The current site records a donation enquiry and explains the next steps; submitting an enquiry does not transfer funds.",
+        "heading": "Your kindness can help build a stronger NIS",
+        "intro": "Nipe International School needs better spaces for learning, modern ICT equipment and stronger support for educators. Choose an amount and tell us which approved priority matters to you. The form currently records a donation enquiry and does not automatically transfer funds.",
         "body": """
         <section class="seo-panel">
           <h2>Choose your giving amount</h2>
-          <p>Amounts are suggestions, not fixed programme prices. You can also enter a custom amount in the donation enquiry form.</p>
+          <p>These are suggested contributions, not prices for a classroom, computer or scholarship. You may select a custom amount and discuss approved school priorities before making a commitment.</p>
           <div class="funding-amount-grid" aria-label="Suggested one-time donation amounts in Ghana cedis">
-            <a href="/?donation_amount=50#donate">GH¢50</a>
-            <a href="/?donation_amount=100#donate">GH¢100</a>
-            <a href="/?donation_amount=250#donate">GH¢250</a>
-            <a href="/?donation_amount=500#donate">GH¢500</a>
-            <a href="/?donation_amount=1000#donate">GH¢1,000</a>
-            <a href="/?donation_amount=2000#donate">GH¢2,000</a>
+            <a href="/?donation_amount=50&amp;donation_designation=Nipe%20International%20School%20Support#donate">GH¢50</a>
+            <a href="/?donation_amount=100&amp;donation_designation=Nipe%20International%20School%20Support#donate">GH¢100</a>
+            <a href="/?donation_amount=250&amp;donation_designation=Nipe%20International%20School%20Support#donate">GH¢250</a>
+            <a href="/?donation_amount=500&amp;donation_designation=Nipe%20International%20School%20Support#donate">GH¢500</a>
+            <a href="/?donation_amount=1000&amp;donation_designation=Nipe%20International%20School%20Support#donate">GH¢1,000</a>
+            <a href="/?donation_amount=2000&amp;donation_designation=Nipe%20International%20School%20Support#donate">GH¢2,000</a>
           </div>
           <div class="funding-actions"><a class="seo-action" href="/#donate">Choose a custom amount</a><a class="seo-action seo-secondary" href="/sponsor-a-child/">Consider monthly sponsorship</a></div>
         </section>
@@ -296,7 +347,7 @@ pages.update({
           <p class="seo-note">The donation form is an <strong>enquiry</strong>, not a live checkout. There is no instant card, MoMo or PayPal charge from this page.</p>
         </section>
         <section class="seo-panel funding-cta">
-          <h2>Give confidently, with clear records</h2>
+          <h2>Support NIS with clarity and care</h2>
           <p>Tell us the cause you wish to support. We will distinguish your expression of interest from an actual confirmed gift and provide financial documentation as appropriate.</p>
           <div class="funding-actions"><a class="seo-action" href="/#donate">Open the donation form</a><a class="seo-action seo-secondary" href="/accountability/">See transparency commitments</a></div>
         </section>
