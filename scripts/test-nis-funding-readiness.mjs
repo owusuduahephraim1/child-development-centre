@@ -46,10 +46,11 @@ const checked=assessNisProject(full);
 assert.equal(checked.completed,checked.total);
 assert.equal(checked.costed,true);
 assert.equal(checked.externallyApproved,false,'Full form alone does not certify signed evidence');
-const incomplete=assessNisProject({...full,id:'p2',budget:null,funding_requirement:null,is_published:true});
+const incompleteRow={...full,id:'p2',budget:null,funding_requirement:null,is_published:true};
+const incomplete=assessNisProject(incompleteRow);
 assert.equal(incomplete.published,true);
 assert(incomplete.missing.includes('approved budget and funding requirement'));
-const totals=countNisReadiness([full,{...full,id:'p3',is_published:true},incomplete,
+const totals=countNisReadiness([full,{...full,id:'p3',is_published:true},incompleteRow,
  {id:'x',category:'Other'}, {id:'demo',category:'Nipe School Development',title:'(Demo) Seed'}]);
 assert.equal(totals.total,3);
 assert.equal(totals.drafts,1);
