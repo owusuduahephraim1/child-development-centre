@@ -59,6 +59,14 @@ try {
   assert(helperSource.includes('export function classifyFundraisingLead(message)') &&
     helperSource.includes('export function fundraisingLeads(rows,'),
     'Live fundraising classifier asset is incomplete');
+  // Asset availability only; do not log in, inspect private drafts, or insert data.
+  const nisReadiness = await desktop.request.get(SITE + 'assets/nis-funding-readiness.mjs');
+  assert(nisReadiness.ok(), 'NIS project readiness helper missing in production');
+  const nisSource = await nisReadiness.text();
+  assert(nisSource.includes('export function newNisProjectDraft(scopeId)') &&
+    nisSource.includes('export function assessNisProject(row)') &&
+    nisSource.includes('externallyApproved: false'),
+    'Private funding readiness must preserve unpriced draft and external approval boundaries');
   const faviconResponse = await desktop.request.get(SITE + 'favicon.png');
   assert(faviconResponse.ok() && (faviconResponse.headers()['content-type'] || '').includes('image/png'), 'The favicon PNG is not publicly readable');
   assert(desktopChecks.title.includes('Child Development Centre'), 'Incorrect page title');
