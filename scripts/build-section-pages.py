@@ -317,22 +317,22 @@ pages.update({
         """
     },
     "donate": {
-        "title": "Donate to Support Children and Education | NIS CDC Ghana",
-        "desc": "Explore Ghana cedi giving options from GH¢50 to GH¢2,000, request a donation, and learn how NIS Child Development Centre confirms payments and receipts.",
+        "title": "Donate to Help Nipe International School Grow | NIS CDC",
+        "desc": "Explore giving from GH¢50 to GH¢2,000 to help Nipe International School strengthen classrooms, ICT learning, teaching and child development.",
         "eyebrow": "Make a difference",
-        "heading": "Choose how you would like to support children",
-        "intro": "Choose an amount and tell us your preferred cause. The current site records a donation enquiry and explains the next steps; submitting an enquiry does not transfer funds.",
+        "heading": "Your kindness can help build a stronger NIS",
+        "intro": "Nipe International School needs better spaces for learning, modern ICT equipment and stronger support for educators. Choose an amount and tell us which approved priority matters to you. The form currently records a donation enquiry and does not automatically transfer funds.",
         "body": """
         <section class="seo-panel">
           <h2>Choose your giving amount</h2>
-          <p>Amounts are suggestions, not fixed programme prices. You can also enter a custom amount in the donation enquiry form.</p>
+          <p>These are suggested contributions, not prices for a classroom, computer or scholarship. You may select a custom amount and discuss approved school priorities before making a commitment.</p>
           <div class="funding-amount-grid" aria-label="Suggested one-time donation amounts in Ghana cedis">
-            <a href="/?donation_amount=50#donate">GH¢50</a>
-            <a href="/?donation_amount=100#donate">GH¢100</a>
-            <a href="/?donation_amount=250#donate">GH¢250</a>
-            <a href="/?donation_amount=500#donate">GH¢500</a>
-            <a href="/?donation_amount=1000#donate">GH¢1,000</a>
-            <a href="/?donation_amount=2000#donate">GH¢2,000</a>
+            <a href="/?donation_amount=50&amp;donation_designation=Nipe%20International%20School%20Support#donate">GH¢50</a>
+            <a href="/?donation_amount=100&amp;donation_designation=Nipe%20International%20School%20Support#donate">GH¢100</a>
+            <a href="/?donation_amount=250&amp;donation_designation=Nipe%20International%20School%20Support#donate">GH¢250</a>
+            <a href="/?donation_amount=500&amp;donation_designation=Nipe%20International%20School%20Support#donate">GH¢500</a>
+            <a href="/?donation_amount=1000&amp;donation_designation=Nipe%20International%20School%20Support#donate">GH¢1,000</a>
+            <a href="/?donation_amount=2000&amp;donation_designation=Nipe%20International%20School%20Support#donate">GH¢2,000</a>
           </div>
           <div class="funding-actions"><a class="seo-action" href="/#donate">Choose a custom amount</a><a class="seo-action seo-secondary" href="/sponsor-a-child/">Consider monthly sponsorship</a></div>
         </section>
@@ -347,7 +347,7 @@ pages.update({
           <p class="seo-note">The donation form is an <strong>enquiry</strong>, not a live checkout. There is no instant card, MoMo or PayPal charge from this page.</p>
         </section>
         <section class="seo-panel funding-cta">
-          <h2>Give confidently, with clear records</h2>
+          <h2>Support NIS with clarity and care</h2>
           <p>Tell us the cause you wish to support. We will distinguish your expression of interest from an actual confirmed gift and provide financial documentation as appropriate.</p>
           <div class="funding-actions"><a class="seo-action" href="/#donate">Open the donation form</a><a class="seo-action seo-secondary" href="/accountability/">See transparency commitments</a></div>
         </section>
