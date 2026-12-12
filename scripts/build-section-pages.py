@@ -126,38 +126,41 @@ pages = {
 # infrastructure, committed funding, verified outcomes, or tax status exist.
 pages.update({
     "school-development": {
-        "title": "Help Build Our School | Nipe International School Development Appeal",
-        "desc": "Explore proposed school facility improvements and responsible ways to support Nipe International School through NIS Child Development Centre in Ghana.",
+        "title": "Help Build NIS | Classrooms, ICT and Teacher Support",
+        "desc": "Support Nipe International School with modern classrooms, a dedicated ICT block, practical skills, staff accommodation and teacher welfare through verified proposals.",
         "eyebrow": "School development appeal",
-        "heading": "Help create safer, better-equipped learning spaces",
-        "intro": "NIS Child Development Centre is inviting supporters to help plan and fund improvements for Nipe International School. The priorities below are proposals for assessment and costed project development, not construction commitments or completed achievements.",
+        "heading": "Help NIS build the learning environment children deserve",
+        "intro": "Nipe International School (NIS), a child development centre, is inviting compassionate supporters to help improve its learning conditions. It needs modern classrooms, an ICT learning block, practical skills opportunities, teacher accommodation and more sustainable staff support. These priorities require verified designs, budgets and implementation plans.",
         "body": """
         <section class="seo-panel funding-intro">
-          <p class="funding-kicker">A practical appeal for educational opportunity</p>
-          <h2>What your support could make possible</h2>
-          <p>School leadership has identified the need to improve learning facilities and comfort. Before fundraising targets are published, each proposed project should have a documented needs assessment, a realistic cost estimate, clear responsibilities and the necessary permissions.</p>
+          <p class="funding-kicker">A school growth and child-development appeal</p>
+          <h2>A stronger NIS can open greater opportunities for children</h2>
+          <p>NIS is seeking help to create safer, better-equipped learning spaces where children can explore technology and talents, while teachers have the resources and conditions to guide them. Each construction, equipment or staff-support proposal should be independently assessed, costed and approved before contributions are solicited for that specific purpose.</p>
           <div class="funding-actions"><a class="seo-action" href="/#donate">Make a donation enquiry</a><a class="seo-action seo-secondary" href="/corporate-partnerships/">Discuss a partnership</a></div>
           <p class="seo-note"><strong>Important:</strong> The current website provides a donation enquiry workflow. Submitting an enquiry is not proof that money was paid or received. Only use an online payment method where the website expressly presents a verified, available checkout.</p>
         </section>
         <section class="seo-panel">
-          <h2>Priority areas to assess and cost</h2>
+          <h2>Development priorities worth standing behind</h2>
           <div class="seo-cards funding-priorities">
             <article><span class="funding-number">01</span><h3>Classrooms and furniture</h3><p>Safe, well-ventilated rooms, appropriate seating, desks, lighting and accessible learning spaces.</p></article>
             <article><span class="funding-number">02</span><h3>Water and sanitation</h3><p>Reliable drinking water, appropriate toilets and handwashing facilities for everyday school use.</p></article>
             <article><span class="funding-number">03</span><h3>Library and reading</h3><p>Age-appropriate books, shelving, reading areas and teaching resources.</p></article>
-            <article><span class="funding-number">04</span><h3>ICT and digital learning</h3><p>Devices, connectivity, secure storage, maintenance and teacher support for digital learning.</p></article>
+            <article><span class="funding-number">04</span><h3>ICT and digital learning</h3><p>Plan a purpose-built ICT learning block with computers, connectivity, digital literacy, secure infrastructure, maintenance and teacher capability.</p></article>
             <article><span class="funding-number">05</span><h3>Play and wellbeing</h3><p>Safe recreation, shade, accessible outdoor areas and learner wellbeing facilities.</p></article>
-            <article><span class="funding-number">06</span><h3>Teaching and inclusion</h3><p>Teaching aids, inclusive educational materials, professional development and learner support.</p></article>
+            <article><span class="funding-number">06</span><h3>Teaching and inclusion</h3><p>Curriculum resources, inclusive materials, professional development and support that make teaching more effective.</p></article>
+            <article><span class="funding-number">07</span><h3>Teacher accommodation and welfare</h3><p>Explore suitable accommodation, essential staff amenities and support for a stable, motivated teaching team.</p></article>
+            <article><span class="funding-number">08</span><h3>Teacher remuneration and motivation</h3><p>Design sustainable, approved support for salaries, fairer pay, training and practical incentives that strengthen teaching quality.</p></article>
+            <article><span class="funding-number">09</span><h3>Hands-on skills and creativity</h3><p>Explore innovation, creative learning, practical skills and learning equipment that help children pursue their interests.</p></article>
           </div>
-          <p class="seo-note">These are proposed categories for assessment, not verified claims that every listed facility is absent. Specific needs, budgets and designs require school approval and professional review.</p>
+          <p class="seo-note">NIS leadership has identified these development needs. Specific scope, cost estimates, designs, eligibility for restricted funds and delivery dates must still be reviewed and approved.</p>
         </section>
         <section class="seo-panel">
-          <h2>Proposed school transformation roadmap</h2>
+          <h2>Turning a shared vision into responsible projects</h2>
           <ol class="funding-steps">
             <li><strong>Assess essential needs.</strong><span>Document current facilities, safety, water, sanitation, and accessibility with the school.</span></li>
             <li><strong>Publish costed projects.</strong><span>Obtain estimates, permissions, delivery plans and designated project owners.</span></li>
             <li><strong>Deliver and report.</strong><span>Carry out approved work in accountable phases, documenting milestones and expenditure.</span></li>
-            <li><strong>Sustain improvements.</strong><span>Plan maintenance, staff capability, equipment replacement and ongoing educational use.</span></li>
+            <li><strong>Sustain improvements.</strong><span>Plan ongoing maintenance, ICT replacement, teacher development, sustainable staff welfare and practical educational use.</span></li>
           </ol>
         </section>
         <section class="seo-panel">
@@ -168,8 +171,8 @@ pages.update({
           <a class="seo-action seo-secondary" href="/projects/">Explore all project reporting</a>
         </section>
         <section class="seo-panel funding-cta">
-          <h2>Every contribution begins with a clear purpose</h2>
-          <p>Supporters may discuss one-time gifts, monthly pledges, construction materials, professional services or support for an approved project. Ask for the costed brief and how funds will be tracked before committing.</p>
+          <h2>Be part of the future NIS is building</h2>
+          <p>Individuals may enquire about giving or child sponsorship, while companies, diaspora organisations, foundations and mission-aligned funders can explore larger construction, ICT or teacher-development proposals. Ask for approved costs, receiving arrangements and reporting before committing.</p>
           <div class="funding-actions"><a class="seo-action" href="/#donate">Enquire about giving</a><a class="seo-action seo-secondary" href="/accountability/">How accountability works</a></div>
         </section>
         """
