@@ -33,31 +33,13 @@ html{scroll-padding-top:88px}
 }
 @media(max-width:1260px){.seo-page .seo-nav summary{min-height:46px;padding:10px 12px;font-size:.9rem;font-weight:750;color:var(--blue)}}
 @media(max-width:1180px){.site-header .primary-nav summary{min-height:46px;padding:10px 12px;font-size:.9rem;font-weight:750;color:var(--blue)}}
-#home{background:linear-gradient(110deg,#081f3b,#153f68);min-height:auto;padding:clamp(44px,5vw,80px) 0}
-#home .hero-overlay{display:none}
-#home .hero-grid{grid-template-columns:1.09fr 1fr;gap:5%;align-items:center}
-#home .hero-copy{padding:0}
-#home h1{font-size:clamp(2.3rem,4.4vw,4rem);line-height:1.09;margin:0 0 20px}
-#home #heroText{font-size:1.04rem;line-height:1.75;color:#e2ecf6}
-#home .hero-priority-link{font-size:.9rem}
-#home .hero-card{position:relative;align-self:center;width:100%;padding:0;overflow:hidden;border:1px solid #ffffff40;border-radius:18px;background:#fff;color:var(--navy);margin:0;box-shadow:0 22px 44px #02122733}
-#home .hero-media{position:relative;aspect-ratio:1.4;background:#f5f8fc url(organisation-logo.png) center / auto 65% no-repeat}
-#home .hero-media:has(img[src]){background:#0f2c50}
-#home .hero-school-heading{margin:0;padding:18px 24px;border-top:4px solid var(--gold)}
-#home .hero-school-heading div>span{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:.67rem;font-weight:800;color:#496581}
-#home .hero-school-heading a{font-weight:800;font-size:1.07rem}
-#home .hero-external-school-link:not([hidden]){display:inline-block;color:var(--blue);margin:0 0 16px 22px}
 .site-footer a.school-link-disabled,#main .school-link-disabled{display:none!important}
-#main .school-funding-appeal{background:var(--paper)}
-.finance-band,.giving-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
-.finance-band p:last-child{max-width:58ch;margin:15px 0 0;color:#435970}
+.giving-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
 .brief-links{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .brief-links a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;color:var(--navy);font-size:.93rem;font-weight:800}
 .brief-links a+a{border-top:1px solid var(--line)}
 .brief-links a:hover{background:#eff5fc}
 .brief-links a span{white-space:nowrap;color:var(--blue);font-size:.86rem}
-#main .need-icon,.bank-panel svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.need-icon{display:block;width:34px;height:34px;color:#20578a;margin-bottom:18px}
 #main .nis-need-card,#main .support-pathway-card{border-radius:15px;box-shadow:0 4px 14px #122e4c08}
 #main .nis-need-card h3,#main .support-pathway-card h3{font-size:1.32rem}
 #main .nis-needs-heading h2{max-width:18ch}
@@ -84,21 +66,7 @@ html{scroll-padding-top:88px}
 #main button:disabled{opacity:.65;cursor:wait}
 .form-status:empty{display:none}
 .giving-side{display:grid;gap:22px;min-width:0}
-.giving-side .bank-panel{background:linear-gradient(125deg,#0b2545,#16446d);color:#fff;overflow-wrap:anywhere}
-.bank-panel svg{color:var(--gold);margin-bottom:12px}
-#donate .bank-panel h3{color:#fff}
-#donate .bank-panel p{color:#dfebf7;font-size:.92rem;margin:0 0 16px}
-#donate .bank-panel a{color:#ffda91}
-#publicDonationInstructionsText{white-space:pre-wrap;line-height:1.5;font-size:.95rem;margin:14px 0 20px;color:white}
-#publicDonationInstructionsText dl{margin:0;border-bottom:1px solid #ffffff38}
-.bank-panel dl>div{display:grid;grid-template-columns:31% 1fr;align-items:baseline;gap:10px;border-top:1px solid #ffffff38;padding:12px 0}
-.bank-panel dt{font-size:.81rem;color:#d0e1f4}
-.bank-panel dd{margin:0;font-size:.94rem;font-weight:700;font-variant-numeric:tabular-nums}
-.bank-panel dd button{margin-left:9px;border:1px solid #ffffff69;background:transparent;color:#fff;border-radius:7px;padding:6px 10px;cursor:pointer;font-size:.8rem}
-.bank-panel dd button:hover{background:#ffffff22}
-.bank-panel dd .bank-value{user-select:all}
 .giving-jumps{display:flex;gap:18px;flex-wrap:wrap}
-.bank-panel dd [role=status]{display:block;font-size:.8rem;color:#ffda91}
 .giving-trust{background:white}
 .giving-trust ol{counter-reset:step;padding:0;margin:20px 0;list-style:none}
 .giving-trust li{position:relative;padding-left:44px;line-height:1.55}
@@ -116,16 +84,13 @@ html{scroll-padding-top:88px}
 .seo-page #main .seo-body h2{font-size:clamp(1.6rem,2.5vw,2.15rem)}
 .seo-page .seo-panel{border-radius:16px;box-shadow:0 4px 16px #13284705}
 .seo-page .seo-panel a:not(.seo-action){text-decoration:underline;text-underline-offset:4px}
-.seo-page .seo-panel .finance-title{margin-top:32px}
 .plan-list{margin:18px 0 24px}
 .plan-list div{display:grid;grid-template-columns:minmax(185px,26%) 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);break-inside:avoid}
 .plan-list dt{color:var(--navy);font-weight:800}
 .plan-list dd{margin:0;color:#41576f}
 @media(max-width:960px){
- #home .hero-grid,.finance-band,.giving-grid{grid-template-columns:minmax(0,1fr);gap:30px}
- #home .hero-card{max-width:620px}
+ .giving-grid{grid-template-columns:minmax(0,1fr);gap:30px}
  .giving-side{grid-template-columns:repeat(2,minmax(0,1fr))}
- .bank-panel dl>div{grid-template-columns:1fr;gap:3px}
 }
 @media(max-width:720px){
  .giving-side,.plan-list div{grid-template-columns:minmax(0,1fr)}
@@ -134,9 +99,7 @@ html{scroll-padding-top:88px}
  #donate .giving-grid{gap:18px}
  #donationForm,.giving-side>aside{padding:20px}
  #main .form-card :is(input,select,textarea){font-size:16px}
- #home .hero-copy .btn{width:100%}
  .seo-page .brand small{display:none}
- #home .hero-school-heading{padding:14px}
  .brief-links a{padding:14px;font-size:.88rem}
 }
 @media(max-width:560px){
@@ -146,5 +109,91 @@ html{scroll-padding-top:88px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .seo-page .seo-school>*{min-width:0;overflow-wrap:anywhere}
 .seo-page .seo-school .seo-action{white-space:normal;max-width:100%;text-align:center}
-#home .hero-media:not(:has(img[src])){background-color:white}
 @media(max-width:720px){.giving-intro>a:last-child{padding-block:6px}}
+/* Shared donor pages and full-width school appeal */
+#home{min-height:0;background:var(--navy)}
+#home .hero-media{background:url(campus/courtyard.webp) center 45%/cover}
+#home .hero-grid{width:min(1360px,91%);grid-template-columns:minmax(0,1fr) minmax(300px,28%);gap:7%;align-items:center}
+#home .hero-copy{padding:clamp(42px,4.4vw,75px) 0}
+#home .hero-overlay{background:linear-gradient(90deg,rgba(7,28,52,.95),rgba(9,29,53,.79) 55%,rgba(6,27,51,.37))}
+#home .eyebrow{color:#ffd082;font-size:.79rem}
+#home .eyebrow:before{display:none}
+#home h1{font-size:clamp(3.2rem,5.55vw,6.8rem);line-height:1.11;margin:16px 0 25px;max-width:16ch;text-wrap:initial}
+#home #heroText{font-size:clamp(1rem,1.12vw,1.26rem);line-height:1.7;max-width:74ch}
+#home .hero-support-note{max-width:none!important}
+#home .hero-card{background:#ffffff1c;border:1px solid #ffffff42;backdrop-filter:blur(16px);margin:0;width:100%;padding:clamp(22px,2vw,33px);border-radius:24px;color:#fff}
+#home .hero-card h2{font-size:clamp(1.8rem,2.4vw,2.5rem);margin:10px 0 20px;color:#fff;text-wrap:initial}
+#home .hero-card p{color:#f1f5fc}
+#home .hero-card .text-link{display:block;font-weight:800;color:#ffcc74;margin-top:18px}
+#home .impact-hero-actions{margin:26px 0 0;gap:12px}
+#home .btn{border-radius:40px}
+.campus-layout,.story-feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,72px);align-items:center}
+#main figure{margin:0}
+.campus-layout img,.campus-photos img,.story-feature img{width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;border-radius:16px}
+#main figcaption{font-size:.87rem;color:#49607b;line-height:1.45;margin-top:10px}
+.campus-layout h2{margin:0 0 20px;color:var(--navy)}
+.campus-layout p:not(.eyebrow){color:#415971;line-height:1.75}
+.campus-layout a,#our-needs a,#support-pathways a{color:#104978;font-weight:800;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#d69e40}
+#our-needs{background:var(--paper)}
+#main .nis-needs-heading{grid-template-columns:1.3fr 1fr;align-items:center}
+#main .nis-needs-heading h2{max-width:none;margin:0}
+#main .nis-needs-heading>p{margin:0}
+#main .nis-need-card{overflow:hidden;padding:0;border-radius:16px;background:white;box-shadow:0 5px 17px #122c4609;display:flex}
+#main .nis-need-card>img{width:100%;height:auto;aspect-ratio:1.57;object-fit:cover}
+#main .nis-need-card>div{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+#main .nis-need-card h3{font-size:1.24rem;font-weight:800;margin:0 0 11px;line-height:1.35;color:var(--navy)}
+#main .nis-need-card p{margin:0 0 20px;color:#415971;line-height:1.7;font-size:.95rem}
+#main .nis-need-card a{display:inline-block;align-self:start;margin-top:auto;font-size:.91rem;color:#104978}
+#support-pathways{background:#fff}
+#support-pathways h2{margin:0 0 26px}
+#support-pathways article{padding:6px 26px 6px 20px;border-left:3px solid var(--gold)}
+#support-pathways h3{font-size:1.22rem;color:var(--navy);margin:0 0 7px}
+#support-pathways p{color:#415971;margin:0 0 12px}
+#support-pathways #get-involved{margin:30px 0 0;text-align:center}
+.school-more{border-top:1px solid var(--line);padding:0 4px}
+.school-more summary{font-size:1.02rem;font-weight:750;color:var(--blue);padding:16px 0;cursor:pointer}
+.school-more[open]{padding-bottom:24px}
+#resources{margin:18px auto 32px;border-bottom:1px solid var(--line)}
+.gift-guide{overflow:hidden;background:#0f355c;color:white}
+.giving-side .gift-guide{padding:0}
+.gift-guide div{padding:22px 26px 28px}
+.gift-guide img{width:100%;height:clamp(150px,16vw,230px);object-fit:cover}
+#donate .gift-guide a{color:#ffd283}
+#donate .gift-guide h3{color:#fff}
+.gift-guide p{color:#f4f8fc;font-size:.95rem}
+#main .campus-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#main #campus,#main #plan{margin:12px 0 52px}
+#main #campus>p,#main #plan>p{max-width:78ch;margin:14px 0 26px}
+#main .safety-title{margin-top:32px}
+@media screen{
+ .seo-page .seo-hero{background:linear-gradient(90deg,#092749 6%,#092749ee 42%,#09274966 96%),var(--campus) center 47%/cover}
+ .seo-page .seo-hero .seo-lead{max-width:66ch;color:#fff}
+}
+@media(max-width:1040px){
+ #home .hero-grid{gap:4%;grid-template-columns:minmax(0,1fr) minmax(260px,33%)}
+ #home .hero-card{margin:0}
+ #home .hero-copy .btn{font-size:.89rem;padding:13px 15px}
+ #main .nis-needs-heading{grid-template-columns:1fr;gap:15px}
+}
+@media(max-width:850px){
+ #home .hero-grid,.campus-layout,.story-feature{grid-template-columns:minmax(0,1fr);gap:24px}
+ #home .hero-copy{padding:44px 0 0}
+ #home .hero-grid{padding-bottom:36px}
+ #home .hero-card{max-width:none}
+ #home .hero-card h2{font-size:1.68rem;margin:9px 0}
+ #home .hero-overlay{background:linear-gradient(115deg,#071f3be8,#09294dc2)}
+ #home h1{font-size:clamp(2.42rem,9.2vw,4rem);margin:12px 0 18px}
+ #home .hero-support-note{margin-top:14px}
+ #home .impact-hero-actions{margin-top:15px}
+ #main .campus-photos{grid-template-columns:1fr}
+ .seo-page .seo-hero{background:linear-gradient(90deg,#092749f2,#092749aa),var(--campus) center/cover}
+}
+@media(max-width:580px){
+ #home .hero-copy .btn{width:100%;min-height:46px}
+ #home .eyebrow{font-size:.68rem}
+ #home .hero-school-heading{gap:9px}
+ #home .mini-label{font-size:.62rem}
+ #main .nis-need-card>div{padding:20px}
+ #support-pathways article{padding-right:0}
+}
+@media print{.nis-need-card,.campus-layout,.story-feature,figure{break-inside:avoid}}

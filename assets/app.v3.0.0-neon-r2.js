@@ -25,51 +25,7 @@ async function q(table,select='*',builder){if(!neonClient)return[];let x=neonCli
 async function loadSettings(){const rows=await q('website_settings','key,value');siteSettings=Object.fromEntries(rows.map(r=>[r.key,r.value]));renderSettings()} async function loadSchoolProfile(){const rows=await q('school_profile','*',x=>x.limit(1));schoolProfile=rows[0]||null;renderSettings()}
 function configuredSchoolUrl(value){const raw=String(value??'').trim();return raw.startsWith('https://')||raw.startsWith('http://')?safeUrl(raw):''}
 function setSchoolExternalLink(id,url,label){const el=$(id);if(!el)return;if(url){el.href=url;el.target='_blank';el.rel='noopener noreferrer';el.classList.remove('school-link-disabled');el.removeAttribute('aria-disabled');el.removeAttribute('title')}else{el.removeAttribute('href');el.removeAttribute('target');el.removeAttribute('rel');el.classList.add('school-link-disabled');el.setAttribute('aria-disabled','true');el.title=label+' not configured'}}
-function renderBankInstructions(instructions) {
-  const host = $('publicDonationInstructionsText');
-  if (!host || host.dataset.source === instructions) return;
-  host.dataset.source = instructions;
-  $('publicDonationInstructions').hidden = !instructions;
-  host.replaceChildren();
-  if (!instructions) return;
-  // Only structure an unambiguous single account. Preserve all other CMS text verbatim.
-  const lines = instructions.split(/\r?\n/).filter(line => line.trim());
-  const fields = lines.map(line => /^\s*(bank name|account number|account name|branch)\s*:\s*(.+?)\s*$/i.exec(line));
-  if (fields.some(field => !field) || new Set(fields.map(field=>field[1].toLowerCase())).size !== 4 || fields.length !== 4) {
-    host.textContent = instructions;
-    return;
-  }
-  const list = document.createElement('dl');
-  for (const [,label,value] of fields) {
-    const row = document.createElement('div'), key=document.createElement('dt'), field=document.createElement('dd');
-    key.textContent=label;
-    const valueNode=document.createElement('span');
-    valueNode.className='bank-value';
-    valueNode.textContent=value;
-    field.append(valueNode);
-    row.append(key,field);
-    list.append(row);
-    if (label.toLowerCase()==='account number' && /^\d{6,30}$/.test(value) && navigator.clipboard?.writeText) {
-      const copy=document.createElement('button');
-      copy.type='button';
-      copy.textContent='Copy';
-      copy.setAttribute('aria-label','Copy account number');
-      const status=document.createElement('span');
-      status.setAttribute('role','status');
-      copy.onclick=async()=>{
-        try {
-          await navigator.clipboard.writeText(value);
-          status.textContent='Number copied';
-        } catch {
-          status.textContent='Select the number to copy it manually.';
-        }
-      };
-      field.append(copy,status);
-    }
-  }
-  host.append(list);
-}
-function renderSettings(){const get=(k,d='')=>siteSettings[k]??d;const canonical=safeUrl(cfg.canonicalUrl||location.href),shareImage=safeUrl(get('seo_share_image'));const setMeta=(selector,value)=>{const el=document.querySelector(selector);if(!el)return;if(value)el.setAttribute('content',value);else el.removeAttribute('content')};const canonicalLink=document.querySelector('link[rel="canonical"]');if(canonicalLink&&canonical)canonicalLink.href=canonical;setMeta('meta[property="og:url"]',canonical);setMeta('meta[property="og:image"]',shareImage);setMeta('meta[property="og:image:secure_url"]',shareImage);setMeta('meta[name="twitter:image"]',shareImage);text('brandName',get('organisation_name','NIS Child Development Centre'));text('heroEyebrow',get('hero_eyebrow','Nipe International School · Child Development Centre'));text('heroTitle',get('hero_title','Help build the future every child deserves.'));text('heroText',get('hero_text','Nipe International School (NIS) is a child development centre working to give learners a safe place to grow, explore technology and discover their abilities. We seek donors, sponsors and partners to strengthen classrooms, ICT learning and teacher support.'));text('aboutIntro',get('about_intro'));text('missionText',get('mission'));text('visionText',get('vision'));text('purposeText',get('purpose'));text('valuesText',get('values'));['missionText','visionText','purposeText','valuesText'].forEach(id=>{const el=$(id),card=el?.closest('article');if(card)card.hidden=!String(el.textContent||'').trim()});text('schoolDescription',schoolProfile?.description||get('school_description'));text('relationshipText',schoolProfile?.relationship_description||get('school_relationship','Nipe International School is the Child Development Centre, with a mission to support children, learning and educators.'));const schoolUrl=configuredSchoolUrl(schoolProfile?.website_url);const admissionsUrl=configuredSchoolUrl(schoolProfile?.admissions_url);['schoolWebsiteButton','footerSchoolLink','schoolWebsiteHero','schoolDiscoverButton'].forEach(id=>setSchoolExternalLink(id,schoolUrl,'School website'));if($('schoolWebsiteHero'))$('schoolWebsiteHero').hidden=!schoolUrl;setSchoolExternalLink('schoolAdmissionsButton',admissionsUrl,'Admissions URL');const logo=safeUrl(get('organisation_logo'));if($('brandLogo')&&$('brandMark')){if(logo){$('brandLogo').src=logo;$('brandLogo').alt=get('organisation_name','NIS Child Development Centre')+' logo';$('brandLogo').hidden=false;$('brandMark').hidden=true}else{$('brandLogo').src='/assets/organisation-logo.png';$('brandLogo').hidden=false;$('brandMark').hidden=true}}$('heroMedia').classList.remove('has-image');$('heroMedia').style.backgroundImage='';const schoolLogo=safeUrl(schoolProfile?.logo_url||'');['schoolLogo','schoolHeroLogo'].forEach(id=>{const el=$(id);if(!el)return;if(schoolLogo){el.src=schoolLogo;el.hidden=false}else{el.hidden=true}});const schoolImage=safeUrl(get('school_feature_image'));if($('schoolFeatureImage')){if(schoolImage){$('schoolFeatureImage').src=schoolImage;$('schoolFeatureImage').hidden=false;$('schoolVisualPlaceholder').hidden=true;$('schoolFeatureImage').parentElement.classList.add('has-image')}else{$('schoolFeatureImage').hidden=true;$('schoolVisualPlaceholder').hidden=false;$('schoolFeatureImage').parentElement.classList.remove('has-image')}}const map=safeUrl(get('map_embed_url'),true);if(map){$('contactMap').src=map;$('contactMap').hidden=false}else{$('contactMap').removeAttribute('src');$('contactMap').hidden=true}const waButton=$('whatsappQuickContact');if(waButton){let digits=String(get('whatsapp')||'').replace(/\D/g,'');if(/^0\d{9}$/.test(digits))digits='233'+digits.slice(1);if(/^233\d{9}$/.test(digits)){waButton.href='https://wa.me/'+digits+'?text='+encodeURIComponent('Hello NIS Child Development Centre. I would like to learn about supporting children and education.');waButton.hidden=false}else{waButton.removeAttribute('href');waButton.hidden=true}}const bits=[['Address',get('address')],['Phone',get('phone')],['Email',get('email')],['WhatsApp',get('whatsapp')]].filter(x=>x[1]);$('contactDetails').innerHTML=bits.length?bits.map(([a,b])=>`<p><strong>${a}:</strong> ${a==='Email'?`<a href="mailto:${escapeHTML(b)}">${escapeHTML(b)}</a>`:escapeHTML(b)}</p>`).join(''):'';const instructions=String(get('donation_instructions','')||'').trim();renderBankInstructions(instructions);/* Keep search/browser favicons on stable first-party PNG and ICO URLs. */}
+function renderSettings(){const get=(k,d='')=>siteSettings[k]??d;const canonical=safeUrl(cfg.canonicalUrl||location.href),shareImage=safeUrl(get('seo_share_image'));const setMeta=(selector,value)=>{const el=document.querySelector(selector);if(!el)return;if(value)el.setAttribute('content',value);else el.removeAttribute('content')};const canonicalLink=document.querySelector('link[rel="canonical"]');if(canonicalLink&&canonical)canonicalLink.href=canonical;setMeta('meta[property="og:url"]',canonical);setMeta('meta[property="og:image"]',shareImage);setMeta('meta[property="og:image:secure_url"]',shareImage);setMeta('meta[name="twitter:image"]',shareImage);text('brandName',get('organisation_name','NIS Child Development Centre'));text('heroEyebrow',get('hero_eyebrow','Nipe International School · Child Development Centre'));text('heroTitle',get('hero_title','Help build the future every child deserves.'));text('heroText',get('hero_text','Nipe International School (NIS) is a child development centre working to give learners a safe place to grow, explore technology and discover their abilities. We seek donors, sponsors and partners to strengthen classrooms, ICT learning and teacher support.'));text('aboutIntro',get('about_intro'));text('missionText',get('mission'));text('visionText',get('vision'));text('purposeText',get('purpose'));text('valuesText',get('values'));['missionText','visionText','purposeText','valuesText'].forEach(id=>{const el=$(id),card=el?.closest('article');if(card)card.hidden=!String(el.textContent||'').trim()});text('schoolDescription',schoolProfile?.description||get('school_description'));text('relationshipText',schoolProfile?.relationship_description||get('school_relationship','Nipe International School is the Child Development Centre, with a mission to support children, learning and educators.'));const schoolUrl=configuredSchoolUrl(schoolProfile?.website_url);const admissionsUrl=configuredSchoolUrl(schoolProfile?.admissions_url);['schoolWebsiteButton','footerSchoolLink','schoolWebsiteHero','schoolDiscoverButton'].forEach(id=>setSchoolExternalLink(id,schoolUrl,'School website'));if($('schoolWebsiteHero'))$('schoolWebsiteHero').hidden=!schoolUrl;setSchoolExternalLink('schoolAdmissionsButton',admissionsUrl,'Admissions URL');const logo=safeUrl(get('organisation_logo'));if($('brandLogo')&&$('brandMark')){if(logo){$('brandLogo').src=logo;$('brandLogo').alt=get('organisation_name','NIS Child Development Centre')+' logo';$('brandLogo').hidden=false;$('brandMark').hidden=true}else{$('brandLogo').src='/assets/organisation-logo.png';$('brandLogo').hidden=false;$('brandMark').hidden=true}}$('heroMedia').classList.remove('has-image');$('heroMedia').style.backgroundImage='';const schoolLogo=safeUrl(schoolProfile?.logo_url||'');['schoolLogo','schoolHeroLogo'].forEach(id=>{const el=$(id);if(!el)return;if(schoolLogo){el.src=schoolLogo;el.hidden=false}else{el.hidden=true}});const schoolImage=safeUrl(get('school_feature_image'));if($('schoolFeatureImage')){if(schoolImage){$('schoolFeatureImage').src=schoolImage;$('schoolFeatureImage').hidden=false;$('schoolVisualPlaceholder').hidden=true;$('schoolFeatureImage').parentElement.classList.add('has-image')}else{$('schoolFeatureImage').hidden=true;$('schoolVisualPlaceholder').hidden=false;$('schoolFeatureImage').parentElement.classList.remove('has-image')}}const map=safeUrl(get('map_embed_url'),true);if(map){$('contactMap').src=map;$('contactMap').hidden=false}else{$('contactMap').removeAttribute('src');$('contactMap').hidden=true}const waButton=$('whatsappQuickContact');if(waButton){let digits=String(get('whatsapp')||'').replace(/\D/g,'');if(/^0\d{9}$/.test(digits))digits='233'+digits.slice(1);if(/^233\d{9}$/.test(digits)){waButton.href='https://wa.me/'+digits+'?text='+encodeURIComponent('Hello NIS Child Development Centre. I would like to learn about supporting children and education.');waButton.hidden=false}else{waButton.removeAttribute('href');waButton.hidden=true}}const bits=[['Address',get('address')],['Phone',get('phone')],['Email',get('email')],['WhatsApp',get('whatsapp')]].filter(x=>x[1]);$('contactDetails').innerHTML=bits.length?bits.map(([a,b])=>`<p><strong>${a}:</strong> ${a==='Email'?`<a href="mailto:${escapeHTML(b)}">${escapeHTML(b)}</a>`:escapeHTML(b)}</p>`).join(''):'';/* Keep search/browser favicons on stable first-party PNG and ICO URLs. */}
 async function loadInterventions(){const rows=await q('intervention_areas','id,title,summary,sort_order',x=>x.eq('is_published',true).order('sort_order'));const fallback=['Education','Child Protection','Health and Nutrition','Scholarships','Youth Development','Community Development'];const data=rows.length?rows:fallback.map((title,i)=>({title,summary:'',sort_order:i}));$('interventionGrid').innerHTML=data.map((r,i)=>`<article class="info-card"><div class="icon">${icons[i%icons.length]}</div><h3>${escapeHTML(r.title)}</h3><p>${escapeHTML(r.summary||'')}</p></article>`).join('')}
 async function loadImpact(){const rows=await q('impact_statistics','label,value,year,sort_order',x=>x.eq('is_published',true).order('sort_order'));const visible=rows.filter(r=>!isDemoPublicRecord(r));const top=visible.slice(0,4);if($('verifiedImpactStrip'))$('verifiedImpactStrip').hidden=!top.length;$('impact').hidden=!top.length;if(top.length)$('impactStats').innerHTML=top.map(r=>`<div class="stat"><strong>${escapeHTML(r.value)}</strong><span>${escapeHTML(r.label)}</span></div>`).join('');$('impactCards').innerHTML=visible.length?visible.map(r=>`<div class="impact-card"><strong>${escapeHTML(r.value)}</strong><span>${escapeHTML(r.label)}${r.year?` • ${escapeHTML(r.year)}`:''}</span></div>`).join(''):'<div class="empty-state">Published impact statistics will appear here.</div>'}
 async function loadFeed(type='programs'){const map={programs:['programs','title,summary,status,organisation_type,slug,cover_image_url','is_published'],projects:['projects','title,summary,status,location,slug,cover_image_url','is_published'],campaigns:['campaigns','title,description,status,goal_amount,amount_raised,slug,cover_image_url','is_published']};const [table,sel,pub]=map[type];const rows=await q(table,sel,x=>x.eq(pub,true).order('created_at',{ascending:false}).limit(9));const visible=rows.filter(r=>!isDemoPublicRecord(r));$('programFeed').innerHTML=visible.length?visible.map(r=>`<article class="content-card">${safeUrl(r.cover_image_url)?`<img loading="lazy" src="${escapeHTML(safeUrl(r.cover_image_url))}" alt="${escapeHTML(r.title)}" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px">`:''}<span class="meta">${escapeHTML(r.organisation_type||r.status||type)}</span><h3>${escapeHTML(r.title)}</h3><p>${escapeHTML(r.summary||r.description||'')}</p>${r.location?`<small>${escapeHTML(r.location)}</small>`:''}</article>`).join(''):`<div class="empty-state">No published ${escapeHTML(type)} yet.</div>`}
@@ -151,7 +107,7 @@ const settingGroups={
  about:{title:'About',intro:'Keep official organisational statements accurate and administrator-controlled.',fields:[
    {key:'about_intro',label:'Who We Are',type:'textarea'},{key:'mission',label:'Mission',type:'textarea'},{key:'vision',label:'Vision',type:'textarea'},{key:'purpose',label:'Purpose',type:'textarea'},{key:'values',label:'Core Values',type:'textarea'}]},
  contact:{title:'Contact, Map & SEO',intro:'Manage public contact information, map and social-share image.',fields:[
-   {key:'address',label:'Address',type:'textarea'},{key:'phone',label:'Phone'},{key:'email',label:'Email',inputType:'email'},{key:'whatsapp',label:'WhatsApp'},{key:'map_embed_url',label:'Google Maps Embed URL'},{key:'donation_instructions',label:'Donation / Bank Instructions',type:'textarea'},{key:'seo_share_image',label:'Social Share Image (recommended 1200 × 630)',type:'image'}]}
+   {key:'address',label:'Address',type:'textarea'},{key:'phone',label:'Phone'},{key:'email',label:'Email',inputType:'email'},{key:'whatsapp',label:'WhatsApp'},{key:'map_embed_url',label:'Google Maps Embed URL'},{key:'donation_instructions',label:'Private donation instructions for staff',type:'textarea'},{key:'seo_share_image',label:'Social Share Image (recommended 1200 × 630)',type:'image'}]}
 };
 function resetAdminWorkspaceScroll(){const pane=$('adminContent')||document.querySelector('.admin-content');if(pane){pane.scrollTop=0;pane.scrollLeft=0}}
 function adminMessage(message,type='success'){const el=$('adminGlobalStatus');if(!el)return;el.hidden=!message;el.textContent=message||'';el.className='admin-global-status '+(type==='error'?'error':'success')}
@@ -282,7 +238,7 @@ async function loadDonationPublicConfig(){
  if(!neonClient)return;
  const [designations,methods]=await Promise.all([
    q('donation_designations','name,description,sort_order',x=>x.eq('is_active',true).order('sort_order').order('name')),
-   q('donation_payment_methods','name,public_instructions,method_type,provider_code,online_enabled,sort_order',x=>x.eq('is_active',true).order('sort_order').order('name'))
+   q('donation_payment_methods','name,method_type,provider_code,online_enabled,sort_order',x=>x.eq('is_active',true).order('sort_order').order('name'))
  ]);
  const publicMethods=(methods||[]).filter(m=>m.method_type!=='online'||m.online_enabled===true);donationPublicConfig={designations,methods:publicMethods};
  const des=$('donationDesignation');if(des&&designations.length){des.innerHTML=designations.map(d=>`<option value="${escapeHTML(d.name)}">${escapeHTML(d.name)}</option>`).join('');if(!new URLSearchParams(location.search).has('donation_designation')&&designations.some(d=>d.name==='Nipe International School Support'))des.value='Nipe International School Support'}
@@ -643,11 +599,28 @@ async function prefillFundingEnquiry(){
   if(donationForm?.elements.designation && [...donationForm.elements.designation.options].some(x=>x.value===requestedDesignation))
     donationForm.elements.designation.value=requestedDesignation;
   if(subject.value||message.value)return;
-  if(params.get('enquiry')==='institutional-financing'){
-    $('contactHeading').textContent='Request a financing meeting';
+  const priority=params.get('priority');
+  const card=priority && document.getElementById('need-'+priority);
+  if(card?.matches('.nis-need-card')){
+    const title=card.querySelector('h3').textContent;
+    $('contactHeading').textContent=title;
     category.value='Partnership';
-    subject.value='NIS institutional financing enquiry';
-    message.value='Please arrange a meeting with school management to discuss the development plan and agree how to exchange documents securely. I can provide my institution and availability when you reply.';
+    subject.value='School project support: '+title;
+    message.value='I would like to support “'+title+'”. Please tell me what the school needs most, how I can help and how I can follow progress.';
+    return;
+  }
+  if(params.get('enquiry')==='volunteer'){
+    $('contactHeading').textContent='Volunteer with NIS';
+    category.value='Volunteer';
+    subject.value='Volunteering at NIS';
+    message.value='I would like to volunteer. Please tell me about current needs and the safeguarding steps for volunteers.';
+    return;
+  }
+  if(params.get('enquiry')==='equipment'){
+    $('contactHeading').textContent='Offer equipment or materials';
+    category.value='Partnership';
+    subject.value='School project support: equipment and materials';
+    message.value='I would like to offer equipment or supplies. Please confirm what the school needs before I arrange delivery.';
     return;
   }
   if(params.get('enquiry')==='payment-instructions'){
@@ -672,8 +645,8 @@ async function prefillFundingEnquiry(){
   }
   if(params.get('enquiry')==='impact-funding'){
     category.value='Partnership';
-    subject.value='NIS institutional impact funding enquiry';
-    message.value='Please send information about verified school infrastructure, ICT, educator support projects, appropriate funding arrangements and due diligence documents. I understand no financial returns or investment instruments are offered on this website.';
+    subject.value='NIS project partnership enquiry';
+    message.value='I would like to discuss long-term support for NIS. Please share current priorities and how we could work together.';
     return;
   }
   const id=String(params.get('support_project')||'').trim();
@@ -699,7 +672,12 @@ function initNav(){initDonationPresets();
  window.addEventListener('resize',()=>{if(window.innerWidth>1180&&nav.classList.contains('open'))setOpen(false)});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');loadFeed(b.dataset.feed)});document.querySelectorAll('[data-contact-category]').forEach(a=>a.addEventListener('click',()=>{const select=document.querySelector('#contactForm select[name="category"]');if(select)select.value=a.dataset.contactCategory}))}
 function initViewer(){document.querySelectorAll('[data-close-gallery]').forEach(x=>x.onclick=closeGallery);$('galleryPrev').onclick=()=>viewerMove(-1);$('galleryNext').onclick=()=>viewerMove(1);$('galleryPlayPause').onclick=()=>{viewer.playing=!viewer.playing;renderViewer();resetViewerTimer()};document.addEventListener('keydown',e=>{if(!$('galleryModal').hidden){if(e.key==='Escape')closeGallery();if(e.key==='ArrowLeft')viewerMove(-1);if(e.key==='ArrowRight')viewerMove(1);if(e.key===' '){e.preventDefault();viewer.playing=!viewer.playing;renderViewer();resetViewerTimer()}}});let sx=0;$('galleryImage').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});$('galleryImage').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)viewerMove(d>0?-1:1)},{passive:true})}
-async function boot(){initNeon();initNav();initForms();initAdmin();initViewer();$('year').textContent=new Date().getFullYear();const fundingReady=loadDonationPublicConfig().then(prefillFundingEnquiry);await Promise.all([loadSettings(),loadSchoolProfile(),loadInterventions(),loadImpact(),loadFeed(),loadNews(),loadEvents(),loadVideos(),loadResources(),loadGallery(),loadLeadership(),loadSupporters(),loadHeroSlides(),fundingReady]);await handlePaymentCallback();
+function openSchoolDetail(){
+  const panel=document.getElementById(location.hash.slice(1));
+  if(panel?.matches('details.school-more'))panel.open=true;
+}
+window.addEventListener('hashchange',openSchoolDetail);
+async function boot(){openSchoolDetail();initNeon();initNav();initForms();initAdmin();initViewer();$('year').textContent=new Date().getFullYear();const fundingReady=loadDonationPublicConfig().then(prefillFundingEnquiry);await Promise.all([loadSettings(),loadSchoolProfile(),loadInterventions(),loadImpact(),loadFeed(),loadNews(),loadEvents(),loadVideos(),loadResources(),loadGallery(),loadLeadership(),loadSupporters(),loadHeroSlides(),fundingReady]);await handlePaymentCallback();
   if(!$('newsGrid').querySelector('article')&&!$('eventsGrid').querySelector('article'))$('stories').hidden=true;
   if(['#contact','#donate','#school','#gallery','#resources','#get-involved'].includes(location.hash) && !document.querySelector('form:focus-within')){
     document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});

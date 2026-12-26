@@ -158,16 +158,23 @@ try {
     'The school page should not link to itself in its related-page collection');
   const involvement = wideSchool.getByText('Get Involved', {exact:true}).first();
   await involvement.click();
-  assert(await wideSchool.locator('#seoNav a[href$="#financing"]').isVisible(),'Financing navigation missing');
+  assert(await wideSchool.locator('#seoNav a[href="/corporate-partnerships/"]').isVisible(),'Project partnership navigation missing');
   await wideSchool.keyboard.press('Escape');
-  assert(!(await wideSchool.locator('#seoNav a[href$="#financing"]').isVisible()),'Submenu must close');
+  assert(!(await wideSchool.locator('#seoNav a[href="/corporate-partnerships/"]').isVisible()),'Submenu must close');
   for (const file of ['NIS-Development-Brief.pdf','NIS-Institutional-Profile.pdf']) {
     const brief = await desktop.request.get(SITE + 'assets/' + file);
     assert(brief.ok() && (await brief.body()).subarray(0,5).toString()==='%PDF-', 'Missing public brief '+file);
   }
-  await wideSchool.goto(SITE+'?enquiry=institutional-financing#contact', {waitUntil:'domcontentloaded'});
-  await wideSchool.waitForFunction(() => document.querySelector('#contactForm [name="subject"]')?.value === 'NIS institutional financing enquiry');
-  assert(await wideSchool.locator('#contactForm [name="category"]').inputValue()==='Partnership','Financing meeting misrouted');
+  await wideSchool.goto(SITE+'?priority=ict#contact', {waitUntil:'domcontentloaded'});
+  await wideSchool.waitForFunction(() => document.querySelector('#contactForm [name="subject"]')?.value === 'School project support: An ICT and technology centre');
+  assert(await wideSchool.locator('#contactForm [name="category"]').inputValue()==='Partnership','ICT offer misrouted');
+  const pictures = wideSchool.locator('#our-needs article img');
+  assert(await pictures.count()===6,'Missing illustrated priorities');
+  for (const img of await pictures.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await img.evaluate(el=>el.decode());
+  }
+  assert(!await wideSchool.locator('#publicDonationInstructions, #bank-transfer').count(),'Public payment details must stay off the page');
   await wideSchool.close();
   const schoolPhone = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   await schoolPhone.goto(SITE + 'nipe-international-school/',{waitUntil:'domcontentloaded',timeout:35000});

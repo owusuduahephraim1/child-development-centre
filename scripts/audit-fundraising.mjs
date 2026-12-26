@@ -14,7 +14,7 @@ const homeLinks = ['/school-development/','/corporate-partnerships/','/accountab
 for (const href of homeLinks) {
   assert(index.includes('href="' + href + '"'), 'Homepage missing donor navigation: ' + href);
 }
-for (const id of ['donationForm','donationDesignation','donationStatus','contactForm','publicDonationInstructions']) {
+for (const id of ['donationForm','donationDesignation','donationStatus','contactForm']) {
   assert(index.includes('id="' + id + '"'), 'Existing donation/contact functionality was removed: ' + id);
 }
 assert(index.includes('id="school-development-appeal"'), 'Homepage school fundraising appeal missing');
@@ -73,11 +73,11 @@ assert(navCss.includes('.seo-page .seo-nav{flex-wrap:nowrap;') &&
   navCss.includes('@media(max-width:1260px)'),
   'Navigation must stay on one desktop row or switch to the accessible menu');
 const school = await get('school-development/index.html');
-for (const text of ['Classrooms and furniture','Water and sanitation','ICT and digital learning','id="liveFeed"','data-kind="projects"','donation enquiry']) {
+for (const text of ['Modern classroom blocks','Essential facilities and care','An ICT and technology centre','id="liveFeed"','data-kind="projects"','donation enquiry']) {
   assert(school.includes(text), 'School development content missing: ' + text);
 }
 const partner = await get('corporate-partnerships/index.html');
-for (const text of ['Classroom development partner','In-kind and skills partner','id="printPartnershipBrief"','due diligence','separate legal and financial assessment']) {
+for (const text of ['Fund a project','Give equipment or skills','id="printPartnershipBrief"','no financial return or ownership rights']) {
   assert(partner.toLowerCase().includes(text.toLowerCase()), 'Partnership page content missing: ' + text);
 }
 const transparency = await get('accountability/index.html');
@@ -198,16 +198,16 @@ assert(pageAbout.includes('Nipe International School is the Child Development Ce
   'About page must explicitly state the unified school and child-development identity');
 assert(pageSchool.includes('One school, a whole-child mission'),
   'School page must reflect the educational and developmental mission');
-for (const item of ['Teacher accommodation and welfare','Teacher remuneration and motivation',
-  'Hands-on skills and creativity','ICT and digital learning']) {
+for (const item of ['Accommodation and staff welfare','Fairer pay and teacher motivation',
+  'Practical skills and discovery','An ICT and technology centre']) {
   assert(schoolFunding.includes(item), 'NIS funding appeal missing: '+item);
 }
-assert(corporateFunding.includes('Mission-aligned impact funders') &&
-  corporateFunding.includes('no returns, equity or regulated investment product') &&
+assert(corporateFunding.includes('social investors') &&
+  corporateFunding.includes('no financial return or ownership rights') &&
   corporateFunding.includes('/?enquiry=impact-funding#contact'),
   'Larger institutional funding must be distinct from charity or promised investment returns');
 assert(publicApp.includes("params.get('enquiry')==='impact-funding'") &&
-  publicApp.includes("subject.value='NIS institutional impact funding enquiry'"),
+  publicApp.includes("subject.value='NIS project partnership enquiry'"),
   'Institutional funding requests need a working, categorised enquiry handoff');
 for (const amount of ['50','100','250','500','1000','2000']) {
   assert(donate.includes('donation_amount='+amount+'&amp;donation_designation=Nipe%20International%20School%20Support#donate'),
@@ -254,10 +254,18 @@ for(const asset of ['NIS-Institutional-Profile.pdf','NIS-Development-Brief.pdf']
   const path='assets/'+asset;
   assert(index.includes(path) && transparency.includes(path) && (await get(path)).startsWith('%PDF-'), 'Missing public PDF '+path);
 }
-assert(index.includes('id="bank-transfer"') && index.includes('id="publicDonationInstructionsText"') &&
-  !/account number:\s*\d{6}/i.test(index), 'Bank details must remain CMS-managed');
-assert(corporateFunding.includes('id="financing"') && corporateFunding.includes('/?enquiry=institutional-financing#contact')
-  && publicApp.includes('NIS institutional financing enquiry'), 'Management meeting path missing');
+for(const path of ['index.html',...routes.map(route=>route+'/index.html')]){
+  const page=await get(path);
+  assert(!/bank transfer|account number|institutional.financing|for banks|borrower|repayment|lender|#financing|publicDonationInstructions/i.test(page),'Private financing material on '+path);
+}
+assert(!publicApp.includes('renderBankInstructions') && !publicApp.includes('institutional-financing'), 'Remove legacy public finance paths');
+assert(index.includes('id="heroMedia"') && index.includes('Our School. Our Shared Future.') && index.includes('I Want to Help'), 'Restore the school hero');
+for (const [i,slug] of ['classrooms','ict','skills','housing','teachers','care'].entries()){
+  const path='assets/priorities/vision-'+i+'.webp';
+  assert(index.includes(path) && school.includes(path) && (await get(path)).startsWith('RIFF'), 'Priority picture missing '+slug);
+  assert(index.includes('/?priority='+slug+'#contact') && school.includes('/?priority='+slug+'#contact'), 'Support route missing '+slug);
+}
+assert(index.includes('/?enquiry=payment-instructions#contact') && school.includes('illustrations'),'Giving request and concept disclosures required');
 assert(!/NIS_(EVIDENCE_REGISTER|PROJECT_BUDGET_TEMPLATE)/.test(index+corporateFunding+transparency),
   'Keep evidence and unpriced working sheets out of the public document centre');
-console.log('PASS: institutional financing, school-managed instructions and both public PDFs.');
+console.log('PASS: school appeal, six illustrated priorities, private instructions and public guides.');
