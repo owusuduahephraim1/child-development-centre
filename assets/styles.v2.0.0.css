@@ -355,3 +355,70 @@ body{color:var(--ink)}
 @media(max-width:1100px){.nis-ready-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.nis-ready-grid{grid-template-columns:1fr}.nis-readiness-project{align-items:flex-start}.nis-readiness-project .admin-list-actions{width:100%;justify-content:start}}
 @media(max-width:460px){.nis-ready-track{padding:20px}.nis-ready-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.nis-ready-track .btn{width:100%;text-align:center}}
+
+
+/* NIS mobile navigation refresh, 2026-12-26.
+   Compact accessible hamburger; a clearly separated donation action and a
+   single scrollable menu card, without changing desktop navigation order. */
+.mobile-menu-heading{display:none}
+.mobile-menu-icon{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:22px;height:22px}
+.mobile-menu-icon span{display:block;width:22px;height:2.4px;border-radius:3px;background:currentColor;transform-origin:center;transition:transform .2s ease,opacity .2s ease}
+.nav-toggle[aria-expanded="true"] .mobile-menu-icon span:first-child,
+.seo-menu-toggle[aria-expanded="true"] .mobile-menu-icon span:first-child{transform:translateY(7.4px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] .mobile-menu-icon span:nth-child(2),
+.seo-menu-toggle[aria-expanded="true"] .mobile-menu-icon span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] .mobile-menu-icon span:last-child,
+.seo-menu-toggle[aria-expanded="true"] .mobile-menu-icon span:last-child{transform:translateY(-7.4px) rotate(-45deg)}
+@media(max-width:1180px){
+  .site-header .nav-wrap{position:relative;min-height:70px;gap:12px}
+  .site-header .brand{min-width:0;flex:1 1 auto;margin-right:0;gap:10px}
+  .site-header .brand-copy{min-width:0}
+  .site-header .brand-copy strong{line-height:1.24}
+  .nav-toggle{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;
+    min-width:46px;padding:0;margin:0 0 0 auto;
+    border:1px solid #214c77;border-radius:14px;
+    color:#fff;background:#153e69;box-shadow:0 4px 13px rgba(14,46,81,.14);
+    cursor:pointer;transition:background .18s ease,box-shadow .18s ease}
+  .nav-toggle:hover,.nav-toggle[aria-expanded="true"]{background:#0e2c50;box-shadow:0 5px 16px rgba(14,46,81,.22)}
+  .nav-toggle:focus-visible{outline:3px solid #e5ab50;outline-offset:3px}
+  .primary-nav{display:none;position:absolute;top:calc(100% + 9px);left:0;right:0;z-index:60;
+    max-height:min(72dvh,620px);overflow-y:auto;overscroll-behavior:contain;
+    padding:15px 14px 17px;border:1px solid #dce6f1;border-radius:22px;
+    background:#fff;box-shadow:0 20px 48px rgba(13,42,74,.2);
+    flex-direction:column;align-items:stretch;gap:3px;font-size:.94rem}
+  .primary-nav.open{display:flex}
+  .primary-nav .mobile-menu-heading{display:flex;flex-direction:column;gap:1px;
+    padding:6px 11px 12px;margin-bottom:4px;border-bottom:1px solid #e8eef5;
+    color:#133c66}
+  .primary-nav .mobile-menu-heading strong{font-size:1rem;letter-spacing:-.015em}
+  .primary-nav .mobile-menu-heading span{font-size:.73rem;color:#687d92;line-height:1.4}
+  .primary-nav a:not(.btn){display:flex;align-items:center;justify-content:space-between;
+    min-height:46px;padding:11px 12px;border-radius:11px;color:#1a426c;
+    font-size:.9rem;font-weight:750;line-height:1.35}
+  .primary-nav a:not(.btn)::after{content:"›";position:static;display:block;
+    width:auto;height:auto;background:transparent;color:#8ca1b5;
+    border-radius:0;font-size:1.3rem;line-height:1;transition:none}
+  .primary-nav a:not(.btn):hover,.primary-nav a:not(.btn):focus-visible{background:#f0f5fb;color:#12395f}
+  .primary-nav .nav-donate-link{order:-1;align-self:stretch;width:100%;min-height:47px;
+    display:flex;justify-content:center;border-radius:12px;
+    padding:11px 17px;margin:0 0 3px;font-size:.92rem;
+    background:linear-gradient(135deg,#ffd188,#f1af46);color:#173b61;
+    box-shadow:none}
+  .primary-nav .mobile-menu-heading{order:-2}
+  .primary-nav .nav-donate-link:hover{background:#f8bf62;transform:none}
+}
+@media(max-width:640px){
+  .site-header .nav-wrap{min-height:66px}
+  .site-header .brand-emblem{width:44px;height:44px;flex:0 0 44px}
+  .site-header .brand-copy strong{font-size:clamp(.78rem,3.6vw,.92rem);line-height:1.27}
+  .site-header .brand-copy small{display:none}
+  .primary-nav{max-height:min(75dvh,610px)}
+}
+@media(max-width:340px){
+  .site-header .brand-copy strong{font-size:.76rem}
+  .site-header .brand-emblem{width:40px;height:40px;flex-basis:40px}
+  .nav-toggle{flex-basis:44px;width:44px;height:44px;min-width:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mobile-menu-icon span,.nav-toggle{transition:none}
+}
