@@ -7,15 +7,25 @@
   const menu = document.getElementById('seoNavToggle');
   const nav = document.getElementById('seoNav');
   if (menu && nav) {
-    menu.addEventListener('click', () => {
-      const open = menu.getAttribute('aria-expanded') !== 'true';
+    const setOpen = open => {
       menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
       nav.classList.toggle('is-open', open);
+    };
+    menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        menu.focus();
+      }
     });
-    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      menu.setAttribute('aria-expanded', 'false');
-      nav.classList.remove('is-open');
-    }));
+    document.addEventListener('pointerdown', event => {
+      if (nav.classList.contains('is-open') && !nav.contains(event.target) && !menu.contains(event.target)) setOpen(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1260 && nav.classList.contains('is-open')) setOpen(false);
+    });
   }
 
   const cfg = window.CDC_CONFIG || {};
