@@ -101,7 +101,7 @@ pages = {
         <section class="seo-panel" id="sponsorship-packages"><h2>Sponsorship options</h2>
           <p>Choose a suggested contribution or tell us what works for your organisation. We’ll agree how to use your gift and what progress updates you would like.</p>
           <div class="funding-tier-grid">
-          """+''.join(f'''<article class="funding-tier{' featured' if tier=='Silver' else ''}"><span class="tier-name">{tier}</span><strong class="tier-amount">GH¢{cost}</strong><p>{desc}</p><a class="seo-action" href="/?enquiry=corporate-partnership&amp;tier={tier}#contact">Enquire about {tier}</a></article>''' for tier,cost,desc in [
+          """+''.join(f'''<article class="funding-tier{' featured' if tier=='Silver' else ''}"><span class="tier-name tier-{tier.lower()}">{tier}</span><strong class="tier-amount">GH¢{cost}</strong><p>{desc}</p><a class="seo-action" href="/?enquiry=corporate-partnership&amp;tier={tier}#contact">Enquire about {tier}</a></article>''' for tier,cost,desc in [
             ('Bronze','2,000','Help provide books, art materials or teaching supplies.'),
             ('Silver','5,000','Contribute towards desks, classroom improvements or digital learning tools.'),
             ('Gold','10,000+','Help fund a larger project with a clear scope and agreed milestones.')])+"""
@@ -191,14 +191,14 @@ def page_html(slug: str, item: dict[str,str]) -> str:
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/styles.v2.0.0.css">
-  <link rel="stylesheet" href="/assets/section-pages.css">
+  <link rel="stylesheet" href="/assets/section-pages.css?v=mobile3">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@700;800&amp;display=swap">
-  <link rel="stylesheet" href="/assets/institution.css?v=school2">
+  <link rel="stylesheet" href="/assets/institution.css?v=mobile3">
   <script defer src="/assets/navigation.js"></script>
   <script type="application/ld+json">{structured}</script>
   <title>{title}</title>
   <script src="/assets/runtime-config.js"></script>
-  <script src="/assets/section-pages.js?v=school2" defer></script>
+  <script src="/assets/section-pages.js?v=mobile3" defer></script>
   <script src="/assets/donor-privacy.js" defer></script>
 </head>
 <body class="seo-page">
@@ -217,7 +217,7 @@ def page_html(slug: str, item: dict[str,str]) -> str:
   </div>
 </main>
 <footer class="site-footer"><div class="container seo-footer"><div><strong>NIS Child Development Centre</strong><p>Nipe International School · Ghana<br>Developed by Nana K IT Solutions Consult</p></div><div><a href="/">Home</a><a href="/donate/">Donate</a><a href="/sponsor-a-child/">Sponsor a Child</a><a href="/corporate-partnerships/">Partner With Us</a><a href="/accountability/">Transparency</a><a href="/#contact">Contact</a></div></div></footer>
-<a id="whatsappQuickContact" class="whatsapp-quick-contact" target="_blank" rel="noopener noreferrer" aria-label="Chat with NIS Child Development Centre on WhatsApp" hidden><span aria-hidden="true">✦</span> WhatsApp</a>
+<a id="whatsappQuickContact" class="whatsapp-quick-contact" target="_blank" rel="noopener noreferrer" aria-label="Chat with NIS Child Development Centre on WhatsApp" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 17a9.5 9.5 0 1 1 3.1 3L2 21.5z"/><path fill="currentColor" stroke="none" d="M8.6 6.7c-.7 0-1.8 1.1-1.8 2.6 0 3.4 5.3 8.1 8.4 7.9 1.5-.1 2.5-1.2 2.5-2.5l-3.1-1.5-1.3 1.4a8.4 8.4 0 0 1-3.8-3.6l1.2-1.5-1.2-2.8z"/></svg><span class="whatsapp-label">WhatsApp</span></a>
 <div id="analyticsConsent" class="analytics-consent" role="region" aria-label="Website analytics preference" hidden><p>May we use privacy-conscious analytics to understand website visits? Optional, and not required for donations or enquiries.</p><div><button type="button" id="analyticsAllow">Allow analytics</button><button type="button" id="analyticsDecline">No thanks</button></div></div>
 </body></html>
 """

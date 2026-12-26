@@ -17,6 +17,12 @@ for (const href of homeLinks) {
 for (const id of ['donationForm','donationDesignation','donationStatus','contactForm']) {
   assert(index.includes('id="' + id + '"'), 'Existing donation/contact functionality was removed: ' + id);
 }
+for(const id of ['donationForm','contactForm']){
+  const form=index.split('id="'+id+'"')[1].split('</form>')[0];
+  const tel=form.match(/<input name="phone"[^>]*>/)?.[0]||'';
+  assert(tel.includes('type="tel"') && tel.includes(' required') && tel.includes('autocomplete="tel"')
+    && !/phone.*?optional/i.test(form.split('name="phone"')[0].split('<label>').pop()),'Required phone input missing in '+id);
+}
 assert(index.includes('id="school-development-appeal"'), 'Homepage school fundraising appeal missing');
 assert(!index.includes('donations already received'), 'Avoid unsupported donation claims');
 
@@ -132,7 +138,8 @@ for(const number of ['50','100','250','500','1,000','2,000']){
 assert(donate.includes('enquiry') && donate.includes('PayPal') && donate.includes('Mobile Money'),
   'Donation page must explain the actual payment readiness');
 for(const level of ['Bronze','Silver','Gold']) {
-  assert(partner.includes(level), 'Corporate sponsorship level missing: '+level);
+  assert(partner.includes('class="tier-name tier-'+level.toLowerCase()+'">'+level+'</span>'), 'Sponsorship badge missing: '+level);
+  assert(navCss.includes('.tier-'+level.toLowerCase()+'{--metal:'),'Missing metal colour for '+level);
 }
 for(const value of ['GH¢2,000','GH¢5,000','GH¢10,000+'])
   assert(partner.includes(value), 'Corporate tier amount missing: '+value);

@@ -60,7 +60,38 @@ async function submitRpc(name,args,statusEl){
     return false;
   }finally{if(button)button.disabled=false}
 }
-function initForms(){$('contactForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,f=new FormData(form),status=$('contactStatus');if(f.get('website'))return;const ok=await submitRpc('submit_contact_message_v2',{p_name:f.get('name'),p_email:f.get('email'),p_phone:f.get('phone')||null,p_category:f.get('category'),p_subject:f.get('subject')||null,p_message:f.get('message')},status);if(ok){form.reset();$('contactHeading').textContent='Send an enquiry';setFormStatus(status,status.textContent,'success')}});$('newsletterForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,f=new FormData(form);const ok=await submitRpc('subscribe_newsletter_v2',{p_name:f.get('name')||null,p_email:f.get('email')},$('newsletterStatus'));if(ok)form.reset()});$('donationForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,f=new FormData(form),status=$('donationStatus'),methodName=f.get('preferred_method')||'Contact Organisation';const result=await submitRpc('create_donation_intent_v2',{p_name:f.get('name'),p_email:f.get('email'),p_phone:f.get('phone')||null,p_designation:f.get('designation'),p_amount:Number(f.get('amount')),p_currency:f.get('currency'),p_donation_type:f.get('donation_type')||'one_time',p_preferred_method:methodName},status);if(!result)return;
+function bindEnquiryPhone(form) {
+  const phone = form.elements.phone;
+  function validate() {
+    const value = phone.value.trim();
+    const digits = value.replace(/[^0-9]/g,'');
+    const valid = /^\+?[0-9 ().-]+$/.test(value) && digits.length >= 7 && digits.length <= 15;
+    phone.setCustomValidity(!value ? 'Enter your phone number.' : valid ? '' :
+      'Enter 7 to 15 digits. You can include a country code, spaces, brackets or hyphens.');
+  }
+  phone.addEventListener('input',validate);
+  phone.addEventListener('change',validate);
+  form.addEventListener('reset',()=>phone.setCustomValidity(''));
+  form.addEventListener('submit',event=>{
+    validate();
+    if (!phone.reportValidity()) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  });
+}
+// Keep the submitted designation exact on small screens.
+const compactPurpose=window.matchMedia('(max-width: 430px)');
+const schoolPurpose='Nipe International School Support';
+function fitSchoolPurpose(){
+  const option=[...$('donationDesignation').options].find(o=>o.value===schoolPurpose);
+  if(option)option.text=compactPurpose.matches ? 'NIS school support' : schoolPurpose;
+}
+function initForms(){
+  compactPurpose.addEventListener('change',fitSchoolPurpose);
+  bindEnquiryPhone($('contactForm'));
+  bindEnquiryPhone($('donationForm'));
+  $('contactForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,f=new FormData(form),status=$('contactStatus');if(f.get('website'))return;const ok=await submitRpc('submit_contact_message_v2',{p_name:f.get('name'),p_email:f.get('email'),p_phone:f.get('phone').trim(),p_category:f.get('category'),p_subject:f.get('subject')||null,p_message:f.get('message')},status);if(ok){form.reset();$('contactHeading').textContent='Send an enquiry';setFormStatus(status,status.textContent,'success')}});$('newsletterForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,f=new FormData(form);const ok=await submitRpc('subscribe_newsletter_v2',{p_name:f.get('name')||null,p_email:f.get('email')},$('newsletterStatus'));if(ok)form.reset()});$('donationForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,f=new FormData(form),status=$('donationStatus'),methodName=f.get('preferred_method')||'Contact Organisation';const result=await submitRpc('create_donation_intent_v2',{p_name:f.get('name'),p_email:f.get('email'),p_phone:f.get('phone').trim(),p_designation:f.get('designation'),p_amount:Number(f.get('amount')),p_currency:f.get('currency'),p_donation_type:f.get('donation_type')||'one_time',p_preferred_method:methodName},status);if(!result)return;
   const reference=result.reference_code?' Reference: '+result.reference_code+'.':'';
   setFormStatus(status,'Your '+(f.get('donation_type')==='monthly'?'monthly ':'')+'enquiry has been recorded.'+reference+' No payment was taken.','success');
   form.reset();
@@ -241,7 +272,14 @@ async function loadDonationPublicConfig(){
    q('donation_payment_methods','name,method_type,provider_code,online_enabled,sort_order',x=>x.eq('is_active',true).order('sort_order').order('name'))
  ]);
  const publicMethods=(methods||[]).filter(m=>m.method_type!=='online'||m.online_enabled===true);donationPublicConfig={designations,methods:publicMethods};
- const des=$('donationDesignation');if(des&&designations.length){des.innerHTML=designations.map(d=>`<option value="${escapeHTML(d.name)}">${escapeHTML(d.name)}</option>`).join('');if(!new URLSearchParams(location.search).has('donation_designation')&&designations.some(d=>d.name==='Nipe International School Support'))des.value='Nipe International School Support'}
+ const des=$('donationDesignation');
+ if(des && designations.length){
+   des.replaceChildren(...designations.map(d=>new Option(d.name,d.name)));
+   if(!new URLSearchParams(location.search).has('donation_designation')&&designations.some(d=>d.name===schoolPurpose)){
+     des.value='Nipe International School Support';
+   }
+   fitSchoolPurpose();
+ }
  const meth=$('donationPreferredMethod');if(meth){const data=publicMethods.length?publicMethods:[{name:'Contact Organisation'}];meth.innerHTML=data.map(m=>`<option value="${escapeHTML(m.name)}">${escapeHTML(m.name)}</option>`).join('')};const refreshDonationButton=()=>{const btn=$('donationSubmitButton');if(btn)btn.textContent='Submit Donation Enquiry'};if(meth)meth.onchange=refreshDonationButton;const donationType=document.querySelector('#donationForm [name="donation_type"]');if(donationType)donationType.onchange=refreshDonationButton;refreshDonationButton()
 
 }
@@ -638,6 +676,7 @@ async function prefillFundingEnquiry(){
   }
   if(params.get('enquiry')==='corporate-partnership'){
     const tier=['Bronze','Silver','Gold'].includes(params.get('tier'))?params.get('tier'):'';
+    $('contactHeading').textContent=tier ? tier+' sponsorship enquiry' : 'Partnership enquiry';
     category.value='Partnership';
     subject.value='Nipe school development partnership enquiry'+(tier?' ('+tier+')':'');
     message.value='Please contact me about '+(tier?tier+' sponsorship and ':'')+'potential corporate sponsorship, in-kind support or an approved school development project brief. The contribution will be arranged after written agreement and verified payment instructions.';

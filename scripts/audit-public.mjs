@@ -217,6 +217,24 @@ try {
   await mobile.goto(SITE, { waitUntil: 'domcontentloaded', timeout: 35000 });
   await mobile.locator('#navToggle').waitFor({ state: 'visible' });
   await requirePublishedContent(mobile);
+  for (const form of ['#contactForm','#donationForm']) {
+    const tel=mobile.locator(form+' [name="phone"]');
+    assert(await tel.evaluate(el=>el.required && el.type==='tel' && el.autocomplete==='tel'
+      && el.validity.valueMissing && parseFloat(getComputedStyle(el).fontSize)>=16),
+      'A required mobile phone field is missing on '+form);
+  }
+  const tiers=await browser.newPage({viewport:{width:320,height:640},isMobile:true,hasTouch:true});
+  await tiers.goto(SITE+'corporate-partnerships/',{waitUntil:'domcontentloaded'});
+  const badges=await tiers.locator('.tier-name').evaluateAll(labels=>labels.map(el=>({
+    name:el.textContent, background:getComputedStyle(el).backgroundImage,
+    tap:el.parentElement.querySelector('a').getBoundingClientRect().height
+  })));
+  assert(badges.map(b=>b.name).join(',')==='Bronze,Silver,Gold'
+    && new Set(badges.map(b=>b.background)).size===3 && badges.every(b=>b.tap>=44),
+    'Sponsorship tags must be distinct and links easy to tap');
+  assert(await tiers.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Sponsorship page overflow at 320px');
+  await tiers.close();
+  console.log('PASS: required phone controls, distinct tier colours and compact sponsorship layout.');
   const before = await mobile.locator('#navToggle').getAttribute('aria-expanded');
   await mobile.locator('#navToggle').click();
   const after = await mobile.locator('#navToggle').getAttribute('aria-expanded');
