@@ -166,3 +166,50 @@
   .seo-page .seo-nav.is-open{display:flex}
   .seo-page .seo-nav a{padding:12px;white-space:normal}
 }
+
+
+/* Match the compact hamburger and donor-first mobile navigation on all SEO pages. */
+@media(max-width:1260px){
+  .seo-page .seo-header{position:relative;min-height:70px;gap:12px}
+  .seo-page .brand{flex:1 1 auto;margin-right:0;min-width:0;gap:10px}
+  .seo-page .brand strong{line-height:1.25}
+  .seo-page .seo-menu-toggle{display:grid;place-items:center;flex:0 0 46px;
+    width:46px;height:46px;padding:0;margin:0 0 0 auto;
+    border:1px solid #214c77;border-radius:14px;background:#153e69;color:#fff;
+    box-shadow:0 4px 13px rgba(14,46,81,.14);cursor:pointer}
+  .seo-page .seo-menu-toggle:hover,.seo-page .seo-menu-toggle[aria-expanded="true"]{
+    background:#0e2c50;box-shadow:0 5px 16px rgba(14,46,81,.22)}
+  .seo-page .seo-nav{display:none;position:absolute;top:calc(100% + 9px);left:0;right:0;z-index:60;
+    max-height:min(75dvh,660px);overflow-y:auto;overscroll-behavior:contain;
+    padding:15px 14px 17px;border:1px solid #dce6f1;border-radius:22px;
+    background:#fff;box-shadow:0 20px 48px rgba(13,42,74,.2);
+    flex-direction:column;align-items:stretch;gap:3px}
+  .seo-page .seo-nav.is-open{display:flex}
+  .seo-page .seo-nav .mobile-menu-heading{display:flex;flex-direction:column;gap:1px;
+    padding:6px 11px 12px;margin-bottom:4px;border-bottom:1px solid #e8eef5;
+    color:#133c66;order:-2}
+  .seo-page .seo-nav .mobile-menu-heading strong{font-size:1rem;line-height:1.4}
+  .seo-page .seo-nav .mobile-menu-heading span{font-size:.73rem;color:#687d92;line-height:1.4}
+  .seo-page .seo-nav a{display:flex;justify-content:space-between;align-items:center;
+    min-height:46px;padding:11px 12px;border:0;border-radius:11px;
+    color:#1a426c;font-size:.9rem;font-weight:750;line-height:1.35;white-space:normal}
+  .seo-page .seo-nav a:not(.seo-donate-link)::after{content:"›";font-size:1.3rem;
+    color:#8ca1b5;line-height:1;padding-left:12px}
+  .seo-page .seo-nav a:hover,.seo-page .seo-nav a[aria-current="page"],
+  .seo-page .seo-nav a:focus-visible{background:#f0f5fb;color:#12395f;border:0}
+  .seo-page .seo-nav .seo-donate-link{order:-1;min-height:47px;justify-content:center;
+    border-radius:12px;margin-bottom:3px;padding:11px 16px;
+    background:linear-gradient(135deg,#ffd188,#f1af46);color:#173b61;font-weight:900}
+  .seo-page .seo-nav .seo-donate-link:hover,.seo-page .seo-nav .seo-donate-link[aria-current="page"]{
+    background:#f8bf62;color:#173b61;border:0}
+}
+@media(max-width:680px){
+  .seo-page .seo-header{min-height:66px}
+  .seo-page .brand img{width:44px;height:44px}
+  .seo-page .brand strong{font-size:clamp(.79rem,3.4vw,.94rem)}
+}
+@media(max-width:340px){
+  .seo-page .brand strong{font-size:.75rem}
+  .seo-page .brand img{width:40px;height:40px}
+  .seo-page .seo-menu-toggle{flex-basis:44px;width:44px;height:44px}
+}
