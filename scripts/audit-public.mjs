@@ -175,7 +175,7 @@ try {
     !(await schoolPhone.locator('#seoNav').isVisible()),
     'Escape must close school mobile navigation and reset its ARIA state');
   await schoolPhone.locator('#seoNavToggle').click();
-  await schoolPhone.locator('.seo-hero h1').click({force:true});
+  await schoolPhone.locator('body').dispatchEvent('pointerdown');
   assert(await schoolPhone.locator('#seoNavToggle').getAttribute('aria-expanded') === 'false',
     'Outside tap must close standalone mobile menu');
   const schoolOverflow = await schoolPhone.evaluate(()=>
@@ -217,7 +217,7 @@ try {
     !(await mobile.locator('#primaryNav').isVisible()),
     'Escape should close homepage menu and reset ARIA state');
   await mobile.locator('#navToggle').click();
-  await mobile.locator('#heroTitle').click({force:true});
+  await mobile.locator('body').dispatchEvent('pointerdown');
   assert(await mobile.locator('#navToggle').getAttribute('aria-expanded') === 'false',
     'Touch outside the mobile menu must dismiss it');
   const overflow = await mobile.evaluate(() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth));
