@@ -33,10 +33,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.v2.0.0.css">
-  <link rel="stylesheet" href="/assets/institution.css">
+  <link rel="stylesheet" href="/assets/institution.css?v=school2">
   <script defer src="/assets/navigation.js"></script>
   <script src="assets/runtime-config.js"></script>
-  <script type="module" src="assets/app.v3.0.0-neon-r2.js"></script>
+  <script type="module" src="assets/app.v3.0.0-neon-r2.js?v=school2"></script>
   <script src="assets/donor-privacy.js" defer></script>
   <script type="module" src="assets/password-recovery.v2.3.1.js"></script>
 </head>
@@ -52,18 +52,13 @@
     <nav id="primaryNav" class="primary-nav" aria-label="Primary navigation">
       <div class="mobile-menu-heading" aria-hidden="true"><strong>Explore NIS</strong><span>Find the right way to support our children</span></div>
       <a href="/">Home</a>
-      <details><summary>About Us</summary><div>
-        <a href="/about/">Institutional profile</a><a href="/about/#governance">Leadership &amp; governance</a><a href="/#school">Our school</a>
-      </div></details>
-      <details><summary>Our Impact</summary><div>
-        <a href="/programmes/">Programmes</a><a href="/projects/">Projects</a><a href="/#gallery">Photo gallery</a><a href="/news/">News &amp; events</a>
+      <details><summary>Our School</summary><div>
+        <a href="/about/">About NIS</a><a href="/programmes/">Our work</a><a href="/#gallery">School life</a><a href="/news/">News &amp; events</a>
       </div></details>
       <a href="/school-development/">Build Our School</a>
+      <a href="/sponsor-a-child/">Sponsor a Child</a>
       <details><summary>Get Involved</summary><div>
-        <a href="/sponsor-a-child/">Sponsor a Child</a><a href="/corporate-partnerships/">Partner with us</a><a href="/corporate-partnerships/#financing">Institutional financing</a><a href="/#get-involved">Volunteer</a>
-      </div></details>
-      <details><summary>Transparency</summary><div>
-        <a href="/accountability/">Accountability</a><a href="/accountability/#documents">Document centre</a><a href="/school-development/#plan">Budget &amp; progress</a>
+        <a href="/corporate-partnerships/">Partner or fund a project</a><a href="/?enquiry=volunteer#contact">Volunteer</a><a href="/?enquiry=equipment#contact">Give equipment</a><a href="/accountability/">How we handle gifts</a>
       </div></details>
       <a href="/#contact">Contact</a>
       <a class="btn btn-small btn-accent nav-donate-link" href="/donate/">Donate</a>
@@ -74,84 +69,104 @@
 
 <main id="main">
 <section id="home" class="hero section-dark">
-
+  <div class="hero-media" id="heroMedia" aria-hidden="true"></div>
   <div class="hero-overlay"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="eyebrow" id="heroEyebrow">Nipe International School · Child Development Centre</p>
       <h1 id="heroTitle">Help build the future every child deserves.</h1>
-      <p id="heroText">Nipe International School (NIS) is a child development centre working to give learners a safe place to grow, explore technology and discover their abilities. We need donors, sponsors and committed partners to improve classrooms, create a modern ICT learning space and support the teachers who guide our children.</p>
-      <div class="button-row impact-hero-actions"><a class="btn btn-accent" href="/school-development/">Explore school development</a><a class="btn btn-ghost" href="#donate">Make a contribution</a></div>
-      <a class="hero-priority-link" href="/corporate-partnerships/#financing">For banks and development partners <span aria-hidden="true">→</span></a>
+      <p id="heroText">Nipe International School (NIS) is a child development centre working to give learners a safe place to grow, explore technology and discover their abilities. We need donors, sponsors and committed partners to improve classrooms, create a modern ICT learning space and support the teachers who guide our children.</p><p class="hero-support-note">A stronger school starts with better spaces, learning tools and opportunities for every child.</p>
+      <div class="button-row impact-hero-actions"><a class="btn btn-accent" href="/donate/">I Want to Help</a><a class="btn btn-light" href="/sponsor-a-child/">Sponsor a Child</a><a class="btn btn-ghost" href="/corporate-partnerships/">Partner or Fund a Project</a></div>
     </div>
-    <aside class="hero-card" aria-label="School profile">
-      <div class="hero-media" id="heroMedia"></div>
-      <div class="hero-school-heading"><img id="schoolHeroLogo" class="hero-school-logo" alt="" hidden><div><span>School profile</span><a href="/about/">Nipe International School <span aria-hidden="true">→</span></a></div></div>
+    <aside class="hero-card glass-card" aria-label="Nipe International School development appeal">
+      <div class="hero-school-heading"><img id="schoolHeroLogo" class="hero-school-logo" alt="Nipe International School logo" hidden><span class="mini-label">Our School. Our Shared Future.</span></div>
+      <h2>Nipe International School</h2>
+      <p>A child development centre seeking better facilities, inspired learning and strong teaching support.</p>
+      <strong>Modern classrooms. ICT opportunities. Confident teachers. Growing children.</strong>
+      <a class="text-link" href="#our-needs">Explore our development priorities →</a>
       <a id="schoolWebsiteHero" class="hero-external-school-link school-link-disabled" aria-disabled="true" title="School website not configured" hidden>Official School Website</a>
       <a id="schoolDiscoverButton" class="hero-external-school-link school-link-disabled" aria-disabled="true" title="School website not configured" hidden>Discover NIS externally</a>
     </aside>
   </div>
 </section>
 
-<section class="section school-funding-appeal" id="school-development-appeal" aria-labelledby="school-funding-title">
-  <div class="container finance-band">
-    <div><p class="eyebrow dark">Banks &amp; development partners</p>
-      <h2 id="school-funding-title">Institutional financing</h2>
-      <p>Talk to management about funding classrooms, an ICT centre or essential equipment. Start with our public project brief, then arrange a private review of the proposed borrower, costs and repayment plan.</p>
-    </div>
-    <div class="brief-links"><a href="/school-development/">School development plan <span>→</span></a>
-      <a href="/assets/NIS-Institutional-Profile.pdf" download>Institutional profile <span>PDF ↓</span></a>
-      <a href="/corporate-partnerships/#financing">Financing &amp; management enquiries <span>→</span></a>
+<section id="school-development-appeal" class="section campus-story" aria-labelledby="campus-title">
+  <div class="container campus-layout">
+    <figure><img src="/assets/campus/school.webp" alt="The entrance to Nipe International School, with Child Development Centre painted above the door" width="1200" height="900" loading="lazy"><figcaption>Nipe International School &nbsp;·&nbsp; Ghana</figcaption></figure>
+    <div><p class="eyebrow dark">Our school today</p>
+      <h2 id="campus-title">A place to learn, create and grow</h2>
+      <p>At Nipe International School, we want a child who draws a design in a notebook to have the tools to build it. We want every learner to be able to sit at a computer and try an idea for themselves.</p>
+      <p>To bring our school up to international standards, we need more room to teach, equipment children can use and support for the teachers who make those lessons possible.</p>
+      <a class="school-arrow" href="/school-development/">See our campus and plans →</a>
     </div>
   </div>
 </section>
-
-<section id="support-pathways" class="section support-pathways" aria-labelledby="support-pathways-heading"><div class="container"><p class="eyebrow dark">Ways to support</p><div class="section-heading"><h2 id="support-pathways-heading">How you can support NIS</h2><p>Choose a gift, sponsor a learner or discuss a project with school management.</p></div><div class="support-pathway-grid">
-<article class="support-pathway-card"><span class="support-pathway-tag">01 · Make a contribution</span><h3>Donate to strengthen daily learning</h3><p>Support essential school needs through a one-time gift enquiry, with suggested giving amounts from GH¢50 to GH¢2,000.</p><a class="btn btn-primary" href="/donate/">Explore donations</a></article>
-<article class="support-pathway-card"><span class="support-pathway-tag">02 · Support education</span><h3>Sponsor a child's education</h3><p>Ask about learning access, materials and opportunities for children while protecting their dignity and personal information.</p><a class="btn btn-primary" href="/sponsor-a-child/">How sponsorship works</a></article>
-<article class="support-pathway-card"><span class="support-pathway-tag">03 · Partner for impact</span><h3>Fund a school project</h3><p>Discuss equipment, technical expertise or funding for classrooms, ICT and teacher development.</p><a class="btn btn-primary" href="/corporate-partnerships/">Explore packages</a></article>
-</div><p class="support-pathway-footnote">Only approved projects, verified gifts and authorised partnerships can be described as completed. <a href="/accountability/">Our transparency commitments</a></p></div></section>
 
 <section class="section nis-urgent-needs" id="our-needs" aria-labelledby="nis-needs-title">
   <div class="container">
     <div class="nis-needs-heading">
-      <div><p class="eyebrow dark">The purpose behind our appeal</p><h2 id="nis-needs-title">School development priorities</h2></div>
-      <p>Nipe International School is working toward the kind of child-centred education every learner deserves. The school needs stronger facilities, contemporary technology, practical skills opportunities and better support for the teachers who make learning possible.</p>
+      <div><p class="eyebrow dark">What your support could make possible</p><h2 id="nis-needs-title">School development priorities</h2></div>
+      <p>Choose a project to discuss with us. These illustrations show our hopes for the school. <a href="/school-development/#campus">See photographs of NIS today.</a></p>
     </div>
     <div class="nis-needs-grid">
-      <article class="nis-need-card"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20M4 20V9l8-5 8 5v11M10 20v-6h4v6M12 4V1h5v3h-5M7 11h1m8 0h1"/></svg><span class="nis-need-number">01 / Learning spaces</span><h3>Modern classroom blocks</h3><p>Develop safer, more comfortable and better-equipped classrooms with suitable furniture, ventilation and teaching materials.</p><a href="/school-development/">Help strengthen classrooms →</a></article>
-      <article class="nis-need-card"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4M7 21h10M8 9l-2 2 2 2m8-4 2 2-2 2"/></svg><span class="nis-need-number">02 / Digital opportunity</span><h3>An ICT and technology centre</h3><p>Work toward a modern ICT block with computers, reliable connectivity and hands-on digital learning so children can discover technology early.</p><a href="/school-development/">Explore the ICT vision →</a></article>
-      <article class="nis-need-card"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4q6-2 10 2 4-4 10-2v15q-6-2-10 2-4-4-10-2zM12 6v15"/></svg><span class="nis-need-number">03 / Talent and creativity</span><h3>Practical skills and discovery</h3><p>Create opportunities for creativity, problem-solving, reading, innovation and practical skills that help learners explore their interests.</p><a href="/sponsor-a-child/">Support learning opportunities →</a></article>
-      <article class="nis-need-card"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11l10-9 10 9M5 9v12h14V9M10 21v-7h4v7"/></svg><span class="nis-need-number">04 / Teacher wellbeing</span><h3>Accommodation and staff welfare</h3><p>Explore appropriate housing and welfare improvements that can help committed teachers work in a supportive, stable environment.</p><a href="/corporate-partnerships/">Discuss teacher-support projects →</a></article>
-      <article class="nis-need-card"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5zM6 10v7q6 5 12 0v-7M22 8v9"/></svg><span class="nis-need-number">05 / Sustainable teaching</span><h3>Fairer pay and teacher motivation</h3><p>Seek sustainable, approved support for salaries, professional development, teaching resources and incentives that strengthen learning.</p><a href="/corporate-partnerships/">Support our educators →</a></article>
-      <article class="nis-need-card"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21L3 12C-2 5 7 0 12 7c5-7 14-2 9 5z"/></svg><span class="nis-need-number">06 / Daily school life</span><h3>Essential facilities and care</h3><p>Improve sanitation, safe play, library access, classroom equipment and the everyday conditions children need to feel secure and ready to learn.</p><a href="/school-development/">See the development priorities →</a></article>
+      <article class="nis-need-card" id="need-classrooms">
+        <img src="/assets/priorities/vision-0.webp" alt="Illustration of a proposed blue two-storey classroom block" width="623" height="414" loading="lazy">
+        <div><h3>Modern classroom blocks</h3><p>Help us create bright, well-ventilated rooms with a desk, a chair and space for every learner to take part.</p><a href="/?priority=classrooms#contact">Support a classroom →</a></div>
+      </article>
+      <article class="nis-need-card" id="need-ict">
+        <img src="/assets/priorities/vision-1.webp" alt="Illustration of learners using computers in a proposed ICT lab" width="623" height="414" loading="lazy">
+        <div><h3>An ICT and technology centre</h3><p>Help equip a dedicated room with computers, reliable internet and power so children can practise digital skills.</p><a href="/?priority=ict#contact">Help equip the ICT centre →</a></div>
+      </article>
+      <article class="nis-need-card" id="need-skills">
+        <img src="/assets/priorities/vision-2.webp" alt="Illustration of two learners making a model car" width="623" height="414" loading="lazy">
+        <div><h3>Practical skills and discovery</h3><p>Provide tools, art materials and science kits so children can make models, test ideas and learn from mistakes.</p><a href="/?priority=skills#contact">Support practical learning →</a></div>
+      </article>
+      <article class="nis-need-card" id="need-housing">
+        <img src="/assets/priorities/vision-3.webp" alt="Illustration of an idea for teacher accommodation with shaded porches" width="623" height="414" loading="lazy">
+        <div><h3>Accommodation and staff welfare</h3><p>Help us explore housing close to school so teachers can spend less time travelling and more time preparing lessons.</p><a href="/?priority=housing#contact">Support teacher welfare →</a></div>
+      </article>
+      <article class="nis-need-card" id="need-teachers">
+        <img src="/assets/priorities/vision-4.webp" alt="Illustration of two teachers working through a lesson together" width="623" height="414" loading="lazy">
+        <div><h3>Fairer pay and teacher motivation</h3><p>Help us retain dedicated teachers through training, teaching resources and sustained support for fair pay.</p><a href="/?priority=teachers#contact">Stand with our teachers →</a></div>
+      </article>
+      <article class="nis-need-card" id="need-care">
+        <img src="/assets/priorities/vision-5.webp" alt="Illustration of a child washing her hands at an outdoor sink" width="623" height="414" loading="lazy">
+        <div><h3>Essential facilities and care</h3><p>Help us improve handwashing, drinking water, sanitation and outdoor spaces where children can play safely.</p><a href="/?priority=care#contact">Improve everyday facilities →</a></div>
+      </article>
     </div>
-    <p class="nis-evidence-note">These priorities reflect NIS leadership's development appeal. Detailed project budgets, delivery plans and measurable outcomes will be published only after assessment and approval.</p>
   </div>
 </section>
-<section class="section nis-confidence" aria-labelledby="nis-confidence-title"><div class="container nis-confidence-layout">
- <div><p class="eyebrow dark">Your support deserves accountability</p><h2 id="nis-confidence-title">A clear path from generosity to lasting improvement</h2><p>Whether you are an individual donor, an alumnus, a company, a foundation or a mission-aligned funder, we welcome conversations about practical support for NIS.</p></div>
- <ol class="nis-confidence-steps"><li><strong>Tell us what matters to you</strong><span>Choose a school-development need, child sponsorship enquiry or institutional partnership.</span></li><li><strong>Review an approved proposal</strong><span>Understand the project scope, needs, cost estimates, receiving arrangements and safeguarding conditions before committing.</span></li><li><strong>Follow responsible progress</strong><span>Contributions are acknowledged only after verification, with appropriate updates and financial reporting.</span></li></ol>
- <div class="nis-confidence-links"><a class="btn btn-primary" href="/accountability/">Our Transparency Commitments</a><a class="btn btn-outline" href="/corporate-partnerships/">Discuss a Larger Partnership</a></div>
-</div></section>
 
+<section id="support-pathways" class="section support-pathways" aria-labelledby="support-pathways-heading">
+  <div class="container"><p class="eyebrow dark">Get involved</p>
+    <h2 id="support-pathways-heading">How would you like to help?</h2>
+    <div class="support-pathway-grid">
+      <article><h3>Make a donation</h3><p>Give towards school supplies, better classrooms or the school’s most pressing needs.</p><a href="#donate">Choose your gift →</a></article>
+      <article><h3>Sponsor a child</h3><p>Ask how you can help a learner with books, materials or the cost of attending school.</p><a href="/sponsor-a-child/">Explore sponsorship →</a></article>
+      <article><h3>Partner with NIS</h3><p>Bring your business, foundation or community together to equip a classroom or fund a school project.</p><a href="/corporate-partnerships/">Start a partnership →</a></article>
+    </div>
+    <p id="get-involved">You can also <a href="/?enquiry=volunteer#contact">volunteer your skills</a> or <a href="/?enquiry=equipment#contact">offer equipment and materials</a>.</p>
+  </div>
+</section>
 <section class="stats-strip" id="verifiedImpactStrip" aria-label="Verified impact statistics" hidden><div class="container stats-grid" id="impactStats"><div class="stat"><strong>—</strong><span>Children Reached</span></div><div class="stat"><strong>—</strong><span>Programs</span></div><div class="stat"><strong>—</strong><span>Communities</span></div><div class="stat"><strong>—</strong><span>Partners</span></div></div></section>
 
-<section id="about" class="section"><div class="container split">
-  <div><p class="eyebrow dark">Who We Are</p><h2>Nipe International School, a Child Development Centre</h2><p id="aboutIntro">At Nipe International School, child development means more than lessons in a classroom. We want children to learn in safety, experience technology and practical skills, and grow with the guidance of supported teachers. The institution seeks partners to help make that vision possible.</p><div class="quote-card"><strong>Our shared commitment</strong><p>Nipe International School (NIS) is the Child Development Centre. Its educational, care and development mission forms one connected story.</p></div></div>
-  <div class="mission-grid"><article><span>01</span><h3>Mission</h3><p id="missionText"></p></article><article><span>02</span><h3>Vision</h3><p id="visionText"></p></article><article><span>03</span><h3>Purpose</h3><p id="purposeText">Holistic child development through coordinated pathways.</p></article><article><span>04</span><h3>Values</h3><p id="valuesText">Hope, compassion, protection, empowerment, accountability and trust.</p></article></div>
-</div></section>
+<details class="school-more container" id="about">
+  <summary>Our mission, vision and values</summary>
+  <p id="aboutIntro"></p>
+  <div class="mission-grid"><article><h3>Mission</h3><p id="missionText"></p></article><article><h3>Vision</h3><p id="visionText"></p></article><article><h3>Purpose</h3><p id="purposeText"></p></article><article><h3>Values</h3><p id="valuesText"></p></article></div>
+</details>
 
 <section id="leadershipSection" class="section section-compact leadership-section" hidden><div class="container"><p class="eyebrow dark">Leadership</p><div class="section-heading"><h2>People entrusted with our mission</h2></div><div id="leadershipGrid" class="leadership-grid"></div></div></section>
 
-<section id="work" class="section section-soft"><div class="container"><p class="eyebrow dark">What We Do</p><div class="section-heading"><h2>Learning, creativity and wellbeing belong together</h2></div><div id="interventionGrid" class="card-grid"></div></div></section>
-
-<section id="school" class="section school-section"><div class="container school-grid">
-  <div class="school-visual"><div class="school-badge">NIS · Child Development Centre</div><img id="schoolFeatureImage" class="school-feature-image" alt="Nipe International School" hidden><div class="school-placeholder" id="schoolVisualPlaceholder">NIPE<br>INTERNATIONAL<br>SCHOOL</div></div>
-  <div><img id="schoolLogo" class="school-public-logo" alt="Nipe International School logo" hidden><p class="eyebrow dark">The heart of our mission</p><h2>Nipe International School <span>(NIS Child Development Centre)</span></h2><p id="schoolDescription">Nipe International School is a child development centre committed to helping children grow through education, care, confidence and practical learning opportunities.</p><div class="relationship"><strong>Why we are asking for support</strong><p id="relationshipText">NIS needs better classrooms, modern ICT facilities, teaching resources and sustainable support for its educators. Strengthening these foundations can open new opportunities for children.</p></div><div class="button-row"><a id="schoolWebsiteButton" class="btn btn-primary school-link-disabled" aria-disabled="true" title="School website not configured">Visit School Website</a><a id="schoolAdmissionsButton" class="btn btn-outline school-link-disabled" aria-disabled="true" title="Admissions URL not configured">Admissions Enquiry</a></div></div>
-</div></section>
-
-<section id="programs" class="section"><div class="container"><p class="eyebrow dark">Programs & Projects</p><div class="section-heading"><h2>From needs to measurable outcomes</h2></div><div class="tabs" role="tablist"><button class="tab active" data-feed="programs">Programs</button><button class="tab" data-feed="projects">Projects</button><button class="tab" data-feed="campaigns">Campaigns</button></div><div id="programFeed" class="content-grid"></div></div></section>
+<details class="school-more container" id="school">
+  <summary>About Nipe International School</summary>
+  <div class="school-grid"><div class="school-visual"><img id="schoolFeatureImage" class="school-feature-image" alt="Nipe International School" hidden><img id="schoolVisualPlaceholder" src="/assets/campus/courtyard.webp" alt="The school courtyard" loading="lazy"></div>
+  <div><img id="schoolLogo" class="school-public-logo" alt="Nipe International School logo" hidden><p id="schoolDescription"></p><p id="relationshipText"></p><div class="button-row"><a id="schoolWebsiteButton" class="btn btn-primary school-link-disabled" aria-disabled="true">Visit School Website</a><a id="schoolAdmissionsButton" class="btn btn-outline school-link-disabled" aria-disabled="true">Admissions Enquiry</a></div></div></div>
+</details>
+<details class="school-more container" id="work"><summary>What we do</summary><div id="interventionGrid" class="card-grid"></div></details>
+<details id="programs" class="school-more container"><summary>Programmes, projects and campaigns</summary>
+  <div class="tabs"><button class="tab active" data-feed="programs">Programmes</button><button class="tab" data-feed="projects">Projects</button><button class="tab" data-feed="campaigns">Campaigns</button></div><div id="programFeed" class="content-grid"></div>
+</details>
 
 <section id="impact" class="section section-dark impact-section"><div class="container"><p class="eyebrow">Our Impact</p><div class="section-heading"><h2>Accountability backed by evidence</h2></div><div class="impact-layout"><div id="impactCards" class="impact-cards"></div><div class="sdg-card"><span class="mini-label">Sustainable Development Goals</span><h3>Aligned to relevant global goals</h3><p>Programs and projects can be linked to applicable SDGs, including education, health, gender equality, reduced inequalities, strong institutions and partnerships.</p><div class="sdg-list"><span>SDG 3</span><span>SDG 4</span><span>SDG 5</span><span>SDG 10</span><span>SDG 16</span><span>SDG 17</span></div></div></div></div></section>
 
@@ -159,19 +174,20 @@
 
 <section id="stories" class="section"><div class="container"><p class="eyebrow dark">News & Events</p><div class="section-heading"><h2>Stories, milestones and upcoming moments</h2><p>School news, activities and dates for families and partners.</p></div><div class="story-columns"><div class="story-column"><div class="subsection-heading"><h3>Latest Stories</h3><span>News & updates</span></div><div id="newsGrid" class="story-list"></div></div><div class="story-column"><div class="subsection-heading"><h3>Events</h3><span>Upcoming & recent</span></div><div id="eventsGrid" class="story-list"></div></div></div></div></section>
 
-<section id="videos" class="section video-section" hidden><div class="container"><p class="eyebrow dark">Videos</p><div class="section-heading"><h2>Stories in motion</h2><p>School life at Nipe International School.</p></div><div id="videoGrid" class="video-grid"></div></div></section>
+<section id="videos" class="section video-section" hidden><div class="container"><p class="eyebrow dark">Videos</p><div class="section-heading"><h2>Watch our school community</h2><p>School life at Nipe International School.</p></div><div id="videoGrid" class="video-grid"></div></div></section>
 
-<section id="gallery" class="section section-soft"><div class="container"><p class="eyebrow dark">Gallery</p><div class="section-heading"><h2>Moments of impact</h2></div><div id="galleryGrid" class="gallery-grid"></div></div></section>
+<section id="gallery" class="section section-soft"><div class="container"><p class="eyebrow dark">Gallery</p><div class="section-heading"><h2>Life at Nipe International School</h2></div><div id="galleryGrid" class="gallery-grid"></div></div></section>
 
-<section id="resources" class="section"><div class="container"><p class="eyebrow dark">Resources & Transparency</p><div class="section-heading"><h2>Document centre</h2></div><div class="brief-links"><a href="/assets/NIS-Institutional-Profile.pdf" download>Institutional profile <span>PDF ↓</span></a><a href="/assets/NIS-Development-Brief.pdf" download>School development brief <span>PDF ↓</span></a><a href="/accountability/">Financial accountability &amp; safeguarding <span>→</span></a></div><div id="resourceList" class="resource-list"></div></div></section>
-
-<section id="get-involved" class="section get-involved-section"><div class="container"><p class="eyebrow dark">Get Involved</p><div class="section-heading"><h2>Give your time, skills or resources to NIS</h2><p>Alongside funding, NIS welcomes skills, professional expertise, appropriate equipment and practical assistance to improve learning.</p></div><div class="involvement-grid"><article><span class="involve-icon">♥</span><h3>Donate</h3><p>Support education, scholarships, health, protection and community development.</p><a class="text-link dark-link" href="#donate">Support the mission →</a></article><article><span class="involve-icon">🤝</span><h3>Partner With Us</h3><p>Explore corporate, foundation, community and institutional partnership opportunities.</p><a class="text-link dark-link" href="/corporate-partnerships/">Explore corporate partnerships →</a></article><article><span class="involve-icon">◎</span><h3>Volunteer</h3><p>Contribute skills, time and expertise through safeguarding-aware volunteer opportunities.</p><a class="text-link dark-link" href="#contact" data-contact-category="Volunteer">Volunteer with us →</a></article></div></div></section>
+<details id="resources" class="school-more container"><summary>School information and reports</summary>
+  <div class="brief-links"><a href="/assets/NIS-Institutional-Profile.pdf" download>About NIS <span>PDF ↓</span></a><a href="/assets/NIS-Development-Brief.pdf" download>Ways to support our school <span>PDF ↓</span></a><a href="/accountability/">How we handle gifts <span>→</span></a></div>
+  <div id="resourceList" class="resource-list"></div>
+</details>
 
 <section id="donate" class="section donation-section" aria-labelledby="giving-title">
   <div class="container">
     <div class="giving-intro">
       <div><p class="eyebrow dark">Giving to NIS</p><h2 id="giving-title">Support our school development</h2></div>
-      <div class="giving-jumps"><a href="#our-needs">Funding priorities</a><a href="#bank-transfer">Bank details ↓</a></div>
+      <div class="giving-jumps"><a href="#our-needs">Funding priorities</a><a href="/accountability/">How we handle gifts →</a></div>
     </div>
     <div class="giving-grid">
       <form id="donationForm" class="form-card" method="post">
@@ -199,12 +215,11 @@
         <p class="form-status" id="donationStatus" role="status"></p>
       </form>
       <div class="giving-side">
-        <aside class="bank-panel" id="bank-transfer">
-          <svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><path d="M2 11L16 3l14 8H2zm4 4v10m7-10v10m6-10v10m7-10v10M2 29h28"/></svg>
-          <h3>Bank transfer details</h3>
-          <p>NIS Child Development Centre is Nipe International School. Confirm the account name and payment reference with the school before you transfer funds.</p>
-          <div id="publicDonationInstructions" hidden><div id="publicDonationInstructionsText"></div></div>
-          <a href="/?enquiry=payment-instructions#contact">Request payment instructions →</a>
+        <aside class="gift-guide">
+          <img src="/assets/campus/flag.webp" alt="The Ghana flag beside a school building at NIS" width="1200" height="900" loading="lazy">
+          <div><h3>How to give</h3>
+          <p>Send an enquiry to tell us what you would like to support. We’ll confirm the next steps with you directly. A monthly enquiry does not start automatic payments.</p>
+          <a href="/?enquiry=payment-instructions#contact">Request giving instructions →</a></div>
         </aside>
         <aside class="giving-trust">
           <h3>Our commitment to accountability</h3>
@@ -217,16 +232,15 @@
         </aside>
       </div>
     </div>
-    <div class="giving-footer">Representing a bank or funding institution? <a href="/corporate-partnerships/#financing">Contact management about financing →</a></div>
   </div>
 </section>
 
-<section id="contact" class="section"><div class="container contact-grid"><div><p class="eyebrow dark">Contact Us</p><h2>Talk with NIS Child Development Centre</h2><div id="contactDetails" class="contact-details"></div><iframe id="contactMap" class="map-frame" title="Organisation location map" loading="lazy" hidden></iframe></div><form id="contactForm" method="post" class="form-card"><h3 id="contactHeading">Send an enquiry</h3><p class="privacy-tip">Use this form to arrange a conversation. Keep statements, ID numbers and financial documents private.</p><label>Full name<input name="name" required maxlength="120"></label><label>Email<input name="email" type="email" required maxlength="180"></label><label>Phone (optional)<input name="phone" maxlength="50" autocomplete="tel"></label><label>Subject (optional)<input name="subject" maxlength="180"></label><label>Category<select name="category"><option>General</option><option>Donations</option><option>Programs</option><option>Nipe International School</option><option>Volunteer</option><option>Partnership</option><option>Scholarship</option><option>Safeguarding</option><option>Complaint</option><option>Media</option></select></label><label>Message<textarea name="message" rows="5" required maxlength="3000"></textarea></label><input class="hp" name="website" tabindex="-1" autocomplete="off"><button class="btn btn-primary" type="submit">Send Enquiry</button><p class="form-status" id="contactStatus" role="status"></p></form></div></section>
+<section id="contact" class="section"><div class="container contact-grid"><div><p class="eyebrow dark">Contact Us</p><h2>Get in touch with NIS</h2><div id="contactDetails" class="contact-details"></div><iframe id="contactMap" class="map-frame" title="Organisation location map" loading="lazy" hidden></iframe></div><form id="contactForm" method="post" class="form-card"><h3 id="contactHeading">Send an enquiry</h3><p class="privacy-tip">Please leave out personal documents, payment details and children’s names.</p><label>Full name<input name="name" required maxlength="120"></label><label>Email<input name="email" type="email" required maxlength="180"></label><label>Phone (optional)<input name="phone" maxlength="50" autocomplete="tel"></label><label>Subject (optional)<input name="subject" maxlength="180"></label><label>Category<select name="category"><option>General</option><option>Donations</option><option>Programs</option><option>Nipe International School</option><option>Volunteer</option><option>Partnership</option><option>Scholarship</option><option>Safeguarding</option><option>Complaint</option><option>Media</option></select></label><label>Message<textarea name="message" rows="5" required maxlength="3000"></textarea></label><input class="hp" name="website" tabindex="-1" autocomplete="off"><button class="btn btn-primary" type="submit">Send Enquiry</button><p class="form-status" id="contactStatus" role="status"></p></form></div></section>
 
-<section class="newsletter"><div class="container newsletter-row"><div><strong>Stay connected</strong><span>Receive occasional updates about our programs, impact and opportunities.</span></div><form id="newsletterForm" method="post"><label class="sr-only" for="newsletterName">Name</label><input id="newsletterName" name="name" type="text" placeholder="Name (optional)" maxlength="120"><label class="sr-only" for="newsletterEmail">Email address</label><input id="newsletterEmail" name="email" type="email" placeholder="Email address" required><button class="btn btn-accent" type="submit">Subscribe</button><p class="form-status newsletter-status" id="newsletterStatus" role="status"></p></form></div></section>
+<section class="newsletter" id="updates"><div class="container newsletter-row"><div><strong>Stay connected</strong><span>Get school news and ways to help.</span></div><form id="newsletterForm" method="post"><label class="sr-only" for="newsletterName">Name</label><input id="newsletterName" name="name" type="text" placeholder="Name (optional)" maxlength="120"><label class="sr-only" for="newsletterEmail">Email address</label><input id="newsletterEmail" name="email" type="email" placeholder="Email address" required><button class="btn btn-accent" type="submit">Subscribe</button><p class="form-status newsletter-status" id="newsletterStatus" role="status"></p></form></div></section>
 </main>
 
-<footer class="site-footer"><div class="container footer-grid"><div><strong class="footer-brand">NIS Child Development Centre</strong><p>Supporting children's growth through stronger classrooms, modern technology, practical learning and motivated teachers.</p></div><div><strong>Our School and Mission</strong><p>Nipe International School is the Child Development Centre.</p><a id="footerSchoolLink" class="school-link-disabled" aria-disabled="true" title="School website not configured">Visit School Website</a></div><div><strong>Explore</strong><a href="/about/">About Us</a><a href="/programmes/">Programmes</a><a href="/projects/">Projects</a><a href="/school-development/">School Development</a><a href="/sponsor-a-child/">Sponsor a Child</a><a href="/donate/">Donate</a><a href="/corporate-partnerships/">Partner With Us</a><a href="/accountability/">Transparency</a><a href="/news/">News &amp; Updates</a><a href="/nipe-international-school/">Nipe International School</a><a href="#contact">Contact</a></div><div><strong>Safeguarding</strong><p>Child safeguarding and protection are first-class organisational commitments.</p><a href="#resources">Document centre</a></div></div><div class="container footer-bottom"><span>© <span id="year"></span> NIS Child Development Centre</span><span>Developed by Nana K IT Solutions Consult</span></div></footer>
+<footer class="site-footer"><div class="container footer-grid"><div><strong class="footer-brand">NIS Child Development Centre</strong><p>Supporting children's growth through stronger classrooms, modern technology, practical learning and motivated teachers.</p></div><div><strong>Our school</strong><p>Nipe International School is the Child Development Centre.</p><a id="footerSchoolLink" class="school-link-disabled" aria-disabled="true" title="School website not configured">Visit School Website</a></div><div><strong>Explore</strong><a href="/about/">About Us</a><a href="/programmes/">Programmes</a><a href="/projects/">Projects</a><a href="/school-development/">School Development</a><a href="/sponsor-a-child/">Sponsor a Child</a><a href="/donate/">Donate</a><a href="/corporate-partnerships/">Partner With Us</a><a href="/accountability/">Transparency</a><a href="/news/">News &amp; Updates</a><a href="/nipe-international-school/">Nipe International School</a><a href="#contact">Contact</a></div><div><strong>Safeguarding</strong><p>Child safeguarding and protection are first-class organisational commitments.</p><a href="#resources">Document centre</a></div></div><div class="container footer-bottom"><span>© <span id="year"></span> NIS Child Development Centre</span><span>Developed by Nana K IT Solutions Consult</span></div></footer>
 
 <div class="modal" id="galleryModal" hidden><div class="modal-backdrop" data-close-gallery></div><div class="gallery-viewer" role="dialog" aria-modal="true" aria-labelledby="galleryTitle"><button class="modal-close" data-close-gallery aria-label="Close gallery">×</button><div class="viewer-image-wrap"><img id="galleryImage" alt=""><button class="viewer-nav prev" id="galleryPrev" aria-label="Previous image">‹</button><button class="viewer-nav next" id="galleryNext" aria-label="Next image">›</button></div><div class="viewer-meta"><div><h2 id="galleryTitle"></h2><p id="galleryCaption"></p></div><div class="viewer-controls"><span id="galleryCounter"></span><button id="galleryPlayPause" class="btn btn-small btn-outline">Pause slideshow</button></div></div><div id="galleryThumbs" class="viewer-thumbs"></div></div></div>
 

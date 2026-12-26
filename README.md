@@ -22,7 +22,7 @@ The previous GitHub Pages address remains the deployment origin and legacy fallb
 
 Do not commit database passwords, connection strings containing passwords, R2 credentials, payment-provider secrets, or signing keys.
 
-## Public development and financing pages
+## Public school appeal and supporter pages
 
 Use Node 24 and Python 3. Run the following from the repository root for a static preview with no data connection. The deployment workflow supplies the existing public Neon, media, share image and optional analytics settings.
 
@@ -35,4 +35,8 @@ node scripts/test-nis-funding-readiness.mjs
 python3 -m http.server 8080 --directory _site
 ```
 
-The generator takes the navigation from index.html. Update the source once and test the disclosure groups, keyboard dismissal and mobile menu in both templates. Staff can filter the existing Fundraising Follow-up view for institutional financing meetings. A contact is only a request for discussion. Keep lender records, credentials and completed financial worksheets outside this public repository and its Pages assets. See [release notes](CHANGELOG.md).
+The generator takes the navigation from index.html. Update the source once and test the disclosure groups, keyboard dismissal and mobile menu in both templates. Each priority opens a project enquiry for the staff follow-up view. Donation enquiries do not transfer money. Keep lender records, credentials and completed financial worksheets outside this public repository and its Pages assets. See [release notes](CHANGELOG.md).
+
+Keep photos in `assets/campus` separate from the concept illustrations in `assets/priorities`. Use approved photographs to show the school today. Keep the illustration labels if editing the six proposed projects. The homepage is the source for both sets of cards.
+
+Apply `database/15_private_giving_instructions.sql` once after the existing settings and role policies. This change has already been applied to production. Check with the anonymous role that the hero is visible and giving instructions return no rows. Keep this restriction in place during any frontend rollback. Authorised editors and finance staff can read the instructions for individual follow-up. Never store private details in other public settings.

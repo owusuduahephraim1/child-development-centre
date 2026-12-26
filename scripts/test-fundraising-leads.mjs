@@ -27,6 +27,7 @@ assert.deepEqual(fundraisingLeads(fixtures,{search:'gold'}).map(r=>r.id),['c']);
 assert.deepEqual(fundraisingLeads(fixtures,{search:'REQ-004'}).map(r=>r.id),['d']);
 assert.equal(fundraisingLeads(null).length,0);
 assert.deepEqual(Object.keys(FUNDRAISING_KIND_LABELS).sort(),['child','corporate','donation','financing','project']);
+assert.deepEqual(classifyFundraisingLead({category:'Partnership',subject:'School project support: An ICT and technology centre'}),{kind:'project',tier:null});
 const lender={category:'Partnership',subject:'NIS institutional financing enquiry'};
 assert.deepEqual(classifyFundraisingLead(lender),{kind:'financing',tier:null});
 assert.deepEqual(fundraisingLeads([...fixtures,lender],{kind:'financing'}),[lender]);

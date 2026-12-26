@@ -153,11 +153,11 @@
         }
         root.appendChild(card);
       }
-      if (status) status.textContent = items.length
-        ? 'Showing ' + items.length + ' published ' + (kind === 'news' ? 'news article(s).' : kind + ' record(s).')
-        : schoolOnly ? 'The school is preparing project details. Contact management for a planning discussion.' : 'No published ' + (kind === 'news' ? 'news articles' : kind) + ' are available in this section yet.';
+      root.closest('section').hidden = items.length === 0;
+      if(status)status.textContent='';
     } catch (err) {
       console.error('Section listing could not load',err);
+      root.closest('section').hidden=false;
       if (status) status.textContent = 'The latest records could not be loaded. Please use the main website for current information.';
     }
   }
