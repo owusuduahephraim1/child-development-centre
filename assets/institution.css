@@ -197,3 +197,45 @@ html{scroll-padding-top:88px}
  #support-pathways article{padding-right:0}
 }
 @media print{.nis-need-card,.campus-layout,.story-feature,figure{break-inside:avoid}}
+
+/* Enquiry forms and touch targets on both page templates. */
+#main .phone-help{display:block;margin:-6px 0 18px;color:#475f76;font-size:.87rem;line-height:1.5}
+#main input[type=tel]:user-invalid{border-color:#ad3b22;box-shadow:0 0 0 1px #ad3b22}
+#main :is(input,textarea,select,button,a,summary){scroll-margin-block:14px}
+@media screen and (max-width:1024px){
+ #main :is(input,select,textarea):not(.hp){font-size:16px;max-width:100%;min-height:46px}
+ #main :is(.nis-need-card a,.school-arrow,.support-pathway-grid a,.giving-jumps a,.gift-guide a,.tab,.donation-amount-choices button,.seo-action){display:inline-flex;align-items:center;min-height:44px}
+ #main .nis-need-card p{margin-bottom:10px}
+ #main .contact-grid>*{min-width:0}
+ #main :is(.contact-details,.form-status,.seo-panel,.campus-layout,.school-more),.site-footer{overflow-wrap:anywhere}
+}
+@media screen and (max-width:720px){
+ html{scroll-padding-top:76px;scroll-padding-bottom:72px}
+ #main .section{padding-block:36px}
+ .seo-page #main .seo-hero{padding:42px 0 36px}
+ .seo-page #main .seo-hero h1{font-size:clamp(2rem,8.6vw,2.85rem);overflow-wrap:anywhere}
+ #main h2{font-size:clamp(1.6rem,6.6vw,2.1rem);overflow-wrap:anywhere}
+ #main .giving-jumps{gap:0 18px}
+ #main .contact-grid{display:flex;flex-direction:column;gap:24px;align-items:stretch}
+ #contactForm{order:-1}
+ #contactForm,#donationForm{padding:clamp(15px,4.7vw,24px);width:100%}
+ #main :is(#contactForm,#donationForm) button[type=submit]{width:100%;min-height:50px;white-space:normal;padding-inline:10px}
+ #main :is(#contactForm,#donationForm) label{font-size:.94rem}
+ #main .tabs{display:flex;flex-wrap:wrap;gap:6px}
+ #main .tabs .tab{flex:1 1 auto;justify-content:center;padding-inline:10px}
+ #main .donation-amount-choices button{justify-content:center;padding-inline:5px}
+ #main .school-more summary{line-height:1.45}
+ #main #newsletterForm{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+ #main #newsletterForm :is(button,input){width:100%;min-width:0;min-height:46px}
+ #whatsappQuickContact{width:48px;height:48px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:0;justify-content:center}
+ #whatsappQuickContact svg{width:27px;height:27px}
+ #whatsappQuickContact .whatsapp-label,body:has(#main form:focus-within) #whatsappQuickContact{display:none}
+ .site-footer{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+}
+@media screen and (max-width:430px){
+ #donationForm .form-row:has(#donationAmount){grid-template-columns:minmax(0,1fr);gap:0}
+ #main .giving-jumps{display:grid;grid-template-columns:1fr}
+ #main #donationForm select{padding-inline:8px}
+ #main .nis-need-card>div{padding:16px}
+ #main .hero-card{padding:18px}
+}

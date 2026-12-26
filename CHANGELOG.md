@@ -1,5 +1,12 @@
 # 26 December 2026
 
+## Mobile enquiries and sponsorship tags
+
+- Added colour-coded Bronze, Silver and Gold tags, larger phone controls, a compact WhatsApp shortcut and responsive sponsorship layouts.
+- Required a phone on donation and contact enquiries, including sponsorship. New enquiries accept 7 to 15 digits with an optional leading plus and common separators. Format checks do not verify ownership.
+- Migration 16 preserves existing records and rate limits. Public clients must use the v2 endpoints and supply a phone. The legacy wrappers omit the phone and now fail validation.
+- Checked the public pages at 13 widths from 320 to 1800 pixels, including landscape, with synthetic form responses. Extended the build and browser checks for tags and phone controls.
+
 ## Supporters and school development
 
 - Restored the earlier hero and simplified navigation across the homepage and ten supporting pages. Six campus images document current conditions. Six AI illustrations show proposals only.

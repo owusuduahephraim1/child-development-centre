@@ -123,7 +123,20 @@
 .seo-page .funding-tier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 18px}
 .seo-page .funding-tier{display:flex;flex-direction:column;align-items:start;background:#fff;border:1px solid #dae5f1;padding:27px 24px;border-radius:20px;box-shadow:0 8px 25px rgba(18,56,95,.04)}
 .seo-page .funding-tier.featured{background:linear-gradient(156deg,#12385e 0%,#1d5282 100%);color:#fff;border-color:#1a4e7a;box-shadow:0 18px 40px rgba(20,62,105,.18)}
-.seo-page .funding-tier .tier-name{color:#bf7c17;background:#fff4df;border-radius:100px;padding:6px 13px;font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em}
+.seo-page .tier-name{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--rim);border-radius:100px;padding:8px 14px;
+  font-size:.8rem;font-weight:900;line-height:1.25;text-transform:uppercase;letter-spacing:.075em;
+  background:linear-gradient(116deg,var(--metal),var(--shine) 50%,var(--metal));
+  box-shadow:inset 0 1px #ffffff80,0 2px 4px #06132814;
+  print-color-adjust:exact;-webkit-print-color-adjust:exact;
+}
+.seo-page .tier-bronze{--metal:#d68b53;--shine:#ffd1a8;--rim:#b36a39;color:#502409}
+.seo-page .tier-silver{--metal:#b7c1cd;--shine:#f1f4f8;--rim:#a4afbe;color:#263444}
+.seo-page .tier-gold{--metal:#f2bb20;--shine:#ffeb8b;--rim:#cb9413;color:#473000}
+.seo-page .funding-tier .seo-action{margin-top:auto;text-align:center;justify-content:center}
+.seo-page .funding-tier{min-width:0}
+.seo-page .funding-tier .tier-amount{line-height:1.25;font-variant-numeric:tabular-nums}
 .seo-page .funding-tier .tier-amount{display:block;font-size:clamp(1.7rem,2.5vw,2.4rem);font-weight:900;letter-spacing:-.02em;color:#173f69;margin-top:14px}
 .seo-page .funding-tier.featured .tier-amount,.seo-page .funding-tier.featured h3{color:#fff}
 .seo-page .funding-tier.featured p,.seo-page .funding-tier.featured li{color:#ebf4ff}
@@ -141,7 +154,23 @@
 .seo-page .funding-steps article p{margin:7px 0}
 .seo-page .funding-cta{background:linear-gradient(135deg,#f1f6fc,#fffaf1);border-color:#e2e8f1}
 .seo-page .seo-project-estimate{background:#ecf3fc;border-color:#dbe6f3}
-@media(max-width:1020px){.seo-page .funding-tier-grid{grid-template-columns:1fr}}
+@media(max-width:1020px){
+ .seo-page .funding-tier-grid{grid-template-columns:minmax(0,1fr)}
+ .seo-page .funding-tier{padding:20px}
+}
+@media screen and (min-width:701px) and (max-width:1020px){
+ .seo-page .funding-tier{display:grid;grid-template-columns:32% 1fr;column-gap:20px;align-items:center;justify-items:start}
+ .seo-page .funding-tier p{grid-area:1/2/3/3;margin:0}
+ .seo-page .funding-tier .seo-action{grid-area:3/2;margin-top:12px}
+}
+@media screen and (max-width:700px){
+ .seo-page #sponsorship-packages{padding:22px clamp(12px,4vw,20px)}
+ .seo-page .funding-tier-grid{margin:18px 0;gap:14px}
+ .seo-page .funding-tier{padding:clamp(14px,4.5vw,22px);border-radius:16px}
+ .seo-page .funding-tier .tier-amount{font-size:clamp(1.65rem,7.5vw,2rem);margin-top:12px}
+ .seo-page .funding-tier p{font-size:.97rem;line-height:1.6;margin:10px 0 18px}
+ .seo-page .funding-tier .seo-action,.seo-page .funding-actions .seo-action{width:100%;min-height:48px;padding:12px 10px;line-height:1.4;justify-content:center}
+}
 @media(max-width:680px){.seo-page .funding-amount-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.seo-page .seo-nav{background:#fff;border-color:#dce6f1}.seo-page .seo-nav a{font-size:.9rem}.seo-page .seo-panel{padding:25px 20px}}
 @media print{.seo-page .funding-tier{break-inside:avoid}.seo-page .funding-tier.featured{background:#fff!important;color:#173250!important;border-color:#c9d6e8}.seo-page .funding-tier.featured .tier-amount,.seo-page .funding-tier.featured p,.seo-page .funding-tier.featured li{color:#173250!important}}
 
