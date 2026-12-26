@@ -19,14 +19,23 @@ pages = {
     "about": {
         "title": "About Nipe International School | NIS Child Development Centre",
         "desc": "Discover Nipe International School (NIS), a child development centre in Ghana seeking support for education, modern classrooms, ICT, practical skills and teacher wellbeing.",
-        "eyebrow": "Our school. Our mission.",
-        "heading": "A place where every child's potential deserves room to grow",
+        "eyebrow": "Institutional profile",
+        "heading": "Nipe International School",
         "intro": "Nipe International School (NIS) is a child development centre with a clear purpose: nurture children through quality learning, care, creativity and practical opportunity. Improving the school environment and supporting its teachers are essential parts of that mission.",
         "body": """
         <section class="seo-panel">
-          <h2>One institution, one child-development mission</h2>
-          <p>Nipe International School is the Child Development Centre. Education, children's wellbeing, exploration of talents and development of practical skills belong together. This website communicates NIS's needs and invites individuals, families, companies, alumni, foundations and mission-aligned funders to support its growth.</p>
-          <p>Every learner should have the opportunity to study in a safe, comfortable classroom, discover technology, build confidence and benefit from motivated educators. NIS is seeking help to strengthen the facilities and staff conditions needed to make that vision possible.</p>
+          <h2>Our identity</h2>
+          <p>Nipe International School is the Child Development Centre. NIS is the abbreviation for the school. We use the name NIS Child Development Centre to describe our work in education, care and practical learning in Ghana.</p>
+          <div class="funding-actions"><a class="seo-action" href="/assets/NIS-Institutional-Profile.pdf" download>Download institutional profile (PDF)</a><a class="seo-action seo-secondary" href="/#gallery">View school gallery</a></div>
+        </section>
+        <section class="seo-panel" id="governance">
+          <h2>Leadership &amp; governance</h2>
+          <p>Contact school management to confirm who can represent the school, approve a project or sign a financing agreement. Ask for the current registration, operating licence and relevant authorisations before entering an agreement.</p>
+          <div class="seo-cards">
+            <article><h3>For families and supporters</h3><p>Ask about educational priorities, school history, staff responsibilities or a safeguarding concern. Avoid sending identifying information about a child through the public form.</p></article>
+            <article><h3>For institutional reviewers</h3><p>Confirm the legal borrower, account holder and authorised signatories independently against current records. The public school profile describes our mission and does not certify borrowing authority.</p></article>
+          </div>
+          <div class="funding-actions"><a class="seo-action" href="/#contact">Contact school management</a><a class="seo-action seo-secondary" href="/corporate-partnerships/#financing">Institutional financing</a></div>
         </section>
         <section class="seo-panel">
           <h2>Our purpose is bigger than a school building</h2>
@@ -56,15 +65,15 @@ pages = {
         "desc": "Explore the child development programme focus areas described by NIS Child Development Centre in Ghana, including education, wellbeing and family engagement.",
         "eyebrow": "Programmes",
         "heading": "Programme areas shaped around children and families",
-        "intro": "This page explains the programme themes used to organise the Centre's work. Details of a specific initiative should be based on approved, published records rather than sample or training data.",
+        "intro": "This page explains the programme themes used to organise the Centre's work. Explore learning, health and family engagement priorities below.",
         "body": """
         <section class="seo-panel"><h2>Programme focus areas</h2><div class="seo-cards">
           <article><h3>Education and learning</h3><p>Literacy support, access to learning materials and family participation are important themes in child-development planning.</p></article>
           <article><h3>Health and wellbeing</h3><p>Child wellbeing, age-appropriate health awareness and nutrition education are areas of interest for programme planning.</p></article>
           <article><h3>Education and empowerment for girls</h3><p>Participation in education, confidence and life skills are relevant considerations for inclusive opportunities.</p></article>
           <article><h3>Family and community engagement</h3><p>Caregivers, educators and communities have complementary roles in children's development and protection.</p></article>
-        </div><p class="seo-note"><strong>Publication note:</strong> These are programme themes, not claims that the Centre has completed or is currently delivering each activity. The original database includes demonstration records that are excluded from the verified listings below.</p></section>
-        <section class="seo-panel"><h2>Verified published programmes</h2><p>Only records not marked as demonstrations are presented in this live listing.</p><div id="liveFeed" data-kind="programs" class="seo-cards"></div><p id="feedStatus" class="seo-note" role="status">Checking for verified programme records.</p><a class="seo-action" href="/#programs">View the full website programme section</a></section>
+        </div><p class="seo-note"><strong>Publication note:</strong> These are programme themes, not claims that the Centre has completed or is currently delivering each activity. </p></section>
+        <section class="seo-panel"><h2>Verified published programmes</h2><p>See the latest programme information from the school.</p><div id="liveFeed" data-kind="programs" class="seo-cards"></div><p id="feedStatus" class="seo-note" role="status">Checking for verified programme records.</p><a class="seo-action" href="/#programs">View the full website programme section</a></section>
         """
     },
     "projects": {
@@ -77,9 +86,9 @@ pages = {
         <section class="seo-panel"><h2>What a project record should explain</h2><div class="seo-cards">
           <article><h3>Purpose and beneficiaries</h3><p>Explain the need being addressed, the population the project intends to support and the project location, where appropriate.</p></article>
           <article><h3>Activities and milestones</h3><p>Describe planned activities and progress updates without presenting proposed work as completed.</p></article>
-          <article><h3>Results and accountability</h3><p>Report verified outputs and outcomes, distinguishing confirmed results from projections or demonstration examples.</p></article>
-        </div><p class="seo-note"><strong>Publication note:</strong> Existing sample project records are labelled as demonstrations and do not establish that a field activity occurred. They are excluded from the verified listing below.</p></section>
-        <section class="seo-panel"><h2>Verified published projects</h2><p>Approved project information appears here when it is available and not marked as a demonstration.</p><div id="liveFeed" data-kind="projects" class="seo-cards"></div><p id="feedStatus" class="seo-note" role="status">Checking for verified project records.</p><a class="seo-action" href="/#programs">Explore the programme and project section</a></section>
+          <article><h3>Results and accountability</h3><p>Report verified outputs and outcomes, distinguishing confirmed results from projections.</p></article>
+        </div><p class="seo-note"><strong>Publication note:</strong> For school facilities and proposed work, see the <a href="/school-development/">development plan</a>.</p></section>
+        <section class="seo-panel"><h2>Verified published projects</h2><p>Approved project information appears here when it is available.</p><div id="liveFeed" data-kind="projects" class="seo-cards"></div><p id="feedStatus" class="seo-note" role="status">Checking for verified project records.</p><a class="seo-action" href="/#programs">Explore the programme and project section</a></section>
         """
     },
     "news": {
@@ -90,7 +99,7 @@ pages = {
         "intro": "News should help families, supporters and community members understand verified organisational developments. Reports about children and their communities require appropriate safeguards and publication approval.",
         "body": """
         <section class="seo-panel"><h2>What we publish</h2><p>This section is intended for confirmed announcements, programme milestones, relevant events and community updates. Each article should make clear what happened, when it happened and which organisation or educational activity it concerns.</p><p>Child-identifiable photos and videos require safeguarding review and consent before publication.</p></section>
-        <section class="seo-panel"><h2>Verified published articles</h2><p>The current database contains training examples. Items explicitly labelled as demonstration or fictional content are excluded here, rather than being misrepresented as real news.</p><div id="liveFeed" data-kind="news" class="seo-cards"></div><p id="feedStatus" class="seo-note" role="status">Checking for verified news articles.</p><a class="seo-action" href="/#stories">View the website's news and events section</a></section>
+        <section class="seo-panel"><h2>Verified published articles</h2><p>News and notices from Nipe International School appear here.</p><div id="liveFeed" data-kind="news" class="seo-cards"></div><p id="feedStatus" class="seo-note" role="status">Checking for verified news articles.</p><a class="seo-action" href="/#contact">Contact the school for news</a></section>
         """
     },
     "nipe-international-school": {
@@ -129,18 +138,23 @@ pages.update({
         "title": "Help Build NIS | Classrooms, ICT and Teacher Support",
         "desc": "Support Nipe International School with modern classrooms, a dedicated ICT block, practical skills, staff accommodation and teacher welfare through verified proposals.",
         "eyebrow": "School development appeal",
-        "heading": "Help NIS build the learning environment children deserve",
+        "heading": "School development plan",
         "intro": "Nipe International School (NIS), a child development centre, is inviting compassionate supporters to help improve its learning conditions. It needs modern classrooms, an ICT learning block, practical skills opportunities, teacher accommodation and more sustainable staff support. These priorities require verified designs, budgets and implementation plans.",
         "body": """
-        <section class="seo-panel funding-intro">
-          <p class="funding-kicker">A school growth and child-development appeal</p>
-          <h2>A stronger NIS can open greater opportunities for children</h2>
-          <p>NIS is seeking help to create safer, better-equipped learning spaces where children can explore technology and talents, while teachers have the resources and conditions to guide them. Each construction, equipment or staff-support proposal should be independently assessed, costed and approved before contributions are solicited for that specific purpose.</p>
-          <div class="funding-actions"><a class="seo-action" href="/#donate">Make a donation enquiry</a><a class="seo-action seo-secondary" href="/corporate-partnerships/">Discuss a partnership</a></div>
-          <p class="seo-note"><strong>Important:</strong> The current website provides a donation enquiry workflow. Submitting an enquiry is not proof that money was paid or received. Only use an online payment method where the website expressly presents a verified, available checkout.</p>
+        <section class="seo-panel" id="plan">
+          <p class="funding-kicker">Planning stage · December 2026</p>
+          <h2>What the school is planning</h2>
+          <p>School leaders have identified a need for better classrooms, equipment and teaching conditions. The proposed first step is a site assessment to compare refurbishment with new construction and identify the most urgent work.</p>
+          <dl class="plan-list">
+            <div><dt>Design and capacity</dt><dd>Measure existing rooms and usable seats, then compare them with proposed floor plans. Capacity and enrolment projections await assessment.</dd></div>
+            <div><dt>Budget and funding gap</dt><dd>Obtain itemised quotations for works, equipment, installation and upkeep. Calculate the gap using only confirmed funding for the same scope. No cost or funding total is published for this plan.</dd></div>
+            <div><dt>Delivery and oversight</dt><dd>Agree permits, funding, responsibilities and a construction schedule before work begins. Check invoices and site progress against each agreed milestone.</dd></div>
+            <div><dt>Long-term use</dt><dd>Allow for maintenance, connectivity, teacher training and equipment replacement. Track usable classrooms, ICT access and ongoing costs after handover.</dd></div>
+          </dl>
+          <div class="funding-actions"><a class="seo-action" href="/assets/NIS-Development-Brief.pdf" download>Download project brief (PDF)</a><a class="seo-action seo-secondary" href="/corporate-partnerships/#financing">Discuss financing</a><a class="seo-action seo-secondary" href="/#donate">Make a donation enquiry</a></div>
         </section>
         <section class="seo-panel">
-          <h2>Development priorities worth standing behind</h2>
+          <h2>Proposed improvements</h2>
           <div class="seo-cards funding-priorities">
             <article><span class="funding-number">01</span><h3>Classrooms and furniture</h3><p>Safe, well-ventilated rooms, appropriate seating, desks, lighting and accessible learning spaces.</p></article>
             <article><span class="funding-number">02</span><h3>Water and sanitation</h3><p>Reliable drinking water, appropriate toilets and handwashing facilities for everyday school use.</p></article>
@@ -165,10 +179,10 @@ pages.update({
         </section>
         <section class="seo-panel">
           <h2>Published project information</h2>
-          <p>Approved non-demonstration projects published by the Centre appear here when available. Funds received and project progress must be supported by organisation records before publication.</p>
+          <p>Follow approved project updates here. School photographs in the gallery show school life and do not establish construction progress.</p>
           <div id="liveFeed" data-kind="projects" data-school-only="true" class="seo-cards"></div>
           <p id="feedStatus" class="seo-note" role="status">Checking for approved school development projects.</p>
-          <a class="seo-action seo-secondary" href="/projects/">Explore all project reporting</a>
+          <a class="seo-action seo-secondary" href="/projects/">Explore all project reporting</a> <a class="seo-action seo-secondary" href="/#gallery">School gallery</a>
         </section>
         <section class="seo-panel funding-cta">
           <h2>Be part of the future NIS is building</h2>
@@ -181,9 +195,25 @@ pages.update({
         "title": "Partner, Sponsor or Fund NIS Development | Child Development Centre",
         "desc": "Explore responsible corporate sponsorship, foundation grants, mission-aligned impact funding and in-kind partnerships for classrooms, ICT and teacher support at Nipe International School.",
         "eyebrow": "Partners, sponsors and institutional funders",
-        "heading": "Help shape the future of Nipe International School",
+        "heading": "Partnerships and financing",
         "intro": "Nipe International School (NIS) is a child development centre seeking companies, foundations, alumni groups, diaspora partners and mission-aligned funders to help strengthen classrooms, ICT facilities, practical learning and the wellbeing of teachers.",
         "body": """
+        <section class="seo-panel">
+          <div id="financing">
+            <p class="funding-kicker">For banks and financial institutions</p>
+            <h2>Institutional financing</h2>
+            <p>We welcome discussions about financing school facilities and equipment. A bank can request a meeting, identify the records it needs and agree a secure way to exchange documents with management.</p>
+            <div class="funding-actions"><a class="seo-action" href="/?enquiry=institutional-financing#contact">Request a management meeting</a><a class="seo-action seo-secondary" href="/assets/NIS-Institutional-Profile.pdf" download>Institutional profile (PDF)</a><a class="seo-action seo-secondary" href="/school-development/#plan">View development plan</a></div>
+            <h3 class="finance-title">Financial sustainability and repayment review</h3>
+            <dl class="plan-list">
+              <div><dt>Authority to borrow</dt><dd>Review the registered entity, licence, signing authority and project approvals. Confirm site rights where building work is proposed.</dd></div>
+              <div><dt>Use of funds</dt><dd>Match each proposed drawdown to a costed item, quotation and inspection milestone. Separate grant support, school contributions and any borrowing.</dd></div>
+              <div><dt>Repayment capacity</dt><dd>Compare historical income and term-by-term collections with payroll, running costs and existing obligations. Test whether cash can cover instalments if collections arrive late or costs rise.</dd></div>
+              <div><dt>Monitoring</dt><dd>Agree the reporting period, responsible officers and evidence for each release. Review spending against the approved budget and actual cash flow against forecasts.</dd></div>
+            </dl>
+            <p class="seo-note">These are proposed review steps. Loan terms, repayment sources and security require separate documentation. A donation enquiry creates no loan commitment. Please keep private records off the public form.</p>
+          </div>
+        </section>
         <section class="seo-panel">
           <h2>Partnership pathways</h2>
           <div class="seo-cards funding-priorities">
@@ -245,11 +275,20 @@ pages.update({
         "title": "Donation Transparency & Project Accountability | NIS CDC",
         "desc": "Understand NIS Child Development Centre's approach to verified projects, donation acknowledgements, safeguarding, and responsible reporting.",
         "eyebrow": "Transparency and donor confidence",
-        "heading": "Trust grows through evidence and clear reporting",
+        "heading": "Transparency and accountability",
         "intro": "NIS Child Development Centre aims to help donors and partners distinguish proposed work from completed activities, enquiries from confirmed payments and verified results from projections.",
         "body": """
         <section class="seo-panel">
-          <h2>What the Centre should publish for each funded project</h2>
+          <h2 id="documents">Document centre</h2>
+          <div class="brief-links">
+            <a href="/assets/NIS-Institutional-Profile.pdf" download>Institutional profile <span>PDF ↓</span></a>
+            <a href="/assets/NIS-Development-Brief.pdf" download>School development brief <span>PDF ↓</span></a>
+            <a href="/#resources">Public documents and updates <span>→</span></a>
+          </div>
+          <p>For verification of financial statements, registration, licensing or land records, <a href="/?enquiry=institutional-financing#contact">contact management</a> to arrange a confidential review.</p>
+        </section>
+        <section class="seo-panel">
+          <h2>Project reporting commitments</h2>
           <div class="seo-cards">
             <article><h3>Before fundraising</h3><p>An approved needs assessment, realistic supplier quotations, responsible officers, beneficiary context, required permissions and project scope.</p></article>
             <article><h3>During fundraising</h3><p>A dated funding target, any restrictions on donations, amounts received after reconciliation and a clear description of what remains unfunded.</p></article>
@@ -320,11 +359,12 @@ pages.update({
         "title": "Donate to Help Nipe International School Grow | NIS CDC",
         "desc": "Explore giving from GH¢50 to GH¢2,000 to help Nipe International School strengthen classrooms, ICT learning, teaching and child development.",
         "eyebrow": "Make a difference",
-        "heading": "Your kindness can help build a stronger NIS",
+        "heading": "Support our school development",
         "intro": "Nipe International School needs better spaces for learning, modern ICT equipment and stronger support for educators. Choose an amount and tell us which approved priority matters to you. The form currently records a donation enquiry and does not automatically transfer funds.",
         "body": """
         <section class="seo-panel">
           <h2>Choose your giving amount</h2>
+          <div class="funding-actions"><a class="seo-action" href="/#donate">Donation enquiry &amp; bank details</a><a class="seo-action seo-secondary" href="/#our-needs">Explore funding priorities</a></div>
           <p>These are suggested contributions, not prices for a classroom, computer or scholarship. You may select a custom amount and discuss approved school priorities before making a commitment.</p>
           <div class="funding-amount-grid" aria-label="Suggested one-time donation amounts in Ghana cedis">
             <a href="/?donation_amount=50&amp;donation_designation=Nipe%20International%20School%20Support#donate">GH¢50</a>
@@ -339,12 +379,9 @@ pages.update({
         <section class="seo-panel">
           <h2>Payment method availability</h2>
           <div class="seo-cards">
-            <article><h3>Mobile Money</h3><p>MoMo payment acceptance requires an approved NGO merchant account and tested payment confirmation. Do not send funds to an unverified number.</p></article>
-            <article><h3>Debit or credit card</h3><p>Secure hosted checkout can be enabled after Paystack or another provider is configured and end-to-end reconciliation succeeds.</p></article>
-            <article><h3>PayPal</h3><p>Not offered as a live receiving channel until merchant eligibility, account ownership and settlement arrangements are verified.</p></article>
-            <article><h3>Manual giving</h3><p>The Centre can explain authorised options in response to an enquiry. Confirmation and receipts follow verified receipt of funds.</p></article>
+            <article><h3>Bank transfer</h3><p>Confirm the account details with the school and keep your transaction reference so management can trace your contribution.</p><a href="/?enquiry=payment-instructions#contact">Request instructions →</a></article>
+            <article><h3>Online payments</h3><p>The enquiry form does not take payment by Mobile Money, card or PayPal. Monthly support enquiries do not start recurring billing.</p></article>
           </div>
-          <p class="seo-note">The donation form is an <strong>enquiry</strong>, not a live checkout. There is no instant card, MoMo or PayPal charge from this page.</p>
         </section>
         <section class="seo-panel funding-cta">
           <h2>Support NIS with clarity and care</h2>
@@ -354,6 +391,10 @@ pages.update({
         """
     }
 })
+
+home_source = (output / "index.html").read_text(encoding="utf-8")
+primary_links = home_source.split('aria-label="Primary navigation">', 1)[1].split('</nav>', 1)[0]
+primary_links = primary_links.replace('btn btn-small btn-accent nav-donate-link', 'seo-donate-link')
 
 def page_html(slug: str, item: dict[str,str]) -> str:
     url = base + slug + "/"
@@ -368,7 +409,8 @@ def page_html(slug: str, item: dict[str,str]) -> str:
     ]
     # The School has a full standalone page, homepage section and related links,
     # but no top-level navigation tab. Keep the donor-focused header uncluttered.
-    links = "".join('<a href="'+html.escape(href,quote=True)+'"'+(' class="seo-donate-link"' if label == 'Donate' else '')+(' aria-current="page"' if href == url else '')+'>'+html.escape(label)+'</a>' for label,href in nav)
+    # Share the same keyboard-friendly navigation across every generated route.
+    links = primary_links.replace('href="/'+slug+'/"', 'aria-current="page" href="/'+slug+'/"')
     related_items = nav[1:] + [("Nipe International School", base+"nipe-international-school/")]
     related = "".join('<a href="'+html.escape(href,quote=True)+'">'+html.escape(label)+'</a>' for label,href in related_items if href!=url)
     structured = json.dumps({
@@ -404,6 +446,9 @@ def page_html(slug: str, item: dict[str,str]) -> str:
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/styles.v2.0.0.css">
   <link rel="stylesheet" href="/assets/section-pages.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@700;800&amp;display=swap">
+  <link rel="stylesheet" href="/assets/institution.css">
+  <script defer src="/assets/navigation.js"></script>
   <script type="application/ld+json">{structured}</script>
   <title>{title}</title>
   <script src="/assets/runtime-config.js"></script>
@@ -414,9 +459,9 @@ def page_html(slug: str, item: dict[str,str]) -> str:
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
   <div class="container seo-header">
-    <a class="brand" href="/" aria-label="NIS Child Development Centre home"><img src="/assets/organisation-logo.png" width="52" height="52" alt="NIS Child Development Centre logo"><span><strong>NIS Child Development Centre</strong><small>Child Development · Community · Education</small></span></a>
+    <a class="brand" href="/" aria-label="NIS Child Development Centre home"><img src="/assets/organisation-logo.png" width="52" height="52" alt="NIS Child Development Centre logo"><span><strong>NIS Child Development Centre</strong><small>Nipe International School · Ghana</small></span></a>
     <button id="seoNavToggle" class="seo-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="seoNav" aria-expanded="false"><span class="mobile-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
-    <nav class="seo-nav" id="seoNav" aria-label="Website pages"><div class="mobile-menu-heading" aria-hidden="true"><strong>Explore NIS</strong><span>Find ways to make a difference</span></div>{links}</nav>
+    <nav class="seo-nav" id="seoNav" aria-label="Website pages">{links}</nav>
   </div>
 </header>
 <main id="main">
@@ -425,7 +470,7 @@ def page_html(slug: str, item: dict[str,str]) -> str:
     <aside class="seo-explore" aria-label="Explore other pages"><h2>Continue exploring</h2><div>{related}<a href="/#contact">Contact the Centre</a></div></aside>
   </div>
 </main>
-<footer class="site-footer"><div class="container seo-footer"><div><strong>NIS Child Development Centre</strong><p>Child development, community and education in Ghana.</p></div><div><a href="/">Home</a><a href="/donate/">Donate</a><a href="/sponsor-a-child/">Sponsor a Child</a><a href="/corporate-partnerships/">Partner With Us</a><a href="/accountability/">Transparency</a><a href="/#contact">Contact</a></div></div></footer>
+<footer class="site-footer"><div class="container seo-footer"><div><strong>NIS Child Development Centre</strong><p>Nipe International School · Ghana<br>Developed by Nana K IT Solutions Consult</p></div><div><a href="/">Home</a><a href="/donate/">Donate</a><a href="/sponsor-a-child/">Sponsor a Child</a><a href="/corporate-partnerships/">Partner With Us</a><a href="/accountability/">Transparency</a><a href="/#contact">Contact</a></div></div></footer>
 <a id="whatsappQuickContact" class="whatsapp-quick-contact" target="_blank" rel="noopener noreferrer" aria-label="Chat with NIS Child Development Centre on WhatsApp" hidden><span aria-hidden="true">✦</span> WhatsApp</a>
 <div id="analyticsConsent" class="analytics-consent" role="region" aria-label="Website analytics preference" hidden><p>May we use privacy-conscious analytics to understand website visits? Optional, and not required for donations or enquiries.</p><div><button type="button" id="analyticsAllow">Allow analytics</button><button type="button" id="analyticsDecline">No thanks</button></div></div>
 </body></html>

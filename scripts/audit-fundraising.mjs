@@ -249,3 +249,15 @@ console.log('PASS: private fundraising triage is role-gated and does not fabrica
 console.log('PASS: donor routes, Ghana cedi giving presets, corporate tiers, safe child enquiries, WhatsApp and privacy-gated analytics.');
 console.log('PASS: ten canonical public routes, donor navigation, printable brief, sitemap, and existing donation/contact forms.');
 console.log('PASS: donor language avoids implying payment or completed project without verification.');
+
+for(const asset of ['NIS-Institutional-Profile.pdf','NIS-Development-Brief.pdf']){
+  const path='assets/'+asset;
+  assert(index.includes(path) && transparency.includes(path) && (await get(path)).startsWith('%PDF-'), 'Missing public PDF '+path);
+}
+assert(index.includes('id="bank-transfer"') && index.includes('id="publicDonationInstructionsText"') &&
+  !/account number:\s*\d{6}/i.test(index), 'Bank details must remain CMS-managed');
+assert(corporateFunding.includes('id="financing"') && corporateFunding.includes('/?enquiry=institutional-financing#contact')
+  && publicApp.includes('NIS institutional financing enquiry'), 'Management meeting path missing');
+assert(!/NIS_(EVIDENCE_REGISTER|PROJECT_BUDGET_TEMPLATE)/.test(index+corporateFunding+transparency),
+  'Keep evidence and unpriced working sheets out of the public document centre');
+console.log('PASS: institutional financing, school-managed instructions and both public PDFs.');

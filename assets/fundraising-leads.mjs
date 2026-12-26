@@ -3,6 +3,7 @@
  * completed donation or verified partnership agreement.
  */
 export const FUNDRAISING_KIND_LABELS = Object.freeze({
+  financing: 'Institutional financing meeting',
   child: 'Child sponsorship interest',
   corporate: 'Corporate partnership interest',
   project: 'School project support interest',
@@ -14,6 +15,8 @@ export function classifyFundraisingLead(message) {
   if (!message || typeof message !== 'object') return null;
   const category = text(message.category).toLowerCase();
   const subject = text(message.subject).toLowerCase();
+  if (category === 'partnership' && subject === 'nis institutional financing enquiry')
+    return {kind:'financing',tier:null};
   const isChild = /\bchild (education )?sponsor(ship)?\b/.test(subject)
     || (category === 'scholarship' && /\bsponsor(ship)?\b/.test(subject));
   if (isChild) return {kind:'child', tier:null};
