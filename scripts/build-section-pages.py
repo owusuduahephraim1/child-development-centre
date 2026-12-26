@@ -85,7 +85,7 @@ pages = {
         +photo('grounds','Standing water on the outdoor surface after rain','The courtyard after rain')+"""
         </div></section>
         <section id="plan"><h2>What we hope to build together</h2>
-        <p>These illustrations show proposed improvements. Choose a priority to ask about specific needs, costs and the next steps.</p>
+        <p>Choose a priority to ask about costs and next steps. These AI-generated images show what we hope to achieve. <a href="#campus">See the school today.</a></p>
         <div class="nis-needs-grid">"""+priorities+"""</div></section>
         <section class="seo-panel"><h2>Start with one project</h2>
         <p>Tell us whether you would like to give funds, offer materials or share a skill. We’ll agree the scope, costs and progress updates with you before you commit.</p>
@@ -193,7 +193,7 @@ def page_html(slug: str, item: dict[str,str]) -> str:
   <link rel="stylesheet" href="/assets/styles.v2.0.0.css">
   <link rel="stylesheet" href="/assets/section-pages.css?v=mobile3">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@700;800&amp;display=swap">
-  <link rel="stylesheet" href="/assets/institution.css?v=mobile3">
+  <link rel="stylesheet" href="/assets/institution.css?v=vision4">
   <script defer src="/assets/navigation.js"></script>
   <script type="application/ld+json">{structured}</script>
   <title>{title}</title>

@@ -1,5 +1,10 @@
 # 26 December 2026
 
+## Development photography
+
+- Replaced the six painted concepts on the homepage and school development page with natural photographic scenes. All six are AI-generated and labelled separately from actual NIS campus photographs.
+- Used 1024 px wide WebP files, lazy loading, new asset versions and a shared 16:9 frame. Both pages retain the original enquiry links.
+
 ## Mobile enquiries and sponsorship tags
 
 - Added colour-coded Bronze, Silver and Gold tags, larger phone controls, a compact WhatsApp shortcut and responsive sponsorship layouts.

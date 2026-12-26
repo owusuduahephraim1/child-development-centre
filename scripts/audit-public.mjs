@@ -169,10 +169,11 @@ try {
   await wideSchool.waitForFunction(() => document.querySelector('#contactForm [name="subject"]')?.value === 'School project support: An ICT and technology centre');
   assert(await wideSchool.locator('#contactForm [name="category"]').inputValue()==='Partnership','ICT offer misrouted');
   const pictures = wideSchool.locator('#our-needs article img');
-  assert(await pictures.count()===6,'Missing illustrated priorities');
+  assert(await pictures.count()===6,'Missing school development images');
   for (const img of await pictures.all()) {
     await img.scrollIntoViewIfNeeded();
     await img.evaluate(el=>el.decode());
+    assert(await img.evaluate(el=>el.naturalWidth>=1000),'Priority image is missing or outdated');
   }
   assert(!await wideSchool.locator('#publicDonationInstructions, #bank-transfer').count(),'Public payment details must stay off the page');
   await wideSchool.close();
