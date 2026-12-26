@@ -144,7 +144,7 @@ try {
     return {
       visible:!!nav && getComputedStyle(nav).display !== 'none',
       containsSchool:links.some(link=>link.pathname==='/nipe-international-school/'),
-      rows:new Set(links.map(link=>Math.round(link.getBoundingClientRect().top))).size,
+      rows:new Set([...nav.querySelectorAll(':scope > a, :scope > details > summary')].map(link=>Math.round(link.getBoundingClientRect().top))).size,
       navRight:rect?.right||0,
       horizontalOverflow:Math.max(0,document.documentElement.scrollWidth-window.innerWidth),
       hasRelatedSchool:!!document.querySelector('.seo-explore a[href$="/nipe-international-school/"]')
@@ -156,6 +156,18 @@ try {
     'Standalone desktop header overflows available space');
   assert(!wideNavigation.hasRelatedSchool,
     'The school page should not link to itself in its related-page collection');
+  const involvement = wideSchool.getByText('Get Involved', {exact:true}).first();
+  await involvement.click();
+  assert(await wideSchool.locator('#seoNav a[href$="#financing"]').isVisible(),'Financing navigation missing');
+  await wideSchool.keyboard.press('Escape');
+  assert(!(await wideSchool.locator('#seoNav a[href$="#financing"]').isVisible()),'Submenu must close');
+  for (const file of ['NIS-Development-Brief.pdf','NIS-Institutional-Profile.pdf']) {
+    const brief = await desktop.request.get(SITE + 'assets/' + file);
+    assert(brief.ok() && (await brief.body()).subarray(0,5).toString()==='%PDF-', 'Missing public brief '+file);
+  }
+  await wideSchool.goto(SITE+'?enquiry=institutional-financing#contact', {waitUntil:'domcontentloaded'});
+  await wideSchool.waitForFunction(() => document.querySelector('#contactForm [name="subject"]')?.value === 'NIS institutional financing enquiry');
+  assert(await wideSchool.locator('#contactForm [name="category"]').inputValue()==='Partnership','Financing meeting misrouted');
   await wideSchool.close();
   const schoolPhone = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   await schoolPhone.goto(SITE + 'nipe-international-school/',{waitUntil:'domcontentloaded',timeout:35000});

@@ -155,7 +155,7 @@
       }
       if (status) status.textContent = items.length
         ? 'Showing ' + items.length + ' published ' + (kind === 'news' ? 'news article(s).' : kind + ' record(s).')
-        : schoolOnly ? 'No approved, non-demonstration school development projects have been published yet. Please contact the Centre for its current verified priorities.' : 'No non-demonstration published ' + (kind === 'news' ? 'news articles' : kind) + ' are available in this section yet.';
+        : schoolOnly ? 'The school is preparing project details. Contact management for a planning discussion.' : 'No published ' + (kind === 'news' ? 'news articles' : kind) + ' are available in this section yet.';
     } catch (err) {
       console.error('Section listing could not load',err);
       if (status) status.textContent = 'The latest records could not be loaded. Please use the main website for current information.';

@@ -26,5 +26,9 @@ assert.deepEqual(fundraisingLeads(fixtures,{kind:'corporate',status:'in_review'}
 assert.deepEqual(fundraisingLeads(fixtures,{search:'gold'}).map(r=>r.id),['c']);
 assert.deepEqual(fundraisingLeads(fixtures,{search:'REQ-004'}).map(r=>r.id),['d']);
 assert.equal(fundraisingLeads(null).length,0);
-assert.deepEqual(Object.keys(FUNDRAISING_KIND_LABELS).sort(),['child','corporate','donation','project']);
+assert.deepEqual(Object.keys(FUNDRAISING_KIND_LABELS).sort(),['child','corporate','donation','financing','project']);
+const lender={category:'Partnership',subject:'NIS institutional financing enquiry'};
+assert.deepEqual(classifyFundraisingLead(lender),{kind:'financing',tier:null});
+assert.deepEqual(fundraisingLeads([...fixtures,lender],{kind:'financing'}),[lender]);
+assert.equal(classifyFundraisingLead({...lender,category:'General'}),null);
 console.log('PASS: seven synthetic leads, classification boundaries, tier, status and search filters.');
