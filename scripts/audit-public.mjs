@@ -166,6 +166,18 @@ try {
   assert(await schoolPhone.locator('#seoNavToggle').getAttribute('aria-expanded')==='true' &&
     await schoolPhone.locator('#seoNav').isVisible(),
     'School page mobile menu must expand accessibly');
+  assert(await schoolPhone.locator('#seoNavToggle').getAttribute('aria-label') === 'Close navigation menu',
+    'School mobile hamburger needs an accessible close label');
+  assert(await schoolPhone.locator('.seo-nav .seo-donate-link').isVisible(),
+    'Styled Donate action must be visible in school mobile menu');
+  await schoolPhone.keyboard.press('Escape');
+  assert(await schoolPhone.locator('#seoNavToggle').getAttribute('aria-expanded') === 'false' &&
+    !(await schoolPhone.locator('#seoNav').isVisible()),
+    'Escape must close school mobile navigation and reset its ARIA state');
+  await schoolPhone.locator('#seoNavToggle').click();
+  await schoolPhone.locator('.seo-hero h1').click({force:true});
+  assert(await schoolPhone.locator('#seoNavToggle').getAttribute('aria-expanded') === 'false',
+    'Outside tap must close standalone mobile menu');
   const schoolOverflow = await schoolPhone.evaluate(()=>
     Math.max(0,document.documentElement.scrollWidth-window.innerWidth));
   assert(schoolOverflow<=4,'Standalone mobile page horizontal overflow: '+schoolOverflow);
@@ -190,6 +202,24 @@ try {
   await mobile.locator('#navToggle').click();
   const after = await mobile.locator('#navToggle').getAttribute('aria-expanded');
   assert(before === 'false' && after === 'true', 'Mobile navigation did not open');
+  assert(await mobile.locator('#navToggle').getAttribute('aria-label') === 'Close navigation menu' &&
+    await mobile.locator('.primary-nav .nav-donate-link').isVisible(),
+    'Homepage mobile menu must expose its close label and clear Donate action');
+  const mobileHeader = await mobile.evaluate(() => ({
+    height:document.querySelector('.nav-wrap')?.getBoundingClientRect().height || 0,
+    toggle:document.querySelector('#navToggle')?.getBoundingClientRect().width || 0,
+    hasBars:document.querySelectorAll('#navToggle .mobile-menu-icon span').length === 3
+  }));
+  assert(mobileHeader.height <= 80 && mobileHeader.toggle >= 44 && mobileHeader.toggle <= 50 && mobileHeader.hasBars,
+    'Homepage mobile header must be compact and have a 44px-plus accessible hamburger button');
+  await mobile.keyboard.press('Escape');
+  assert(await mobile.locator('#navToggle').getAttribute('aria-expanded') === 'false' &&
+    !(await mobile.locator('#primaryNav').isVisible()),
+    'Escape should close homepage menu and reset ARIA state');
+  await mobile.locator('#navToggle').click();
+  await mobile.locator('#heroTitle').click({force:true});
+  assert(await mobile.locator('#navToggle').getAttribute('aria-expanded') === 'false',
+    'Touch outside the mobile menu must dismiss it');
   const overflow = await mobile.evaluate(() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth));
   assert(overflow <= 4, 'Mobile horizontal overflow of ' + overflow + ' px');
   await mobile.close();
