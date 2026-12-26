@@ -368,7 +368,7 @@ def page_html(slug: str, item: dict[str,str]) -> str:
     ]
     # The School has a full standalone page, homepage section and related links,
     # but no top-level navigation tab. Keep the donor-focused header uncluttered.
-    links = "".join('<a href="'+html.escape(href,quote=True)+'"'+(' aria-current="page"' if href == url else '')+'>'+html.escape(label)+'</a>' for label,href in nav)
+    links = "".join('<a href="'+html.escape(href,quote=True)+'"'+(' class="seo-donate-link"' if label == 'Donate' else '')+(' aria-current="page"' if href == url else '')+'>'+html.escape(label)+'</a>' for label,href in nav)
     related_items = nav[1:] + [("Nipe International School", base+"nipe-international-school/")]
     related = "".join('<a href="'+html.escape(href,quote=True)+'">'+html.escape(label)+'</a>' for label,href in related_items if href!=url)
     structured = json.dumps({
@@ -415,8 +415,8 @@ def page_html(slug: str, item: dict[str,str]) -> str:
 <header class="site-header">
   <div class="container seo-header">
     <a class="brand" href="/" aria-label="NIS Child Development Centre home"><img src="/assets/organisation-logo.png" width="52" height="52" alt="NIS Child Development Centre logo"><span><strong>NIS Child Development Centre</strong><small>Child Development · Community · Education</small></span></a>
-    <button id="seoNavToggle" class="seo-menu-toggle" type="button" aria-controls="seoNav" aria-expanded="false">Menu</button>
-    <nav class="seo-nav" id="seoNav" aria-label="Website pages">{links}</nav>
+    <button id="seoNavToggle" class="seo-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="seoNav" aria-expanded="false"><span class="mobile-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    <nav class="seo-nav" id="seoNav" aria-label="Website pages"><div class="mobile-menu-heading" aria-hidden="true"><strong>Explore NIS</strong><span>Find ways to make a difference</span></div>{links}</nav>
   </div>
 </header>
 <main id="main">
