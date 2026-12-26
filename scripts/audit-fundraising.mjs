@@ -44,6 +44,30 @@ assert(schoolLanding.includes('<h1>Nipe International School</h1>'),
 const aboutLanding = await get('about/index.html');
 assert(aboutLanding.includes('<a href="https://www.niscdcghana.org/nipe-international-school/">Nipe International School</a>'),
   'School landing page must remain discoverable through related pages');
+// Unified mobile navigation must be compact, keyboard accessible, and donor-first.
+assert(index.includes('id="navToggle" type="button" aria-label="Open navigation menu"') &&
+  index.includes('class="mobile-menu-icon"') &&
+  index.includes('class="mobile-menu-heading"'),
+  'Homepage must use an accessible compact hamburger control, not an oversized Menu label');
+assert(index.includes('class="btn btn-small btn-accent nav-donate-link"'),
+  'Homepage mobile menu must retain a prominent Donate action');
+const headerSource = await get('assets/app.v3.0.0-neon-r2.js');
+assert(headerSource.includes("toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')") &&
+  headerSource.includes("event.key==='Escape'") &&
+  headerSource.includes("!nav.contains(event.target)"),
+  'Homepage mobile menu must close on Escape and outside clicks and maintain accessible state');
+const sharedCss = await get('assets/styles.v2.0.0.css');
+assert(sharedCss.includes('.nav-toggle[aria-expanded="true"] .mobile-menu-icon') &&
+  sharedCss.includes('.primary-nav .nav-donate-link{order:-1') &&
+  sharedCss.includes('.primary-nav .mobile-menu-heading{order:-2'),
+  'Mobile menu icon animation and donor-first card styles must be present');
+for(const route of routes) {
+  const page = await get(route + '/index.html');
+  assert(page.includes('id="seoNavToggle" class="seo-menu-toggle" type="button" aria-label="Open navigation menu"') &&
+    page.includes('class="seo-donate-link"') &&
+    page.includes('class="mobile-menu-heading"'),
+    'Standalone page mobile hamburger, styled Donate, or accessible menu header missing: '+route);
+}
 const navCss = await get('assets/section-pages.css');
 assert(navCss.includes('.seo-page .seo-nav{flex-wrap:nowrap;') &&
   navCss.includes('@media(max-width:1260px)'),
