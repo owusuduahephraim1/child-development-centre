@@ -168,6 +168,22 @@ try {
   await wideSchool.goto(SITE+'?priority=ict#contact', {waitUntil:'domcontentloaded'});
   await wideSchool.waitForFunction(() => document.querySelector('#contactForm [name="subject"]')?.value === 'School project support: An ICT and technology centre');
   assert(await wideSchool.locator('#contactForm [name="category"]').inputValue()==='Partnership','ICT offer misrouted');
+  await wideSchool.locator('#contactCall[href]').waitFor({state:'visible'});
+  assert(await wideSchool.evaluate(()=>{
+    const rect=s=>document.querySelector(s).getBoundingClientRect();
+    const link=(id,prefix)=>document.getElementById(id).href.startsWith(prefix);
+    const src=document.getElementById('contactMap').src;
+    return link('contactCall','tel:+') && link('contactMail','mailto:') &&
+      link('contactChat','https://wa.me/') && link('contactDirections','https://www.google.com/maps/dir/') &&
+      src.includes('google.com/maps') && !src.includes('!5e1!3m2!1s') &&
+      Math.abs(rect('.contact-campus').top-rect('#contactForm').top)<2 &&
+      rect('#contactDetails').right<=rect('#contactForm').left;
+  }),'Check desktop contact links, street map configuration and panel alignment');
+  await wideSchool.locator('#contactForm textarea').fill('Synthetic visit question');
+  await wideSchool.locator('#contactForm select').selectOption('Visit');
+  assert(await wideSchool.locator('#contactForm [name="subject"]').inputValue()==='' &&
+    await wideSchool.locator('#contactForm textarea').inputValue()==='Synthetic visit question',
+    'Switching topics must clear only untouched prefilled text');
   const pictures = wideSchool.locator('#our-needs article img');
   assert(await pictures.count()===6,'Missing school development images');
   for (const img of await pictures.all()) {
@@ -218,6 +234,16 @@ try {
   await mobile.goto(SITE, { waitUntil: 'domcontentloaded', timeout: 35000 });
   await mobile.locator('#navToggle').waitFor({ state: 'visible' });
   await requirePublishedContent(mobile);
+  await mobile.locator('#contactDetails').waitFor({state:'visible'});
+  assert(await mobile.evaluate(()=>{
+    const rect=s=>document.querySelector(s).getBoundingClientRect();
+    const actions=Array.from(document.querySelectorAll('#contactDetails a[href]'));
+    return actions.length===3 && actions.every(a=>a.getBoundingClientRect().height>=44) &&
+      rect('#contactDetails').bottom<=rect('#contactForm').top &&
+      rect('#contactForm').bottom<=rect('.contact-campus').top &&
+      rect('.contact-campus').bottom<=rect('#contactVisit').top+1;
+  }),'Mobile contact shortcuts, form and visitor information must fit in order');
+  console.log('PASS: public contact actions, map configuration, topic switching and mobile layout');
   for (const form of ['#contactForm','#donationForm']) {
     const tel=mobile.locator(form+' [name="phone"]');
     assert(await tel.evaluate(el=>el.required && el.type==='tel' && el.autocomplete==='tel'

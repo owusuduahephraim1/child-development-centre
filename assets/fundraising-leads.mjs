@@ -14,6 +14,8 @@ const text = value => String(value == null ? '' : value).trim();
 export function classifyFundraisingLead(message) {
   if (!message || typeof message !== 'object') return null;
   const category = text(message.category).toLowerCase();
+  // Keep sensitive reports in the contact inbox even if they mention a sponsor.
+  if (category === 'safeguarding' || category === 'complaint') return null;
   const subject = text(message.subject).toLowerCase();
   if (category === 'partnership' && subject === 'nis institutional financing enquiry')
     return {kind:'financing',tier:null};

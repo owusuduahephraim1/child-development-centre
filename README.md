@@ -2,6 +2,14 @@
 
 Standalone rebuild of the Child Development Centre website.
 
+## Contact section
+
+The homepage uses the public phone, WhatsApp, email, address and Google Maps embed in `website_settings`. Missing details hide the corresponding action. The embedded map requests road view and directions use the school name and published address.
+
+The form uses `submit_contact_message_v2` and the existing required phone validation. Corporate, equipment and investment offers use Partnership. Visits use Nipe International School. A subject prefix identifies the topic in the inbox. Safeguarding and complaint reports stay out of the fundraising view. No migration or new environment setting is needed for this layout.
+
+After building, run `node scripts/audit-fundraising.mjs` and `node scripts/test-fundraising-leads.mjs`. The production browser audit checks the published contact links, map URL, layout and topic changes without sending an enquiry.
+
 ## Architecture
 
 - Frontend deployment: GitHub Pages

@@ -23,6 +23,19 @@ for(const id of ['donationForm','contactForm']){
   assert(tel.includes('type="tel"') && tel.includes(' required') && tel.includes('autocomplete="tel"')
     && !/phone.*?optional/i.test(form.split('name="phone"')[0].split('<label>').pop()),'Required phone input missing in '+id);
 }
+const contactSection = index.split('<section id="contact"')[1].split('</section>')[0];
+for (const id of ['contactCall','contactMail','contactChat','contactAddress','contactMap','contactDirections','contactPrivacy','contactStatus']) {
+  assert(contactSection.includes('id="'+id+'"'), 'Missing contact feature '+id);
+}
+const choices = contactSection.split('<select name="category"')[1].split('</select>')[0];
+for (const choice of ['General','Donations','Scholarship','Partnership','Volunteer','Safeguarding','Complaint','Media','Programs','Nipe International School','Corporate','Equipment','Investment','Visit']) {
+  const option = choices.split('<option value="'+choice+'"')[1]?.split('>')[0];
+  assert(option!==undefined, 'Missing enquiry option '+choice);
+  if (['Corporate','Equipment','Investment','Visit'].includes(choice)) {
+    const route=choice==='Visit'?'Nipe International School':'Partnership';
+    assert(option.includes('data-route="'+route+'"') && option.includes('data-topic='),'Missing enquiry routing for '+choice);
+  }
+}
 assert(index.includes('id="school-development-appeal"'), 'Homepage school fundraising appeal missing');
 assert(!index.includes('donations already received'), 'Avoid unsupported donation claims');
 
