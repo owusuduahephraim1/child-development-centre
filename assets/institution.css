@@ -139,7 +139,7 @@ html{scroll-padding-top:88px}
 #main .nis-needs-heading h2{max-width:none;margin:0}
 #main .nis-needs-heading>p{margin:0}
 #main .nis-need-card{overflow:hidden;padding:0;border-radius:16px;background:white;box-shadow:0 5px 17px #122c4609;display:flex}
-#main .nis-need-card>img{width:100%;height:auto;aspect-ratio:1.57;object-fit:cover}
+#main .nis-need-card>img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
 #main .nis-need-card>div{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
 #main .nis-need-card h3{font-size:1.24rem;font-weight:800;margin:0 0 11px;line-height:1.35;color:var(--navy)}
 #main .nis-need-card p{margin:0 0 20px;color:#415971;line-height:1.7;font-size:.95rem}

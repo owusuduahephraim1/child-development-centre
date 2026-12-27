@@ -269,10 +269,12 @@ assert(!publicApp.includes('renderBankInstructions') && !publicApp.includes('ins
 assert(index.includes('id="heroMedia"') && index.includes('Our School. Our Shared Future.') && index.includes('I Want to Help'), 'Restore the school hero');
 for (const [i,slug] of ['classrooms','ict','skills','housing','teachers','care'].entries()){
   const path='assets/priorities/vision-'+i+'.webp';
+  const small=path.replace(".webp","-small.webp");
+  assert(index.includes(small) && school.includes(small) && (await get(small)).startsWith("RIFF"), "Small priority picture missing "+slug);
   assert(index.includes(path) && school.includes(path) && (await get(path)).startsWith('RIFF'), 'Priority picture missing '+slug);
   assert(index.includes('/?priority='+slug+'#contact') && school.includes('/?priority='+slug+'#contact'), 'Support route missing '+slug);
 }
-assert(index.includes('/?enquiry=payment-instructions#contact') && school.includes('illustrations'),'Giving request and concept disclosures required');
+assert(index.includes('/?enquiry=payment-instructions#contact') && [index,school].every(page=>page.includes('AI-generated images') && page.includes('#campus')),'Giving request and concept disclosures required');
 assert(!/NIS_(EVIDENCE_REGISTER|PROJECT_BUDGET_TEMPLATE)/.test(index+corporateFunding+transparency),
   'Keep evidence and unpriced working sheets out of the public document centre');
-console.log('PASS: school appeal, six illustrated priorities, private instructions and public guides.');
+console.log('PASS: school appeal, six photographic concepts, private instructions and public guides.');

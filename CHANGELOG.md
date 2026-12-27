@@ -1,3 +1,10 @@
+# 27 December 2026
+
+## School development images
+
+- Used the six supplied images in priority order on the homepage and school development page. The concept images remain separate from the current campus photos.
+- Retained the full 3:2 composition and updated image descriptions. The browser chooses 576 or 1152 pixel WebP files to suit the screen.
+
 # 26 December 2026
 
 ## Mobile enquiries and sponsorship tags
