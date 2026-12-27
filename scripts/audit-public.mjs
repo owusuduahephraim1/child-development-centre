@@ -173,7 +173,7 @@ try {
   for (const img of await pictures.all()) {
     await img.scrollIntoViewIfNeeded();
     await img.evaluate(el=>el.decode());
-    assert(await img.evaluate(el=>el.naturalWidth>=1000),'Priority image is missing or outdated');
+    assert(await img.evaluate(el=>el.naturalWidth>0 && el.currentSrc.includes('?v=5') && Math.abs(el.naturalWidth/el.naturalHeight-1.5)<.02),'Priority image is missing or outdated');
   }
   assert(!await wideSchool.locator('#publicDonationInstructions, #bank-transfer').count(),'Public payment details must stay off the page');
   await wideSchool.close();

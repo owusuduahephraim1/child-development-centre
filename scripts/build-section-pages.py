@@ -193,7 +193,7 @@ def page_html(slug: str, item: dict[str,str]) -> str:
   <link rel="stylesheet" href="/assets/styles.v2.0.0.css">
   <link rel="stylesheet" href="/assets/section-pages.css?v=mobile3">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@700;800&amp;display=swap">
-  <link rel="stylesheet" href="/assets/institution.css?v=vision4">
+  <link rel="stylesheet" href="/assets/institution.css?v=vision5">
   <script defer src="/assets/navigation.js"></script>
   <script type="application/ld+json">{structured}</script>
   <title>{title}</title>

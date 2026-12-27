@@ -269,6 +269,8 @@ assert(!publicApp.includes('renderBankInstructions') && !publicApp.includes('ins
 assert(index.includes('id="heroMedia"') && index.includes('Our School. Our Shared Future.') && index.includes('I Want to Help'), 'Restore the school hero');
 for (const [i,slug] of ['classrooms','ict','skills','housing','teachers','care'].entries()){
   const path='assets/priorities/vision-'+i+'.webp';
+  const small=path.replace(".webp","-small.webp");
+  assert(index.includes(small) && school.includes(small) && (await get(small)).startsWith("RIFF"), "Small priority picture missing "+slug);
   assert(index.includes(path) && school.includes(path) && (await get(path)).startsWith('RIFF'), 'Priority picture missing '+slug);
   assert(index.includes('/?priority='+slug+'#contact') && school.includes('/?priority='+slug+'#contact'), 'Support route missing '+slug);
 }
