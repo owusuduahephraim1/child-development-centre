@@ -1,5 +1,11 @@
 # 27 December 2026
 
+## Contact and partnerships
+
+- Added direct call, WhatsApp and email links, a campus photo, street map and directions. Phones show quick actions and the form before the visitor information.
+- Put the enquiry topic first and kept the required phone field. Switching topics preserves visitor edits and clears untouched suggestions.
+- Kept existing contact categories and excluded safeguarding reports and complaints from fundraising follow-up.
+
 ## School development images
 
 - Used the six supplied images in priority order on the homepage and school development page. The concept images remain separate from the current campus photos.

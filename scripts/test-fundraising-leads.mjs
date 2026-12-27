@@ -1,6 +1,9 @@
 // Synthetic-only tests. No DB access and no production donor data.
 import assert from 'node:assert/strict';
 import {classifyFundraisingLead,fundraisingLeads,openFollowUpCount,FUNDRAISING_KIND_LABELS} from '../assets/fundraising-leads.mjs';
+for (const category of ['Safeguarding','Complaint']) {
+  assert.equal(classifyFundraisingLead({category,subject:'Child sponsorship concern'}),null);
+}
 const fixtures=[
   {id:'a',name:'Child Sponsor Interest',subject:'Child education sponsorship enquiry',category:'Scholarship',status:'new',reference_code:'REQ-001'},
   {id:'b',name:'Business Interest',subject:'Nipe school development partnership enquiry (Bronze)',category:'Partnership',status:'in_review',reference_code:'REQ-002'},

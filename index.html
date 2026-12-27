@@ -33,10 +33,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.v2.0.0.css">
-  <link rel="stylesheet" href="/assets/institution.css?v=vision5">
+  <link rel="stylesheet" href="/assets/institution.css?v=contact6">
   <script defer src="/assets/navigation.js"></script>
   <script src="assets/runtime-config.js"></script>
-  <script type="module" src="assets/app.v3.0.0-neon-r2.js?v=mobile3"></script>
+  <script type="module" src="assets/app.v3.0.0-neon-r2.js?v=contact6"></script>
   <script src="assets/donor-privacy.js" defer></script>
   <script type="module" src="assets/password-recovery.v2.3.1.js"></script>
 </head>
@@ -236,7 +236,79 @@
   </div>
 </section>
 
-<section id="contact" class="section"><div class="container contact-grid"><div><p class="eyebrow dark">Contact Us</p><h2>Get in touch with NIS</h2><div id="contactDetails" class="contact-details"></div><iframe id="contactMap" class="map-frame" title="Organisation location map" loading="lazy" hidden></iframe></div><form id="contactForm" method="post" class="form-card"><h3 id="contactHeading">Send an enquiry</h3><p class="privacy-tip">Please leave out personal documents, payment details and children’s names.</p><label>Full name<input name="name" required maxlength="120" autocomplete="name"></label><label>Email<input name="email" type="email" required maxlength="180" autocomplete="email"></label><label>Phone number (required)<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="50" placeholder="e.g. +233 24 123 4567" aria-describedby="phoneHelp"></label><small class="phone-help" id="phoneHelp">Use a local number or include your country code if you’re outside Ghana.</small><label>Subject (optional)<input name="subject" maxlength="180"></label><label>Category<select name="category"><option>General</option><option>Donations</option><option>Programs</option><option>Nipe International School</option><option>Volunteer</option><option>Partnership</option><option>Scholarship</option><option>Safeguarding</option><option>Complaint</option><option>Media</option></select></label><label>Message<textarea name="message" rows="5" required maxlength="3000"></textarea></label><input class="hp" name="website" tabindex="-1" autocomplete="off"><button class="btn btn-primary" type="submit">Send Enquiry</button><p class="form-status" id="contactStatus" role="status"></p></form></div></section>
+<section id="contact" class="section" aria-labelledby="contactTitle">
+  <div class="container">
+    <div class="contact-intro">
+      <p class="eyebrow dark">Contact us</p>
+      <h2 id="contactTitle">Let’s build a brighter future together</h2>
+      <p>Would you like to sponsor a child, fund a classroom or offer your skills? Tell us how you’d like to help, or get in touch to arrange a visit.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-campus">
+        <img src="/assets/campus/courtyard.webp" width="1200" height="900" alt="The school grounds at Nipe International School" loading="lazy">
+        <h3>Connect with NIS</h3>
+      </div>
+      <div id="contactDetails" class="contact-actions" role="group" aria-label="Contact the school directly" hidden>
+        <a id="contactCall" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2.3 2a15 15 0 0 0 6.3 6.3l2-2.3 5 2v3c0 1.2-1 2.2-2.3 2C10.4 20 4 13.6 3 5.3 2.8 4 3.8 3 5 3Z"/></svg>
+          <span>Call<span class="contact-value"></span></span>
+        </a>
+        <a id="contactChat" target="_blank" rel="noopener noreferrer" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9.5 9.5 0 1 1 3.1 3L2 21.5z"/><path d="M8.5 7.5c-2.6 1.8 1.4 7.6 6 8.5 1.1.2 2-.3 2.4-1.4l-2.7-1.4-1.1 1.1a9 9 0 0 1-3.5-3.7l1-1-1.2-2.3z"/></svg>
+          <span>WhatsApp<span class="contact-value">Chat with our team</span></span>
+        </a>
+        <a id="contactMail" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+          <span>Email<span class="contact-value"></span></span>
+        </a>
+      </div>
+      <form id="contactForm" method="post" class="form-card" aria-labelledby="contactHeading">
+        <h3 id="contactHeading">Send an enquiry</h3>
+        <label>How would you like to help?
+          <select name="category" required>
+            <option value="General">General enquiry</option>
+            <option value="Donations">Make a donation</option>
+            <option value="Scholarship" data-topic="Child education sponsorship enquiry">Sponsor a child</option>
+            <option value="Partnership" data-topic="School project support">Fund a school project</option>
+            <option value="Corporate" data-route="Partnership" data-topic="Corporate sponsorship">Corporate sponsorship</option>
+            <option value="Investment" data-route="Partnership" data-topic="NIS project partnership enquiry">Partnership or investment</option>
+            <option value="Equipment" data-route="Partnership" data-topic="School project support: equipment and materials">Offer equipment or supplies</option>
+            <option value="Volunteer">Volunteer your skills</option>
+            <option value="Visit" data-route="Nipe International School" data-topic="School visit">Arrange a school visit</option>
+            <option value="Nipe International School">School information</option>
+            <option value="Programs">Programmes</option>
+            <option value="Media">Media enquiry</option>
+            <option value="Safeguarding">Safeguarding concern</option>
+            <option value="Complaint">Make a complaint</option>
+          </select>
+        </label>
+        <label>Full name<input name="name" required minlength="2" maxlength="120" autocomplete="name"></label>
+        <div class="contact-pair">
+          <label>Email address<input name="email" type="email" required maxlength="180" autocomplete="email"></label>
+          <label>Phone number (required)<input name="phone" type="tel" required inputmode="tel" maxlength="50" autocomplete="tel" placeholder="+233 24 123 4567" aria-describedby="phoneHelp"></label>
+        </div>
+        <small class="phone-help" id="phoneHelp">Include country code if abroad.</small>
+        <label><span>Subject <span class="optional">(optional)</span></span><input name="subject" maxlength="180"></label>
+        <label>Your message<textarea name="message" rows="4" required minlength="2" maxlength="3000" aria-describedby="contactPrivacy"></textarea></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p id="contactPrivacy" class="privacy-tip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+          <span>For your privacy, leave out payment details, personal documents and children’s names.</span>
+        </p>
+        <button class="btn btn-accent" type="submit">Send Enquiry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        <p class="form-status" id="contactStatus" role="status"></p>
+      </form>
+      <div class="contact-visit" id="contactVisit" hidden>
+        <div class="visit-address">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <div><h3>Visit our school</h3><p id="contactAddress"></p></div>
+        </div>
+        <iframe id="contactMap" class="map-frame" title="Street map of Nipe International School" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+        <a id="contactDirections" target="_blank" rel="noopener noreferrer" hidden>Get directions <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="newsletter" id="updates"><div class="container newsletter-row"><div><strong>Stay connected</strong><span>Get school news and ways to help.</span></div><form id="newsletterForm" method="post"><label class="sr-only" for="newsletterName">Name</label><input id="newsletterName" name="name" type="text" placeholder="Name (optional)" maxlength="120"><label class="sr-only" for="newsletterEmail">Email address</label><input id="newsletterEmail" name="email" type="email" placeholder="Email address" required><button class="btn btn-accent" type="submit">Subscribe</button><p class="form-status newsletter-status" id="newsletterStatus" role="status"></p></form></div></section>
 </main>
